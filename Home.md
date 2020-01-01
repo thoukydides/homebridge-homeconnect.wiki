@@ -9,5 +9,7 @@ Home Connect home appliances plugin for [Homebridge](https://github.com/nfarina/
 
 ## Additional Information
 
-* [[Home Connect Authorisation Scopes|Scopes]] *or* why Oven appliances cannot be controlled
+* [[Supported Home Connect Functionality|Functionality]]
 * [[HomeKit Services and Characteristics|HomeKit Mapping]]
+* [[Home Connect Authorisation Scopes|Scopes]] *or* why Oven appliances cannot be controlled
+* [[Tested Appliances|Testing]]
