@@ -2,8 +2,6 @@
 
 HomeKit does not define services and characteristics that are appropriate for most home appliances, other than for their power on/off control. Only Hood appliances have an obvious way to support their functionality within HomeKit. Hence, this plugin provides a non-standard `Home Appliance` service to group capabilities that cannot be mapped to HomeKit services defined by Apple.
 
-## Services and Characteristics
-
 The following HomeKit services and characteristic are used by this plugin.
 
 | Service                         | Characteristic              | Used for                                        |
@@ -29,11 +27,11 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Lightbulb`                     | `Hue`                       | Hood *(ambient)* light colour                   |
 | `Lightbulb`                     | `Saturation`                | Hood *(ambient)* light colour                   |
 
-### `Accessory Information` Service
+## `Accessory Information` Service
 
 All HomeKit accessories support an `Accessory Information` service. This plugin uses its `Manufacturer`, `Model`, and `Serial Number` characteristics to report information about the appliance. It also uses the `Identify` routine to trigger reading information from the appliance, such as details of its supported programs, which are then written to the Homebridge log file.
 
-### `Home Appliance` Service
+## `Home Appliance` Service
 
 This plugin creates a (non-standard) `Home Appliance` service for each appliance, which is used to indicate the current status of the appliance.
 
@@ -43,7 +41,7 @@ For appliances that provide a countdown of the remaining program time this is re
 
 The `Active`, `Status Active`, and `Status Fault` characteristics are used to indicate the operation state of the appliance. `Active` is set whenever a program has been enabled, even if it is not currently running (e.g. due to delayed start, pause, waiting for user interaction, aborting, or in an error state). `Status Active` is only set when the program is actually running.
 
-### `Switch` Service for Power
+## `Switch` Service for Power
 
 This plugin also creates a `Switch` for each appliance's power state.
 
@@ -51,7 +49,7 @@ For appliances that do not support being switched off via the Home Connect API (
 
 For other appliances the `Switch` allows the appliance to be switched on or off. (CleaningRobot, CoffeeMaker, CookProcessor, and Oven appliances actually switch to standby rather than off.)
 
-### `Switch` Services for Programs
+## `Switch` Services for Programs
 
 For most appliances that support programs additional `Switch` services may be created to allow programs to be started or stopped. This is not done for Hood appliances, for which a more appropriate `Fan` service is used instead.
 
@@ -67,13 +65,13 @@ For non-Oven appliances:
 
 Unfortunately, due to Home Connect API permission issues it is not possible for this plugin to control Oven appliances. For this reason, the `Switch` services are read-only and just indicate whether a program is running. See [Home Connect Scopes](Scopes) for more details.
 
-### `Stateless Programmable Switch` Services for Events
+## `Stateless Programmable Switch` Services for Events
 
 Most appliance types can generate events, e.g. indicating when a program has finished, when a Freezer/Refrigerator door has been left open, or when a CoffeeMaker drip tray is full. This plugin creates a `Stateless Programmable Switch` service for each possible event (plus a single `Service Label` service) so that they can be used to trigger HomeKit automations.
 
 When an event occurs and is present this plugin triggers a `Single Press`. After the event has been confirmed by the user it triggers a `Double Press`.
 
-### `Fan` and `Lightbulb` Services for Hood Appliances
+## `Fan` and `Lightbulb` Services for Hood Appliances
 
 This plugin treats Hood appliances specially because HomeKit does support appropriate services and characteristics natively.
 
@@ -82,9 +80,3 @@ A `Fan` *(v2)* service provides control over the Hood's fan programs (instead of
 If the Hood incorporates a *functional light* then a *Lightbulb* service allows it to be switched on and off, and adjustment of its brightness.
 
 If the Hood incorporates an *ambient light* then a second *Lightbulb* service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
-
-## HomeKit Applications
-
-Unfortunately, Apple's Home app (as of iOS 13) does not support custom services, and only shows numeric labels for `Stateless Programmable Switch` services. For full functionality use a third-party HomeKit app instead:
-* Matthias Hochgatterer's [Home+](http://hochgatterer.me/home/) *(recommended)*
-* Elgato's [Eve](https://www.elgato.com/en/eve/eve-app) *(free)*
