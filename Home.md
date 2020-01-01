@@ -6,3 +6,7 @@ Home Connect home appliances plugin for [Homebridge](https://github.com/nfarina/
 
 * [README](../blob/master/README.md)
 * [Homebridge `config.json`](config.json)
+
+## Additional Information
+
+* [Home Connect Authorisation Scopes](Scopes) *(or why Oven appliances cannot be controlled)*
