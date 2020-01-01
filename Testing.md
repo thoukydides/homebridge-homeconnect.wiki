@@ -1,4 +1,4 @@
-# Testing
+# Tested Appliances
 
 This plugin was developed and tested with:
 * [Siemens iQ700 Single Oven](https://www.siemens-home.bsh-group.com/uk/mysiemens/products/0004401572) (HB678GBS6B/58)
