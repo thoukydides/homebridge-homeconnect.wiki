@@ -1,20 +1,14 @@
 # Controlling Programs
 
-This plugin can start and stop programs on CoffeeMaker, Dishwasher, Dryer, Washer, and WasherDryer appliances. It is also capable of monitoring (but not controlling; see [[Scopes]]) the active program on Oven appliances.
+This plugin can start and stop programs on CoffeeMaker, Dishwasher, Dryer, Washer, and WasherDryer appliances. It is also capable of monitoring (but not controlling) the active program on Oven appliances; see [[Home Connect Authorisation Scopes|Scopes]].
 
-By default this plugin creates a `Switch` for each program that the appliance supports:
-* Turning a switch on attempts to start the corresponding program with its default options. Most appliances need to be powered on without any active program for this to work. Remote program start also needs to be enabled on the appliance.
-* Turning a switch off stops the program.
-
-However, it is possible to use the `config.json` file to select which programs should be presented (including none), and to provide options (e.g. for a CoffeeMaker it is possible to specify the temperature, strength, and amount of water).
+By default this plugin creates a `Switch` for each program that the appliance supports, as described under [[HomeKit Mapping|HomeKit-Mapping#switch-services-for-programs]]. However, it is possible to use the [`config.json`](config.json) file to select which programs should be presented (including none), and to provide options (e.g. for a CoffeeMaker it is possible to specify the temperature, strength, and amount of water).
 
 ## Customising Programs
 
 The easiest way to customise the list of programs for an appliance is to use HomeKit's **Identify** mechanism, which triggers this plugin to read details of available programs from the appliance and write a template configuration to the Homebridge log file. This can then be edited as required before being pasted into the `config.json` file.
 
-Unfortunately, Apple's Home app in iOS 13 does not appear to provide an **Identify** feature, so use a third-party HomeKit app instead:
-* Matthias Hochgatterer's [Home+](http://hochgatterer.me/home/) *(recommended)*
-* Elgato's [Eve](https://www.elgato.com/en/eve/eve-app) *(free)*
+Unfortunately, Apple's Home app in iOS 13 does not appear to provide an **Identify** feature, so use one of the recommended third-party [[HomeKit Apps]] instead.
 
 The format of the `config.json` file is:
 
@@ -126,9 +120,7 @@ As an example, running **Identify** against the [simulated CoffeeMaker](https://
                     "_ConsumerProducts.CoffeeMaker.Option.FillQuantity": "Int [35 .. 60] step 5 ml"
                 }
             },
-```
-*(28 lines omitted)*
-```
+... 28 lines omitted ...
             {
                 "name": "Coffee",
                 "key": "ConsumerProducts.CoffeeMaker.Program.Beverage.Coffee",
@@ -157,9 +149,7 @@ As an example, running **Identify** against the [simulated CoffeeMaker](https://
                     "_ConsumerProducts.CoffeeMaker.Option.FillQuantity": "Int [60 .. 250] step 10 ml"
                 }
             },
-```
-*(84 lines omitted)*
-```
+... 84 lines omitted ...
         ]
     }
 }
