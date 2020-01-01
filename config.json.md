@@ -1,0 +1,93 @@
+# Homebridge `config.json`
+
+A JSON *object* should be included for this plugin in the `"platforms"` array of Homebridge's `config.json` file.
+
+## Grammar
+
+| Component             |   | Definition |
+| --------------------- |:-:| ---------- |
+|                       |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member*) * <br> `}` `]` |
+| *platform-member*     | = | `"platform"` `:` `"HomeConnect"` |
+| *clientid-member*     | = | `"clientid"` `:` *clientid-string* |
+| *appliance-member*    | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
+| *programs-list-member*     | = | `"programs"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-object* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-object* ) * ] <br> `]` |
+| *program-object*      | = | `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *program-name-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *program-key-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-options-list-member* ] <br> `}` |
+| *program-name-member* | = |`"name"` `:` *program-name-string* |
+| *program-key-member*  | = | `"key"` `:` *program-key-string* |
+| *program-options-list-member* | = | `"options"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-option-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-option-member* ) * ] <br> `}`|
+| *program-option-member* | = | *program-option-key-string* `:` *program-option-value* |
+
+### *platform-member*
+
+The value for the `platform` key must always be `"HomeConnect"` to identify this plugin.
+
+### *clientid-member*
+
+The *clientid-string* must be set to a valid Client ID obtained from the [Home Connect Developer Program](https://developer.home-connect.com/applications). The should be 64 hexadecimal digits, enclosed within double quotation marks (`"`) to form a valid JSON string.
+
+The application must be created with the *OAuth Flow* set to *Device Flow*, and the *Home Connect User Account* matching the email address that was used within the Home Connect app.
+
+### *appliance-member*
+
+Each `appliance-member` customises the behaviour of a single appliance. A separate instance is required for each appliance to be customised. There can be zero or more instances, each with a unique *haid-key*.
+
+They *haid-key* string is the `haId` used to uniquely identify the appliance for the Home Connect API. It is comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `SIEMENS-HB678GBS6B-0123456789AB`). This can be found within HomeKit apps as the appliance's *Serial Number*. It is also written to the Homebridge log file after using the HomeKit **Identify** method on the accessory (and as part of the Home Connect request URLs when debug is enabled by starting Homebridge with the `-D` option).
+
+### *programs-list-member*
+
+A single `programs` key can be optionally included for each appliance to specify which programs should have HomeKit `Switch` services created.
+
+If this key is omitted the plugin automatically creates a `Switch` for each program that the appliance supports. No options are specified for these programs, so the appliance will use its current or default options.
+
+When included the value must be an array of *program-object* values, each of which specifies the program associated with a single `Switch` service. The array can be empty to prevent any `Switch` services being added for the appliance's programs.
+
+### *program-name-member*
+
+Each *program-object* includes a `program-name-string` to provide a short human-readable description of the program. This is used to identify the HomeKit Switch. For a particular appliance each `program-name-string` must be unique (but the same value can be used for programs on different appliances).
+
+HomeKit has restrictions on the characters that can be included in the names of characteristics. It is safest to only use alphanumeric characters (letters and numbers), although hyphens (`-`) and apostrophes (`'`) can be included as long as they are not the first or last character of the string.
+
+### *program-key-member*
+
+The `program-key-string` of each *program-object* is the identifier used by the Home Connect API to select the program. The same key value can be used in multiple program objects, e.g. combined with different options.
+
+The supported program key values can be found in the Homebridge log file when the plugin first starts or after using the HomeKit **Identify** method on the accessory. Descriptions of the available programs and their options can also be found in the Home Connect API documentation ([see below](#home-connect-programs)).
+
+### *program-options-list-member*
+
+A single `options` key can be optionally included for each *program-object* to specify options that are used when starting the program.
+
+It is not necessary to specify all of the program's possible options. For any options that are omitted the appliance will use its current or default values. If this key is omitted (or is an empty object) then no options are overridden.
+
+The options are not checked when indicating to HomeKit which program is running.
+
+### *program-option-member*
+
+Each *program-option-member* specifies a single option for a program, such as a temperature or duration. Alternatively, if the first character of the *program-option-key-string* is an underscore (`_`) then the value is treated as a comment and ignored (i.e. not passed to the Home Connect API).
+
+The *program-option-key-string* must either be an option key supported by the program, or it must start with an underscore character (`_`) in which case it is treated as a comment and ignored (i.e. not passed to the Home Connect API).
+
+The *program-option-value* must be a valid value for the option. This can be *number*, a *string* (typically for enumerated types), or a boolean (`true` or `false`).
+
+When the HomeKit **Identify** method is used on an accessory this plugin writes details of the options supported by each program to the Homebridge log file. It attempts to provide a valid example value for each option. It also adds a comment (a second *program-option-member* with the *program-option-key-string* prefixed by an underscore) listing the allowed values for enumerated types, or the range of allowed values for numeric types.
+
+Descriptions of the available program options can also be found in the Home Connect API documentation ([see below](#home-connect-programs)).
+
+## Examples
+
+A simple example is included in the [README](../blob/master/README.md) file.
+
+## Validating the JSON
+
+Errors in the `config.json` file will stop Homebridge from starting.
+
+Use [JSONLint](https://jsonlint.com/) to check that the modified `config.json` file is valid JSON.
+
+## Home Connect Programs
+
+Descriptions of the available programs and their options can be found in the [Home Connect API documentation](https://developer.home-connect.com/docs):
+* [CoffeeMaker](https://developer.home-connect.com/docs/coffee-maker/supported_programs_and_options)
+* [Dishwasher](https://developer.home-connect.com/docs/dishwasher/supported_programs_options)
+* [Dryer](https://developer.home-connect.com/docs/dryer/supported_programs_and_options)
+* [Oven](https://developer.home-connect.com/docs/oven/supported_programs_and_options)
+* [Washer](https://developer.home-connect.com/docs/washing-machine/supported_programs_and_options)
