@@ -6,14 +6,16 @@ This plugin supports the following general functionality for different appliance
 | -------------------------- | :---------: | :--------: | :------------------------: | :-------------------------------------------------: | :----: | :----------: | :--------: | :---------------------------: |
 | **Power on/off**           | Read/Write  | Read/Write | Read                       | Read                                                | Read   | Read/Write   | Read/Write | Read                          |
 | **Door open/closed**       | Read        | Read       | Read                       | Read                                                | -      | -            | Read       | -                             |
-| **Program start/stop**     | Read/Write  | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read       | -                             |
+| **Program start/stop**     | Read/Write  | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read :no_entry: | -                             |
 | **Program finished event** | -           | Notify     | Notify                     | -                                                   | Notify | Notify       | Notify     | -                             |
 | **Program aborted event**  | -           | Notify     | Notify                     | -                                                   | -      |              | -          | -                             |
 | **Program time remaining** | Read        | Read       | Read                       | -                                                   | -      | Read         | Read       | -                             |
 | **Operation state active** | Read        | Read       | Read                       | -                                                   | Read   | Read         | Read       | -                             |
 | **Operation state error**  | Read        | -          | Read                       | -                                                   | Read   | -            | Read       | -                             |
 
-:tornado: *For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances more appropriate `Fan` and `Lightbulb` service types are used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.*
+* This plugin has only been [[tested with a few appliance types|Testing]].
+* :no_entry: See [[Home Connect Authorisation Scopes|Scopes]] for why Oven appliances cannot be controlled by this plugin.
+* :tornado: *For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances more appropriate `Fan` and `Lightbulb` service types are used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.*
 
 ## Cleaning Appliances
 
@@ -39,7 +41,7 @@ Some additional functionality is supported for cooking appliances:
 | **Water tank empty event**     | Notify      | -             | -      | -                            | -      |
 | **Drip tray full event**       | Notify      | -             | -      | -                            | -      |
 
-:crossed_fingers: *Control of the fan and light(s) in Hood appliances has been implemented but not tested. Please add any feedback to [issue #2](https://github.com/thoukydides/homebridge-homeconnect/issues/2).*
+* :crossed_fingers: *Control of the fan and light(s) in Hood appliances has been implemented but not tested. Please add any feedback to [issue #2](https://github.com/thoukydides/homebridge-homeconnect/issues/2).*
 
 ## Cooling Appliances
 
