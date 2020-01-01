@@ -32,4 +32,4 @@ However, Home Connect developer support invite [contact](https://developer.home-
 
 ## Workaround using IFTTT
 
-Home Connect Ovens can be controlled using the [IFTTT Home Connect Oven](https://ifttt.com/hc_oven) and [IFTTT Maker Webhooks](https://ifttt.com/maker_webhooks) services. This can be triggered from Siri via the [Shortcuts](https://support.apple.com/en-gb/guide/shortcuts/welcome/ios) app, or from HomeKit using [homebridge-ifttt](https://www.npmjs.com/package/homebridge-ifttt).
+Home Connect Ovens can be controlled using the [IFTTT Home Connect Oven](https://ifttt.com/hc_oven) and [IFTTT Maker Webhooks](https://ifttt.com/maker_webhooks) services. This can be triggered from the [Shortcuts](https://support.apple.com/en-gb/guide/shortcuts/welcome/ios) app or via HomeKit using [homebridge-ifttt](https://www.npmjs.com/package/homebridge-ifttt).
