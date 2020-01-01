@@ -1,6 +1,6 @@
-# Home Connect Functionality
+# Supported Home Connect Functionality
 
-The following general functionality is supported by this plugin for different appliance types:
+This plugin supports the following general functionality for different appliance types:
 
 |                            | CoffeeMaker | Dishwasher | Dryer/ Washer/ WasherDryer | FridgeFreezer / Freezer / Refrigerator / WineCooler | Hob    | Hood         | Oven       | CleaningRobot / CookProcessor |
 | -------------------------- | :---------: | :--------: | :------------------------: | :-------------------------------------------------: | :----: | :----------: | :--------: | :---------------------------: |
