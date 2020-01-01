@@ -2,16 +2,13 @@
 
 This plugin can start and stop programs on CoffeeMaker, Dishwasher, Dryer, Washer, and WasherDryer appliances. It is also capable of monitoring (but not controlling) the active program on Oven appliances; see [[Home Connect Authorisation Scopes|Scopes]].
 
-By default this plugin creates a `Switch` for each program that the appliance supports, as described under [[HomeKit Mapping|HomeKit-Mapping#switch-services-for-programs]]. However, it is possible to use the [`config.json`](config.json) file to select which programs should be presented (including none), and to provide options (e.g. for a CoffeeMaker it is possible to specify the temperature, strength, and amount of water).
+By default this plugin creates a `Switch` for each program that the appliance supports, as described under [[HomeKit Mapping|HomeKit-Mapping#switch-services-for-programs]]. However, it is possible to use the [`config.json`](config.json) file to select which programs should be presented (including none), and to provide options (e.g. setting the temperature, strength, and amount of water for a CoffeeMaker).
 
 ## Customising Programs
 
-The easiest way to customise the list of programs for an appliance is to use HomeKit's **Identify** mechanism, which triggers this plugin to read details of available programs from the appliance and write a template configuration to the Homebridge log file. This can then be edited as required before being pasted into the `config.json` file.
-
-Unfortunately, Apple's Home app in iOS 13 does not appear to provide an **Identify** feature, so use one of the recommended third-party [[HomeKit Apps]] instead.
+The easiest way to customise the list of programs for an appliance is to use HomeKit's **Identify** mechanism, which triggers this plugin to write a template configuration to the Homebridge log file. Unfortunately, Apple's Home app in iOS 13 does not appear to provide an **Identify** feature, so use one of the recommended third-party [[HomeKit Apps]] instead.
 
 The format of the `config.json` file is:
-
 ```
     "platforms":
     [{
@@ -76,10 +73,9 @@ Descriptions of the available programs and their options can be found in the Hom
 
 Use [JSONLint](https://jsonlint.com/) to validate the modified `config.json` file before restarting Homebridge.
 
-## Custom Programs Example
+## Example **Identify** Output for a CoffeeMaker
 
-As an example, running **Identify** against the [simulated CoffeeMaker](https://developer.home-connect.com/simulator/coffee-machine) results in the following output in the Homebridge log file:
-
+Running **Identify** against the [simulated CoffeeMaker](https://developer.home-connect.com/simulator/coffee-machine) results in the following being written to the Homebridge log file. The first line provides the `haID` of the appliance (which should be used as the *haid-string* in the `config.json` file). This is followed by a dump of the appliance's complete current state and settings:
 ```
 [HomeConnect] [CoffeeMaker Simulator] Identify: BOSCH-HCS06COM1-846D1E984F70
 [HomeConnect] [CoffeeMaker Simulator] BSH.Common.Root.SelectedProgram=ConsumerProducts.CoffeeMaker.Program.Beverage.Coffee
@@ -88,7 +84,13 @@ As an example, running **Identify** against the [simulated CoffeeMaker](https://
 [HomeConnect] [CoffeeMaker Simulator] BSH.Common.Status.OperationState=BSH.Common.EnumType.OperationState.Ready
 [HomeConnect] [CoffeeMaker Simulator] BSH.Common.Status.RemoteControlStartAllowed=true
 [HomeConnect] [CoffeeMaker Simulator] connected=true
+```
+The plugin then queries the appliance for its supported programs and the options that they each support. When it has collated the results it writes a line to the log summarising how many programs are currently available:
+```
 [HomeConnect] [CoffeeMaker Simulator] 6 of 6 programs available
+```
+This is immediately followed by a JSON structure that describes all of the appliance's programs and their options:
+```
 {
     "BOSCH-HCS06COM1-846D1E984F70": {
         "programs": [
@@ -126,25 +128,9 @@ As an example, running **Identify** against the [simulated CoffeeMaker](https://
                 "key": "ConsumerProducts.CoffeeMaker.Program.Beverage.Coffee",
                 "options": {
                     "ConsumerProducts.CoffeeMaker.Option.CoffeeTemperature": "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.88C",
-                    "_ConsumerProducts.CoffeeMaker.Option.CoffeeTemperature": [
-                        "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.88C",
-                        "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.90C",
-                        "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.92C",
-                        "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.94C",
-                        "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.95C",
-                        "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.96C"
-                    ],
+... 8 lines omitted ...
                     "ConsumerProducts.CoffeeMaker.Option.BeanAmount": "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.VeryMild",
-                    "_ConsumerProducts.CoffeeMaker.Option.BeanAmount": [
-                        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.VeryMild",
-                        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.Mild",
-                        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.Normal",
-                        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.Strong",
-                        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.VeryStrong",
-                        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.DoubleShot",
-                        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.DoubleShotPlus",
-                        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.DoubleShotPlusPlus"
-                    ],
+... 10 lines omitted ...
                     "ConsumerProducts.CoffeeMaker.Option.FillQuantity": 60,
                     "_ConsumerProducts.CoffeeMaker.Option.FillQuantity": "Int [60 .. 250] step 10 ml"
                 }
@@ -154,15 +140,19 @@ As an example, running **Identify** against the [simulated CoffeeMaker](https://
     }
 }
 ```
-Ignore the first few lines which report the appliance's current state. The relevant portion is after the `6 of 6 programs available` line.
+The section between (but not including) the outer-most braces (`{` and `}`) can be copied unmodified as an *appliance-member* into the `HomeConnect` platform section of the `config.json` file. However, it makes more sense to customise this first:
+* Remove any *program-object* for programs that are not required.
+* Remove the *program-options-list-member* (the `options` key and its value object) for any programs that should use its current or default values. Alternatively, remove any individual *program-option-member* for options that are not required.
+* Remove the *program-option-member* comments (those where the *program-option-key-string* begins with an underscore character).
+* Modify the remaining *program-option-value* values to customise the program options as required.
 
-The section between (but not including) the outer-most braces (`{` and `}`) can be pasted into the `HomeConnect` platform section of the `config.json` file. However, it makes more sense to remove unwanted programs, customise the options, and remove the comments.
+## Example `config.json` with CoffeeMaker Programs
 
-For example, to reduce the six CoffeeMaker programs to two:
+As an example, if only two CoffeeMaker programs are required (rather than the six that are supported):
 1. `My Espresso` (95°C, very strong, small)
 1. `Coffee` (using the program's default options)
 
-the following configuration could be used:
+then the following configuration could be used:
 ```JSON
 {
     "platforms":
