@@ -14,8 +14,8 @@ This plugin supports the following general functionality for different appliance
 | **Operation state error**  | Read        | -          | Read                       | -                                                   | Read   | -            | Read       | -                             |
 
 * This plugin has only been [[tested with a few appliance types|Testing]].
-* :no_entry: See [[Home Connect Authorisation Scopes|Scopes]] for why Oven appliances cannot be controlled by this plugin.
-* :tornado: *For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances more appropriate `Fan` and `Lightbulb` service types are used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.*
+* :no_entry: Oven appliances cannot be controlled by this plugin due to the required [[Home Connect Authorisation Scopes|Scopes]] not being granted.
+* :tornado: For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances more appropriate `Fan` and `Lightbulb` service types are used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.
 
 ## Cleaning Appliances
 
@@ -41,7 +41,7 @@ Some additional functionality is supported for cooking appliances:
 | **Water tank empty event**     | Notify      | -             | -      | -                            | -      |
 | **Drip tray full event**       | Notify      | -             | -      | -                            | -      |
 
-* :crossed_fingers: *Control of the fan and light(s) in Hood appliances has been implemented but not tested. Please add any feedback to [issue #2](https://github.com/thoukydides/homebridge-homeconnect/issues/2).*
+* :crossed_fingers: Control of the fan and light(s) in Hood appliances has been implemented but not tested. Please add any feedback to [issue #2](https://github.com/thoukydides/homebridge-homeconnect/issues/2).
 
 ## Cooling Appliances
 
