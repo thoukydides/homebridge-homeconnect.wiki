@@ -1,5 +1,6 @@
 * [Project Home](..)
 * [[config.json]]
+* [[Programs]]
 * [[HomeKit Apps]]
 ---
 * [[Functionality]]
