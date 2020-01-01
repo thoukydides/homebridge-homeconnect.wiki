@@ -64,15 +64,6 @@ Each program object must also include a `key`. This is the identifier used by th
 
 Each program object may also include an `options` object to modify behaviour of the program. This contains key-value pairs for the options that should be changed from their defaults. It is not necessary to include all supported options. The **Identify** output attempts to list a valid value for each option. This is followed by a second key prefixed with an underscore (`_`) that provides details of the allowed values; either a list of supported enum values, or a description of the range and units for numeric values. (The option keys prefixed by an underscore are ignored when this plugin processes the `config.json` file so can be left as comments.)
 
-Descriptions of the available programs and their options can be found in the Home Connect API documentation:
-* [CoffeeMaker](https://developer.home-connect.com/docs/coffee-maker/supported_programs_and_options)
-* [Dishwasher](https://developer.home-connect.com/docs/dishwasher/supported_programs_options)
-* [Dryer](https://developer.home-connect.com/docs/dryer/supported_programs_and_options)
-* [Oven](https://developer.home-connect.com/docs/oven/supported_programs_and_options)
-* [Washer](https://developer.home-connect.com/docs/washing-machine/supported_programs_and_options)
-
-Use [JSONLint](https://jsonlint.com/) to validate the modified `config.json` file before restarting Homebridge.
-
 ## Example **Identify** Output for a CoffeeMaker
 
 Running **Identify** against the [simulated CoffeeMaker](https://developer.home-connect.com/simulator/coffee-machine) results in the following being written to the Homebridge log file. The first line provides the `haID` of the appliance (which should be used as the *haid-string* in the `config.json` file). This is followed by a dump of the appliance's complete current state and settings:
@@ -166,7 +157,7 @@ then the following configuration could be used:
                 "options": {
                     "ConsumerProducts.CoffeeMaker.Option.CoffeeTemperature": "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.95C",
                     "ConsumerProducts.CoffeeMaker.Option.BeanAmount":        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.VeryStrong",
-                    "ConsumerProducts.CoffeeMaker.Option.FillQuantity": 40
+                    "ConsumerProducts.CoffeeMaker.Option.FillQuantity":      40
                 }
             },{
                 "name": "Coffee",
