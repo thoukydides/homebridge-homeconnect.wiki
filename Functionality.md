@@ -1,0 +1,52 @@
+# Home Connect Functionality
+
+The following general functionality is supported by this plugin for different appliance types:
+
+|                            | CoffeeMaker | Dishwasher | Dryer/ Washer/ WasherDryer | FridgeFreezer / Freezer / Refrigerator / WineCooler | Hob    | Hood         | Oven       | CleaningRobot / CookProcessor |
+| -------------------------- | :---------: | :--------: | :------------------------: | :-------------------------------------------------: | :----: | :----------: | :--------: | :---------------------------: |
+| **Power on/off**           | Read/Write  | Read/Write | Read                       | Read                                                | Read   | Read/Write   | Read/Write | Read                          |
+| **Door open/closed**       | Read        | Read       | Read                       | Read                                                | -      | -            | Read       | -                             |
+| **Program start/stop**     | Read/Write  | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read       | -                             |
+| **Program finished event** | -           | Notify     | Notify                     | -                                                   | Notify | Notify       | Notify     | -                             |
+| **Program aborted event**  | -           | Notify     | Notify                     | -                                                   | -      |              | -          | -                             |
+| **Program time remaining** | Read        | Read       | Read                       | -                                                   | -      | Read         | Read       | -                             |
+| **Operation state active** | Read        | Read       | Read                       | -                                                   | Read   | Read         | Read       | -                             |
+| **Operation state error**  | Read        | -          | Read                       | -                                                   | Read   | -            | Read       | -                             |
+
+:tornado: *For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances more appropriate `Fan` and `Lightbulb` service types are used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.*
+
+## Cleaning Appliances
+
+No additional functionality is currently supported for cleaning appliances.
+<!-- 
+|                    | CleaningRobot | Dishwasher | Dryer | Washer | WasherDryer |
+| ------------------ | :-----------: | :--------: | :---: | :----: | :---------: |
+| *(None currently)* | -             | -          | -     | -      | -           |
+-->
+
+## Cooking Appliances
+
+Some additional functionality is supported for cooking appliances:
+
+|                                | CoffeeMaker | CookProcessor | Hob    | Hood                         | Oven   |
+| ------------------------------ | :---------: | :-----------: | :----: | :--------------------------: | :----: |
+| **Fan speed/auto control**     | -           | -             |        | Read/Write :crossed_fingers: | -      |
+| **Functional light control**   | -           | -             |        | Read/Write :crossed_fingers: | -      |
+| **Ambient light control**      | -           | -             |        | Read/Write :crossed_fingers: | -      |
+| **Timer finished event**       | -           | -             | Notify |                              | Notify |
+| **Preheat finished event**     | -           | -             | Notify |                              | Notify |
+| **Bean container empty event** | Notify      | -             | -      | -                            | -      |
+| **Water tank empty event**     | Notify      | -             | -      | -                            | -      |
+| **Drip tray full event**       | Notify      | -             | -      | -                            | -      |
+
+:crossed_fingers: *Control of the fan and light(s) in Hood appliances has been implemented but not tested. Please add any feedback to [issue #2](https://github.com/thoukydides/homebridge-homeconnect/issues/2).*
+
+## Cooling Appliances
+
+Some additional functionality is supported for cooling appliances:
+
+|                                     | Freezer | FridgeFreezer | Refrigerator | WineCooler |
+| ----------------------------------- | :-----: | :-----------: | :----------: | :--------: |
+| **Freezer door alarm event**        | Notify  | Notify        | -            | -          |
+| **Refrigerator door alarm event**   | -       | Notify        | Notify       | -          |
+| **Freezer temperature alarm event** | Notify  | Notify        | -            | -          |
