@@ -1,6 +1,6 @@
 # HomeKit Services and Characteristics
 
-HomeKit does not define services and characteristics that are appropriate for most home appliances, other than for their power on/off control. Only Hood appliances have an obvious way to support their functionality within HomeKit. Hence, this plugin provides a non-standard `Home Appliance` service to group capabilities that cannot be mapped to HomeKit services defined by Apple.
+HomeKit does not define services and characteristics that are appropriate for most home appliances, other than for switching their power on/off. Only Hood appliances can be properly supported by HomeKit currently. Hence, this plugin provides a non-standard `Home Appliance` service to group capabilities that are not natively supported by Apple-defined services.
 
 The following HomeKit services and characteristic are used by this plugin.
 
@@ -81,6 +81,6 @@ This plugin treats Hood appliances specially because HomeKit does support approp
 
 A `Fan` *(v2)* service provides control over the Hood's fan programs (instead of using `Switch` services). This allows the fan to be switched on or off, selection of manual or automatic mode, and (in manual mode) selection of the fan speed. (No control is provided over fan run-on or the fan's intensive level.)
 
-If the Hood incorporates a *functional light* then a *Lightbulb* service allows it to be switched on and off, and adjustment of its brightness.
+If the Hood incorporates a *functional light* then a *Lightbulb* service allows it to be switched on and off, and its brightness adjusted.
 
 If the Hood incorporates an *ambient light* then a second *Lightbulb* service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
