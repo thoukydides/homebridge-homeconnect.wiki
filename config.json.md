@@ -89,6 +89,8 @@ Descriptions of the available program options can also be found in the Home Conn
 
 A simple example is included in the [README](../blob/master/README.md) file.
 
+[[Controlling Programs|Programs]] provides a more complete example.
+
 ## Validating the JSON
 
 Errors in the `config.json` file will stop Homebridge from starting.
