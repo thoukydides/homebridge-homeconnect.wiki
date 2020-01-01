@@ -6,6 +6,7 @@ Home Connect home appliances plugin for [Homebridge](https://github.com/nfarina/
 
 * [README](../blob/master/README.md)
 * [Homebridge `config.json`](config.json)
+* [[Customising Appliance Programs|Programs]]
 * [[HomeKit Apps]] *or* why the Apple Home app should not be used
 
 ## Additional Information
