@@ -1,4 +1,7 @@
 * [Project Home](..)
 * [[config.json]]
-* [[Scopes]]
+---
+* [[Functionality]]
 * [[HomeKit Mapping]]
+* [[Scopes]]
+* [[Testing]]
