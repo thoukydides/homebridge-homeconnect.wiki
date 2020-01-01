@@ -67,7 +67,10 @@ Each *program-option-member* specifies a single option for a program, such as a 
 
 The *program-option-key-string* must either be an option key supported by the program, or it must start with an underscore character (`_`) in which case it is treated as a comment and ignored (i.e. not passed to the Home Connect API).
 
-The *program-option-value* must be a valid value for the option. This can be *number*, a *string* (typically for enumerated types), or a boolean (`true` or `false`).
+The *program-option-value* must be a valid value for the option. This can be:
+* a simple *number*, for numeric types
+* a *string* within quotation marks (`”`), typically for enumerated types
+* `true` or `false`, for boolean types
 
 When the HomeKit **Identify** method is used on an accessory this plugin writes details of the options supported by each program to the Homebridge log file. It attempts to provide a valid example value for each option. It also adds a comment (a second *program-option-member* with the *program-option-key-string* prefixed by an underscore) listing the allowed values for enumerated types, or the range of allowed values for numeric types.
 
