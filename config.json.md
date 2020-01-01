@@ -35,7 +35,7 @@ They *haid-key* string is the `haId` used to uniquely identify the appliance for
 
 ### *programs-list-member*
 
-A single `programs` key can be optionally included for each appliance to specify which programs should have HomeKit `Switch` services created.
+A single `programs` key can be optionally included for each appliance to specify which programs should have HomeKit `Switch` services created. See [[HomeKit Services and Characteristics|HomeKit Mapping]] for more details.
 
 If this key is omitted the plugin automatically creates a `Switch` for each program that the appliance supports. No options are specified for these programs, so the appliance will use its current or default options.
 
