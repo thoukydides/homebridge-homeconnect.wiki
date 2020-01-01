@@ -6,9 +6,10 @@ A JSON *object* should be included for this plugin in the `"platforms"` array of
 
 | Component             |   | Definition |
 | --------------------- |:-:| ---------- |
-|                       |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member*) * <br> `}` `]` |
+|                       |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *simulator-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member *) * <br> `}` `]` |
 | *platform-member*     | = | `"platform"` `:` `"HomeConnect"` |
 | *clientid-member*     | = | `"clientid"` `:` *clientid-string* |
+| *simulator-member*    | = | `"simulator"` `:` `true` |
 | *appliance-member*    | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
 | *programs-list-member*     | = | `"programs"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-object* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-object* ) * ] <br> `]` |
 | *program-object*      | = | `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *program-name-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *program-key-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-options-list-member* ] <br> `}` |
@@ -25,7 +26,15 @@ The value for the `platform` key must always be `"HomeConnect"` to identify this
 
 The *clientid-string* must be set to a valid Client ID obtained from the [Home Connect Developer Program](https://developer.home-connect.com/applications). The should be 64 hexadecimal digits, enclosed within double quotation marks (`"`) to form a valid JSON string.
 
-The application must be created with the *OAuth Flow* set to *Device Flow*, and the *Home Connect User Account* matching the email address that was used within the Home Connect app.
+To operate physical appliances a Home Connect application must be created with the *OAuth Flow* set to *Device Flow*, and the *Home Connect User Account* matching the email address that was used within the Home Connect app.
+
+Alternatively, test with the [Home Connect simulated appliances](https://developer.home-connect.com/simulator/) by setting *clientid-string* to the Client ID of the automatically provided *API Web Client*. If this done then *simulator-member* must also be added to the configuration.
+
+### *simulator-member*
+
+Set the value for the `simulator` key to `true` when using the [Home Connect simulated appliances](https://developer.home-connect.com/simulator/) (i.e. when the *clientid-member* is set to the Client ID of the *API Web Client*). This changes the URL used to connect to the Home Connect API endpoint, the authorisation mechanism, and the [[Scopes]] that are authorised. When this is done authorisation is completely automatic; it is not necessary to copy an authorisation URL into a web browser.
+
+This member should be omitted (or have its value set to `false`) when connecting to physical appliances.
 
 ### *appliance-member*
 
