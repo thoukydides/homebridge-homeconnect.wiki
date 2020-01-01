@@ -6,7 +6,7 @@ A JSON *object* should be included for this plugin in the `"platforms"` array of
 
 | Component             |   | Definition |
 | --------------------- |:-:| ---------- |
-|                       |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *simulator-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member *) * <br> `}` `]` |
+|                       |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *simulator-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member* ) * <br> `}` `]` |
 | *platform-member*     | = | `"platform"` `:` `"HomeConnect"` |
 | *clientid-member*     | = | `"clientid"` `:` *clientid-string* |
 | *simulator-member*    | = | `"simulator"` `:` `true` |
