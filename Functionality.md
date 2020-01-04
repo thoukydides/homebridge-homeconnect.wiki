@@ -2,16 +2,17 @@
 
 This plugin supports the following general functionality for different appliance types:
 
-|                            | CoffeeMaker | Dishwasher | Dryer/ Washer/ WasherDryer | FridgeFreezer / Freezer / Refrigerator / WineCooler | Hob    | Hood         | Oven       | CleaningRobot / CookProcessor |
-| -------------------------- | :---------: | :--------: | :------------------------: | :-------------------------------------------------: | :----: | :----------: | :--------: | :---------------------------: |
-| **Power on/off**           | Read/Write  | Read/Write | Read                       | Read                                                | Read   | Read/Write   | Read/Write | Read                          |
-| **Door open/closed**       | Read        | Read       | Read                       | Read                                                | -      | -            | Read       | -                             |
-| **Program start/stop**     | Read/Write  | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read :no_entry: | -                             |
-| **Program finished event** | -           | Notify     | Notify                     | -                                                   | Notify | Notify       | Notify     | -                             |
-| **Program aborted event**  | -           | Notify     | Notify                     | -                                                   | -      |              | Notify     | -                             |
-| **Program time remaining** | Read        | Read       | Read                       | -                                                   | -      | Read         | Read       | -                             |
-| **Operation state active** | Read        | Read       | Read                       | -                                                   | Read   | Read         | Read       | -                             |
-| **Operation state status** | Read        | Read       | Read                       | -                                                   | Read   | -            | Read       | -                             |
+|                                 | CoffeeMaker | Dishwasher | Dryer/ Washer/ WasherDryer | FridgeFreezer / Freezer / Refrigerator / WineCooler | Hob    | Hood                 | Oven            | CleaningRobot / CookProcessor |
+| ------------------------------- | :---------: | :--------: | :------------------------: | :-------------------------------------------------: | :----: | :------------------: | :-------------: | :---------------------------: |
+| **Power on/off**                | Read/Write  | Read/Write | Read                       | Read                                                | Read   | Read/Write           | Read/Write      | Read                          |
+| **Door open/closed**            | Read        | Read       | Read                       | Read                                                | -      | -                    | Read            | -                             |
+| **Program start/stop**          | Read/Write  | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read :no_entry: | -                             |
+| **Program finished event**      | -           | Notify     | Notify                     | -                                                   | Notify | Notify               | Notify          | -                             |
+| **Program aborted event**       | -           | Notify     | Notify                     | -                                                   | -      |                      | Notify          | -                             |
+| **Program time remaining**      | Read        | Read       | Read                       | -                                                   | -      | Read                 | Read            | -                             |
+| **Operation state active**      | Read        | Read       | Read                       | -                                                   | Read   | Read                 | Read            | -                             |
+| **Operation state status**      | Read        | Read       | Read                       | -                                                   | Read   | -                    | Read            | -                             |
+| **Remote/local control status** | Read        | Read       | Read                       | -                                                   | Read   | Read                 | Read            | -                             |
 
 * This plugin has only been [[tested with a few appliance types|Testing]].
 * :no_entry: Oven appliances cannot be controlled by this plugin due to the required [[Home Connect Authorisation Scopes|Scopes]] not being granted.
