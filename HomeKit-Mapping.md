@@ -12,8 +12,8 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Accessory Information`         | `Serial Number`             | Appliance `haID` (Home Appliance ID)            |
 | `Home Appliance` *(custom)*     | `Current Door State`        | Door open/closed                                |
 | `Home Appliance` *(custom)*     | `Remaining Duration`        | Program progress                                |
-| `Home Appliance` *(custom)*     | `Active`                    | Operation state active                          |
-| `Home Appliance` *(custom)*     | `Status Active`             | Operation state active                          |
+| `Home Appliance` *(custom)*     | `Active`                    | Operation state program running                 |
+| `Home Appliance` *(custom)*     | `Status Active`             | Operation state normal operation                |
 | `Home Appliance` *(custom)*     | `Status Fault`              | Operation state error                           |
 | `Switch`                        | `On`                        | Power on/off                                    |
 | `Switch`                        | `On`                        | Program start/stop (or monitor)                 |
@@ -39,7 +39,10 @@ For appliances that have a door the `Current Door State` characteristic is set t
 
 For appliances that provide a countdown of the remaining program time this is reported in the `Remaining Duration` characteristic.
 
-The `Active`, `Status Active`, and `Status Fault` characteristics are used to indicate the operation state of the appliance. `Active` is set whenever a program has been enabled, even if it is not currently running (e.g. due to delayed start, pause, waiting for user interaction, aborting, or in an error state). `Status Active` is only set when the program is actually running.
+The `Active`, `Status Active`, and `Status Fault` characteristics are used to indicate the operation state of the appliance:
+* `Active` is set when a program is currently running (including delayed start and in the process of aborting). For appliances that support pause and resume this characteristic also provides that functionality.
+* `Status Active` is cleared if a program is active but not running normally (e.g. when it is paused, requires user interaction, has an error, or is in the process of aborting).
+* `Status Error` is only used when the appliance actually reports an error.
 
 This service is not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
 
