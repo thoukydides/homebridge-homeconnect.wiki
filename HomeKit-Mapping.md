@@ -15,6 +15,7 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Home Appliance` *(custom)*     | `Active`                    | Operation state program running                 |
 | `Home Appliance` *(custom)*     | `Status Active`             | Operation state normal operation                |
 | `Home Appliance` *(custom)*     | `Status Fault`              | Operation state error                           |
+| `Home Appliance` *(custom)*     | `Program Mode`              | Remote control enable / local control status    |
 | `Switch`                        | `On`                        | Power on/off                                    |
 | `Switch`                        | `On`                        | Program start/stop (or monitor)                 |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
@@ -40,9 +41,14 @@ For appliances that have a door the `Current Door State` characteristic is set t
 For appliances that provide a countdown of the remaining program time this is reported in the `Remaining Duration` characteristic.
 
 The `Active`, `Status Active`, and `Status Fault` characteristics are used to indicate the operation state of the appliance:
-* `Active` is set when a program is currently running (including delayed start and in the process of aborting). For appliances that support pause and resume this characteristic also provides that functionality.
-* `Status Active` is cleared if a program is active but not running normally (e.g. when it is paused, requires user interaction, has an error, or is in the process of aborting).
-* `Status Error` is only used when the appliance actually reports an error.
+* `Active` is set when a program is currently running (including delayed start and in the process of aborting). For appliances that support pause and resume this characteristic also controls that functionality.
+* `Status Active` is cleared if a program is active but not running normally (e.g. when it is paused, requires user interaction, has an error, or is in the process of aborting). (Elgato Even only shows this status when it is active.)
+* `Status Error` indicates when the appliance actually reports an error. (Elgato Eve only shows this status when it is active.)
+
+The `Program Mode` characteristic indicates the remote or local control status:
+* If the appliance is being manually controlled locally then it is set to `Program Scheduled, currently overriden to manual mode` (displayed as **OVERRIDE** in Elgato Eve, or **Manual Mode** in Home+).
+* Else, if either remote control or remote start is disabled on the appliance then it is set to `No Programs Scheduled` (displayed as **MANUAL** in Elgato Eve, or **Program not Scheduled** in Home+).
+* Otherwise it is set to `Program Scheduled` (displayed as **SCHEDULE** in Elgato Even, or **Program Scheduled** in Home+).
 
 This service is not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
 
