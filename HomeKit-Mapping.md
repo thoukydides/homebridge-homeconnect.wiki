@@ -74,8 +74,6 @@ Unfortunately, due to Home Connect API permission issues it is not possible for 
 
 Most appliance types can generate events, e.g. indicating when a program has finished, when a Freezer/Refrigerator door has been left open, or when a CoffeeMaker drip tray is full. This plugin creates a `Stateless Programmable Switch` service for each possible event (plus a single `Service Label` service) so that they can be used to trigger HomeKit automations.
 
-When an event occurs and is present this plugin triggers a `Single Press`. After the event has been confirmed by the user it triggers a `Double Press`.
-
 Apple's Home app only shows numeric labels for these services instead of their names. This makes it difficult to construct HomeKit automations from these triggers. See the recommended [[HomeKit Apps]] that should be used instead.
 
 ## `Fan` and `Lightbulb` Services for Hood Appliances
