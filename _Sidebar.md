@@ -6,5 +6,5 @@
 * [[Functionality]]
 * [[HomeKit Mapping]]
 * [[Scopes]]
-* [[Rate Limits]
+* [[Rate Limits]]
 * [[Testing]]
