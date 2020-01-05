@@ -40,7 +40,7 @@ This member should be omitted (or have its value set to `false`) when connecting
 
 Each `appliance-member` customises the behaviour of a single appliance. A separate instance is required for each appliance to be customised. There can be zero or more instances, each with a unique *haid-string* key.
 
-The *haid-string* is the `haId` used to uniquely identify the appliance for the Home Connect API. It is comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `SIEMENS-HB678GBS6B-0123456789AB`). This can be found within HomeKit apps as the appliance's *Serial Number*. It is also written to the Homebridge log file after using the HomeKit **Identify** method on the accessory (and as part of the Home Connect request URLs when debug is enabled by starting Homebridge with the `-D` option).
+The *haid-string* is the `haId` used to uniquely identify the appliance for the Home Connect API. It is comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `SIEMENS-HB678GBS6B-0123456789AB`). This can be found within HomeKit apps as the appliance's *Serial Number*. It is also written to the Homebridge log file after using the HomeKit `Identify` method on the accessory (and as part of the Home Connect request URLs when debug is enabled by starting Homebridge with the `-D` option).
 
 ### *programs-list-member*
 
@@ -60,7 +60,7 @@ HomeKit has restrictions on the characters that can be included in the names of 
 
 The `program-key-string` of each *program-object* is the identifier used by the Home Connect API to select the program. The same key value can be used in multiple program objects, e.g. combined with different options.
 
-The supported program key values can be found in the Homebridge log file when the plugin first starts or after using the HomeKit **Identify** method on the accessory. Descriptions of the available programs and their options can also be found in the Home Connect API documentation ([see below](#home-connect-programs)).
+The supported program key values can be found in the Homebridge log file when the plugin first starts or after using the HomeKit `Identify` method on the accessory. Descriptions of the available programs and their options can also be found in the Home Connect API documentation ([see below](#home-connect-programs)).
 
 ### *program-options-list-member*
 
@@ -81,7 +81,7 @@ The *program-option-value* must be a valid value for the option. This can be:
 * a *string* within quotation marks (`”`), typically for enumerated types
 * `true` or `false`, for boolean types
 
-When the HomeKit **Identify** method is used on an accessory this plugin writes details of the options supported by each program to the Homebridge log file. It attempts to provide a valid example value for each option. It also adds a comment (a second *program-option-member* with the *program-option-key-string* prefixed by an underscore) listing the allowed values for enumerated types, or the range of allowed values for numeric types.
+When the HomeKit `Identify` method is used on an accessory this plugin writes details of the options supported by each program to the Homebridge log file. It attempts to provide a valid example value for each option. It also adds a comment (a second *program-option-member* with the *program-option-key-string* prefixed by an underscore) listing the allowed values for enumerated types, or the range of allowed values for numeric types.
 
 Descriptions of the available program options can also be found in the Home Connect API documentation ([see below](#home-connect-programs)).
 
