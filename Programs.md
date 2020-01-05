@@ -131,7 +131,7 @@ This is immediately followed by a JSON structure that describes all of the appli
     }
 }
 ```
-The section between (but not including) the outer-most braces (`{` and `}`) can be copied unmodified as an *appliance-member* into the `HomeConnect` platform section of the `config.json` file. However, it makes more sense to customise this first:
+The section between (but not including) the outer-most braces (`{` and `}`) can be copied unmodified as an *appliance-member* into the `HomeConnect` platform section of the `config.json` file. However, it is better to customise this first:
 * Remove any *program-object* for programs that are not required.
 * Remove the *program-options-list-member* (the `options` key and its value object) for any programs that should use its current or default values. Alternatively, remove any individual *program-option-member* for options that are not required.
 * Remove the *program-option-member* comments (those where the *program-option-key-string* begins with an underscore character).
