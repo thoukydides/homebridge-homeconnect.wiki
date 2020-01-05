@@ -131,15 +131,17 @@ This is immediately followed by a JSON structure that describes all of the appli
     }
 }
 ```
-The section between (but not including) the outer-most braces (`{` and `}`) can be copied unmodified as an *appliance-member* into the `HomeConnect` platform section of the `config.json` file. However, it is better to customise this first:
+The section between (but not including) the outer-most braces (`{` and `}`) can be copied unmodified as an *appliance-member* into the `HomeConnect` platform section of the `config.json` file. However, it is better to customise and simplify it first:
 * Remove any *program-object* for programs that are not required.
 * Remove the *program-options-list-member* (the `options` key and its value object) for any programs that should use its current or default values. Alternatively, remove any individual *program-option-member* for options that are not required.
 * Remove the *program-option-member* comments (those where the *program-option-key-string* begins with an underscore character).
 * Modify the remaining *program-option-value* values to customise the program options as required.
 
+It is also possible to duplicate a *program-object* to add variants of the program that specify different options. If this is done then the *program-name-member* must be modified to give each program a unique name.
+
 ## Example `config.json` with CoffeeMaker Programs
 
-As an example, if only two CoffeeMaker programs are required (rather than the six that are supported):
+As an example, to only create `Switch` services for two CoffeeMaker programs (instead of for all six programs that are supported by the simulator):
 1. `My Espresso` (95°C, very strong, small)
 1. `Coffee` (using the program's default options)
 
