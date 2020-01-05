@@ -66,7 +66,7 @@ Each program object may also include an `options` object to modify behaviour of 
 
 ## Example **Identify** Output for a CoffeeMaker
 
-Running **Identify** against the [simulated CoffeeMaker](https://developer.home-connect.com/simulator/coffee-machine) results in the following being written to the Homebridge log file. The first line provides the `haID` of the appliance (which should be used as the *haid-string* in the `config.json` file). This is followed by a dump of the appliance's complete current state and settings:
+Running **Identify** against the [simulated CoffeeMaker](https://developer.home-connect.com/simulator/coffee-machine) results in the following being written to the Homebridge log file. The first line provides the `haID` of the appliance (which should be used as the *haid-string* in the `config.json` file). This is followed by a dump of the appliance's complete current state and settings. Ignore this initial output:
 ```
 [HomeConnect] [CoffeeMaker Simulator] Identify: BOSCH-HCS06COM1-846D1E984F70
 [HomeConnect] [CoffeeMaker Simulator] BSH.Common.Root.SelectedProgram=ConsumerProducts.CoffeeMaker.Program.Beverage.Coffee
