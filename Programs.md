@@ -6,47 +6,47 @@ By default this plugin creates a `Switch` for each program that the appliance su
 
 ## Customising Programs
 
-The easiest way to customise the list of programs for an appliance is to use HomeKit's **Identify** mechanism, which triggers this plugin to write a template configuration to the Homebridge log file. Unfortunately, Apple's Home app in iOS 13 does not appear to provide an **Identify** feature, so use one of the recommended third-party [[HomeKit Apps]] instead.
+The easiest way to customise the list of programs for an appliance is to use HomeKit's `Identify` mechanism, which triggers this plugin to write a template configuration to the Homebridge log file. Unfortunately, Apple's Home app in iOS 13 does not appear to provide a way to trigger the `Identify` routine, so use one of the recommended third-party [[HomeKit Apps]] instead.
 
 The format of the `config.json` file is:
 ```
     "platforms":
     [{
         "platform":     "HomeConnect",
-        "clientid":     <Client ID>,
-        <Home Appliance ID #1>: {
+        "clientid":     <clientid-string>,
+        <haid-string #1>: {
             "programs": [{
-                "name": <Program name #1>,
-                "key":  <Program key #1>,
+                "name": <program-name-string #1>,
+                "key":  <program-key-string #1>,
                 "options": {
-                    <Option key #1>: <Option value #1>,
-                    <Option key #2>: <Option value #2>,
+                    <program-option-key-string #1>: <program-option-value #1>,
+                    <program-option-key-string #2>: <program-option-value #2>,
                     ...
-                    <Option key #n>: <Option value #n>
+                    <program-option-key-string #n>: <program-option-value #n>
                 }
             },{
-                "name": <Program name #2>,
-                "key":  <Program key #2>,
+                "name": <program-name-string #2>,
+                "key":  <program-key-string #2>,
                 "options": {
                     ...
                 }
             },{
                 ...
             },{
-                "name": <Program name #n>,
-                "key":  <Program key #n>,
+                "name": <program-name-string #n>,
+                "key":  <program-key-string #n>,
                 "options": {
                     ...
                 }
             }]
         },
-        <Home Appliance ID #2>: {
+        <haid-string #2>: {
             "programs": [
                 ....
             ]
         },
         ....
-        <Home Appliance ID #n>: {
+        <haid-string #n>: {
             "programs": [
                 ....
             ]
@@ -54,19 +54,19 @@ The format of the `config.json` file is:
     }]
 }
 ```
-The *Home Appliance ID* (`haID`) is a string used by the Home Connect API to uniquely identify each appliance. It is comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `BOSCH-HCS06COM1-846D1E984F70`). This value can be found from the **Identify** log output (or from almost any part of this plugin's log when debug is enabled by starting Homebridge with the `-D` option). It is also shown as the accessory's *Serial Number* within HomeKit apps.
+The *Home Appliance ID* (`haID`) is a string used by the Home Connect API to uniquely identify each appliance. It is comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `BOSCH-HCS06COM1-846D1E984F70`). This value can be found from the `Identify` log output (or from almost any part of this plugin's log when debug is enabled by starting Homebridge with the `-D` option). It is also shown as the accessory's *Serial Number* within HomeKit apps.
 
 Each appliance to be customised should have an object with a single `program` key. Its value should be an array of objects, each describing a single program. The `program` array can be empty to prevent `Switch` services being added for any programs.
 
 Each program object must include a `name` that is used to identify the HomeKit `Switch`. This should be a short human-readable description of the program. It must be unique (within the programs for that appliance), and should not contain any special characters.
 
-Each program object must also include a `key`. This is the identifier used by the Home Connect API to select the program. The same `key` value can be used in multiple program objects, e.g. combined with different options. The supported program `key` values can be found in the **Identify** log output or the Home Connect API documentation.
+Each program object must also include a `key`. This is the identifier used by the Home Connect API to select the program. The same `key` value can be used in multiple program objects, e.g. combined with different options. The supported program `key` values can be found in the `Identify` log output or the Home Connect API documentation.
 
-Each program object may also include an `options` object to modify behaviour of the program. This contains key-value pairs for the options that should be changed from their defaults. It is not necessary to include all supported options. The **Identify** output attempts to list a valid value for each option. This is followed by a second key prefixed with an underscore (`_`) that provides details of the allowed values; either a list of supported enum values, or a description of the range and units for numeric values. (The option keys prefixed by an underscore are ignored when this plugin processes the `config.json` file so can be left as comments.)
+Each program object may also include an `options` object to modify behaviour of the program. This contains key-value pairs for the options that should be changed from their defaults. It is not necessary to include all supported options. The `Identify` output attempts to list a valid value for each option. This is followed by a second key prefixed with an underscore (`_`) that provides details of the allowed values; either a list of supported enum values, or a description of the range and units for numeric values. (The option keys prefixed by an underscore are ignored when this plugin processes the `config.json` file so can be left as comments.)
 
-## Example **Identify** Output for a CoffeeMaker
+## Example `Identify` Output for a CoffeeMaker
 
-Running **Identify** against the [simulated CoffeeMaker](https://developer.home-connect.com/simulator/coffee-machine) results in the following being written to the Homebridge log file. The first line provides the `haID` of the appliance (which should be used as the *haid-string* in the `config.json` file). This is followed by a dump of the appliance's complete current state and settings. Ignore this initial output:
+Running `Identify` against the [simulated CoffeeMaker](https://developer.home-connect.com/simulator/coffee-machine) results in the following being written to the Homebridge log file. The first line provides the `haID` of the appliance (which should be used as the *haid-string* in the `config.json` file). This is followed by a dump of the appliance's complete current state and settings. Ignore this initial output:
 ```
 [HomeConnect] [CoffeeMaker Simulator] Identify: BOSCH-HCS06COM1-846D1E984F70
 [HomeConnect] [CoffeeMaker Simulator] BSH.Common.Root.SelectedProgram=ConsumerProducts.CoffeeMaker.Program.Beverage.Coffee
