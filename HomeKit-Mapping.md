@@ -86,7 +86,7 @@ Apple's Home app only shows numeric labels for these services instead of their n
 
 This plugin treats Hood appliances specially because HomeKit does support appropriate services and characteristics natively.
 
-A `Fan` *(v2)* service provides control over the Hood's fan programs (instead of using `Switch` services). This allows the fan to be switched on or off, selection of manual or automatic mode, and (in manual mode) selection of the fan speed. (No control is provided over fan run-on or the fan's intensive level.)
+A `Fan` *(v2)* service provides control over the Hood's fan programs (instead of using `Switch` services). This allows the fan to be switched on or off, selection of manual or automatic mode, and (in manual mode) selection of the fan speed. If the fan supports intensive modes then these are treated as the highest fan speeds. (No control is provided over fan run-on.)
 
 If the Hood incorporates a *functional light* then a *Lightbulb* service allows it to be switched on and off, and its brightness adjusted.
 
