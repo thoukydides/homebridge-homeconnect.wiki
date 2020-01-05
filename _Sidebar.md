@@ -1,4 +1,5 @@
 * [Project Home](..)
+* [Wiki Contents](.)
 * [[config.json]]
 * [[Programs]]
 * [[HomeKit Apps]]
