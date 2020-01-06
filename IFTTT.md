@@ -169,6 +169,8 @@ IFTTT does not support any actions for Hob appliances.
 | Turn on oven       | :heavy_check_mark: Power `Switch`                                      |
 | Turn off oven      | :heavy_check_mark: Power `Switch`                                      |
 
+The lack of [[Oven-Scope|Scopes]] can be overcome by using [homebridge-ifttt](https://www.npmjs.com/package/homebridge-ifttt) to trigger [IFTTT Maker Webhooks](https://ifttt.com/maker_webhooks).
+
 ## [Home Connect Roxxter](https://ifttt.com/hc_cleaning_robot) (CleaningRobot)
 
 ### Triggers
