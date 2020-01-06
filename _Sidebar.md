@@ -6,6 +6,7 @@
 ---
 * [[Functionality]]
 * [[HomeKit Mapping]]
+* [[IFTTT]]
 * [[Scopes]]
 * [[Rate Limits]]
 * [[Testing]]
