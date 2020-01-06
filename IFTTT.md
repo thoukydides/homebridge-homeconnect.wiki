@@ -123,13 +123,13 @@ IFTTT does not support any actions for Hob appliances.
 
 ### Triggers
 
-| IFTTT Trigger                                 | HomeKit Equivalent                                                      |
-| --------------------------------------------- | ----------------------------------------------------------------------- |
-| Hood turned on                                | :heavy_check_mark: Power `Switch`, `Fan`, `Active`, and `Status Active` |
-| Hood turned off                               | :heavy_check_mark: Power `Switch`, `Fan`, `Active`, and `Status Active` |
-| Carbon filter saturation nearly reached       | :heavy_multiplication_x: Not supported (no API event)                   |
-| Grease filter saturation reached              | :heavy_multiplication_x: Not supported (no API event)                   |
-| Regenerative carbon filter saturation reached | :heavy_multiplication_x: Not supported (no API event)                   |
+| IFTTT Trigger                                 | HomeKit Equivalent                                     |
+| --------------------------------------------- | ------------------------------------------------------ |
+| Hood turned on                                | :heavy_check_mark: Power `Switch`, `Fan`, and `Active` |
+| Hood turned off                               | :heavy_check_mark: Power `Switch`, `Fan`, and `Active` |
+| Carbon filter saturation nearly reached       | :heavy_multiplication_x: Not supported (no API event)  |
+| Grease filter saturation reached              | :heavy_multiplication_x: Not supported (no API event)  |
+| Regenerative carbon filter saturation reached | :heavy_multiplication_x: Not supported (no API event)  |
 
 ### Actions
 
@@ -175,9 +175,9 @@ The lack of [[Oven-Scope|Scopes]] can be overcome by using [homebridge-ifttt](ht
 
 ### Triggers
 
-| IFTTT Trigger   | HomeKit Equivalent                                                                |
-| --------------- | --------------------------------------------------------------------------------- |
-| Roxxter started | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Status Active` |
+| IFTTT Trigger   | HomeKit Equivalent                                              |
+| --------------- | --------------------------------------------------------------- |
+| Roxxter started | :heavy_check_mark: Program `Switch` (configurable) and `Active` |
 
 ### Actions
 
