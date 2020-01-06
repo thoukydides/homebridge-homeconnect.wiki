@@ -17,7 +17,7 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Home Appliance` *(custom)*     | `Status Fault`              | Operation state error                           |
 | `Home Appliance` *(custom)*     | `Program Mode`              | Remote control enable / local control status    |
 | `Switch`                        | `On`                        | Power on/off                                    |
-| `Switch`                        | `On`                        | Program start/stop (or monitor)                 |
+| `Switch`                        | `On`                        | Program select/start/stop (or monitor)          |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
 | `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                         |
 | `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                      |
@@ -62,17 +62,17 @@ For other appliances the `Switch` allows the appliance to be switched on or off.
 
 ## `Switch` Services for Programs
 
-For most appliances that support programs additional `Switch` services may be created to allow programs to be started or stopped. This is not done for Hood appliances, for which a more appropriate `Fan` service is used instead.
+For most appliances that support programs additional `Switch` services may be created to allow programs to be selected, started, or stopped. This is not done for Hood appliances, for which a more appropriate `Fan` service is used instead.
 
 By default a `Switch` is automatically created for each program that the appliance supports. However, this can be customised via the [Homebridge `config.json`](config.json) file.
 
 For non-Oven appliances:
-* Turning a switch on attempts to start the corresponding program (with any configured options). For this to work most appliances require:
+* Turning a switch on attempts to either start (or just select) the corresponding program (with any configured options). For this to work most appliances require:
   * Powered on
   * No active program
-  * Remote program start enabled
+  * [Remote program start](https://developer.home-connect.com/docs/api/status/remotestartallowancestate) enabled (or [remote control](https://developer.home-connect.com/docs/api/status/remotecontrolactivationstate) if just selecting the program)
   * No recent local (manual) control
-* Turning a switch off stops the program.
+* Turning a switch off stops the active program.
 
 Unfortunately, due to Home Connect API permission issues it is not possible for this plugin to control Oven appliances. For this reason, the `Switch` services are read-only and just indicate whether a program is running. See [Home Connect Scopes](Scopes) for more details.
 
