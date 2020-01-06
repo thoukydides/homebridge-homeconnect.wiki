@@ -112,12 +112,12 @@ IFTTT does not support any actions for Hob appliances.
 
 ### Actions
 
-| IFTTT Action                             | HomeKit Equivalent                      |
-| ---------------------------------------- | --------------------------------------- |
-| Set refrigerator temperature             | :x: No suitable HomeKit characteristics |
-| Set freezer temperature                  | :x: No suitable HomeKit characteristics |
-| Activate refrigerator Super Cooling mode | :x: No suitable HomeKit characteristics |
-| Activate freezer Super Freezing mode     | :x: No suitable HomeKit characteristics |
+| IFTTT Action                             | HomeKit Equivalent              |
+| ---------------------------------------- | ------------------------------- |
+| Set refrigerator temperature             | :x: No suitable HomeKit service |
+| Set freezer temperature                  | :x: No suitable HomeKit service |
+| Activate refrigerator Super Cooling mode | :x: Not currently implemented   |
+| Activate freezer Super Freezing mode     | :x: Not currently implemented   |
 
 ## [Home Connect Hood](https://ifttt.com/hc_hood) (Hood)
 
@@ -185,7 +185,7 @@ The lack of [[Oven-Scope|Scopes]] can be overcome by using [homebridge-ifttt](ht
 | -------------------- | --------------------------------------- |
 | Clean map            | :heavy_check_mark: Program `Switch`     |
 | Go home              | :heavy_check_mark: Program `Switch`     |
-| Change cleaning mode | :x: No suitable HomeKit characteristics |
+| Change cleaning mode | :x: Not currently implemented           |
 | Stop program         | :heavy_check_mark: Program `Switch`     |
 | Pause program        | :heavy_check_mark: `Active`             |
 | Resume program       | :heavy_check_mark: `Active`             |
