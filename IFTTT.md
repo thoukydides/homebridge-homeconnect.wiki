@@ -1,4 +1,4 @@
-# If This Then That (IFTTT)
+# If This Then That (IFTTT) Comparison
 
 One of the official ways to integrate Home Connect appliances with other ecosystems is via their [ITTTT](https://ifttt.com) services. This page summarises which IFTTT triggers and actions have corresponding functionality provided by this plugin.
 
@@ -68,7 +68,7 @@ IFTTT does not support any actions for Hob appliances.
 | IFTTT Action           | HomeKit Equivalent                  |
 | ---------------------- | ----------------------------------- |
 | Start program          | :heavy_check_mark: Program `Switch` |
-| Start selected program | :heavy_check_mark: Program `Switch` |
+| Start selected program | :x: Not currently implemented       |
 | Stop program           | :heavy_check_mark: Program `Switch` |
 | Turn on dishwasher     | :heavy_check_mark: Power `Switch`   |
 | Turn off dishwasher    | :heavy_check_mark: Power `Switch`   |
@@ -92,7 +92,7 @@ IFTTT does not support any actions for Hob appliances.
 | ----------------------- | ------------------------------------------------------- |
 | Start automatic program | :heavy_check_mark: Program `Switch`                     |
 | Start time program      | :heavy_check_mark: Program `Switch`                     |
-| Start selected program  | :heavy_check_mark: Program `Switch`                     |
+| Start selected program  | :x: Not currently implemented                           |
 | Stop program            | :heavy_check_mark: Program `Switch`                     |
 | Pause program           | :heavy_check_mark: `Active`                             |
 | Resume program          | :heavy_check_mark: `Active`                             |
@@ -208,7 +208,7 @@ The lack of [[Oven-Scope|Scopes]] can be overcome by using [homebridge-ifttt](ht
 | IFTTT Action           | HomeKit Equivalent                                      |
 | ---------------------- | ------------------------------------------------------- |
 | Start program          | :heavy_check_mark: Program `Switch`                     |
-| Start selected program | :heavy_check_mark: Program `Switch`                     |
+| Start selected program | :x: Not currently implemented                           |
 | Stop program           | :heavy_check_mark: Program `Switch`                     |
 | Pause program          | :heavy_check_mark: `Active`                             |
 | Resume program         | :heavy_check_mark: `Active`                             |
