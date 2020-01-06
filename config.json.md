@@ -12,9 +12,10 @@ A JSON *object* should be included for this plugin in the `"platforms"` array of
 | *simulator-member*    | = | `"simulator"` `:` `true` |
 | *appliance-member*    | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
 | *programs-list-member*     | = | `"programs"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-object* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-object* ) * ] <br> `]` |
-| *program-object*      | = | `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *program-name-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *program-key-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-options-list-member* ] <br> `}` |
+| *program-object*      | = | `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *program-name-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *program-key-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-selectonly-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-options-list-member* ] <br> `}` |
 | *program-name-member* | = |`"name"` `:` *program-name-string* |
 | *program-key-member*  | = | `"key"` `:` *program-key-string* |
+| *program-selectonly-member*  | = | `"selectonly"` `:` `true` |
 | *program-options-list-member* | = | `"options"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-option-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-option-member* ) * ] <br> `}`|
 | *program-option-member* | = | *program-option-key-string* `:` *program-option-value* |
 
@@ -62,9 +63,17 @@ The `program-key-string` of each *program-object* is the identifier used by the 
 
 The supported program key values can be found in the Homebridge log file when the plugin first starts or after using the HomeKit `Identify` method on the accessory. Descriptions of the available programs and their options can also be found in the Home Connect API documentation ([see below](#home-connect-programs)).
 
+### *program-selectonly-member*
+
+If the value for the `selectonly` key is `true` then the `Switch` only selects the program and its options. This allows the program to be customised and started on the appliance itself.
+
+Omitting this member (or setting its value to `false`) causes the `Switch` to start or stop the program.
+
+In both cases the switch indicates when the program is active.
+
 ### *program-options-list-member*
 
-A single `options` key can be optionally included for each *program-object* to specify options that are used when starting the program.
+A single `options` key can be optionally included for each *program-object* to specify options that are used when selecting or starting the program.
 
 It is not necessary to specify all of the program's possible options. For any options that are omitted the appliance will use its current or default values. If this key is omitted (or is an empty object) then no options are overridden.
 
