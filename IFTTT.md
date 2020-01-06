@@ -10,14 +10,14 @@ IFTTT does not support all of the Home Connect appliance types that are handled 
 
 ### Triggers
 
-| IFTTT Trigger             | HomeKit Equivalent                                                   |
-| ------------------------- | -------------------------------------------------------------------- |
-| Coffee machine turned on  | :heavy_check_mark: Power `Switch`                                    |
-| Coffee machine turned off | :heavy_check_mark: Power `Switch`                                    |
-| Coffee machine started    | :heavy_check_mark: Program `Switch` (configurable) and `Active`      |
-| Out of beans              | :heavy_check_mark: `Stateless Programmable Switch`                   |
-| Out of water              | :heavy_check_mark: `Stateless Programmable Switch`                   |
-| Child lock deactivated    | :heavy_multiplication_x: Not supported (no API event)                |
+| IFTTT Trigger             | HomeKit Equivalent                                              |
+| ------------------------- | --------------------------------------------------------------- |
+| Coffee machine turned on  | :heavy_check_mark: Power `Switch`                               |
+| Coffee machine turned off | :heavy_check_mark: Power `Switch`                               |
+| Coffee machine started    | :heavy_check_mark: Program `Switch` (configurable) and `Active` |
+| Out of beans              | :heavy_check_mark: `Stateless Programmable Switch`              |
+| Out of water              | :heavy_check_mark: `Stateless Programmable Switch`              |
+| Child lock deactivated    | :heavy_multiplication_x: Not supported (no API event)           |
 
 ### Actions
 
@@ -39,7 +39,7 @@ IFTTT does not support all of the Home Connect appliance types that are handled 
 | ---------------------------- | ----------------------------------------------------- |
 | Cooktop turned on            | :heavy_check_mark: Power `Switch`                     |
 | Cooktop turned off           | :heavy_check_mark: Power `Switch`                     |
-| Cooktop heating started      | :question: *Need to check...*                         |
+| Cooktop heating started      | :heavy_check_mark: `Active`                           |
 | Cooktop clock timer elapsed  | :heavy_check_mark: `Stateless Programmable Switch`    |
 | Cooking sensor battery empty | :heavy_multiplication_x: Not supported (no API event) |
 | Child lock deactivated       | :heavy_multiplication_x: Not supported (no API event) |
@@ -169,7 +169,7 @@ IFTTT does not support any actions for Hob appliances.
 | Turn on oven       | :heavy_check_mark: Power `Switch`                                      |
 | Turn off oven      | :heavy_check_mark: Power `Switch`                                      |
 
-The lack of [[Oven-Scope|Scopes]] can be overcome by using [homebridge-ifttt](https://www.npmjs.com/package/homebridge-ifttt) to trigger [IFTTT Maker Webhooks](https://ifttt.com/maker_webhooks).
+The lack of [[Oven-Scope|Scopes]] can be overcome by using [homebridge-ifttt](https://www.npmjs.com/package/homebridge-ifttt) (or the [Shortcuts](https://support.apple.com/en-gb/guide/shortcuts/welcome/ios) app) to trigger [IFTTT Maker Webhooks](https://ifttt.com/maker_webhooks).
 
 ## [Home Connect Roxxter](https://ifttt.com/hc_cleaning_robot) (CleaningRobot)
 
