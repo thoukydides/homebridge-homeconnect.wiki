@@ -10,26 +10,26 @@ IFTTT does not support all of the Home Connect appliance types that are handled 
 
 ### Triggers
 
-| IFTTT Trigger             | HomeKit Equivalent                                    |
-| ------------------------- | ----------------------------------------------------- |
-| Coffee machine turned on  | :heavy_check_mark: Power `Switch`                     |
-| Coffee machine turned off | :heavy_check_mark: Power `Switch`                     |
-| Coffee machine started    | :heavy_check_mark: Program `Switch` and `Active`      |
-| Out of beans              | :heavy_check_mark: `Stateless Programmable Switch`    |
-| Out of water              | :heavy_check_mark: `Stateless Programmable Switch`    |
-| Child lock deactivated    | :heavy_multiplication_x: Not supported (no API event) |
+| IFTTT Trigger             | HomeKit Equivalent                                                   |
+| ------------------------- | -------------------------------------------------------------------- |
+| Coffee machine turned on  | :heavy_check_mark: Power `Switch`                                    |
+| Coffee machine turned off | :heavy_check_mark: Power `Switch`                                    |
+| Coffee machine started    | :heavy_check_mark: Program `Switch` (configurable) and `Active`      |
+| Out of beans              | :heavy_check_mark: `Stateless Programmable Switch`                   |
+| Out of water              | :heavy_check_mark: `Stateless Programmable Switch`                   |
+| Child lock deactivated    | :heavy_multiplication_x: Not supported (no API event)                |
 
 ### Actions
 
-| IFTTT Action                  | HomeKit Equivalent                  |
-| ----------------------------- | ----------------------------------- |
-| Start coffee program          | :heavy_check_mark: Program `Switch` |
-| Start coffee milk mix program | :heavy_check_mark: Program `Switch` |
-| Start coffee world program    | :heavy_check_mark: Program `Switch` |
-| Start milk program            | :heavy_check_mark: Program `Switch` |
-| Stop program                  | :heavy_check_mark: Program `Switch` |
-| Turn on coffee machine        | :heavy_check_mark: Power `Switch`   |
-| Turn off coffee machine       | :heavy_check_mark: Power `Switch`   |
+| IFTTT Action                  | HomeKit Equivalent                                 |
+| ----------------------------- | -------------------------------------------------- |
+| Start coffee program          | :heavy_check_mark: Program `Switch` (configurable) |
+| Start coffee milk mix program | :heavy_check_mark: Program `Switch` (configurable) |
+| Start coffee world program    | :heavy_check_mark: Program `Switch` (configurable) |
+| Start milk program            | :heavy_check_mark: Program `Switch` (configurable) |
+| Stop program                  | :heavy_check_mark: Program `Switch` (configurable) |
+| Turn on coffee machine        | :heavy_check_mark: Power `Switch`                  |
+| Turn off coffee machine       | :heavy_check_mark: Power `Switch`                  |
 
 ## [Home Connect Cooktop](https://ifttt.com/hc_hob) (Hob)
 
@@ -52,24 +52,24 @@ IFTTT does not support any actions for Hob appliances.
 
 ### Triggers
 
-| IFTTT Trigger                | HomeKit Equivalent                                                                 |
-| ---------------------------- | ---------------------------------------------------------------------------------- |
-| Dishwasher turned on         | :heavy_check_mark: Power `Switch`                                                  |
-| Dishwasher turned off        | :heavy_check_mark: Power `Switch`                                                  |
-| Cycle starts                 | :heavy_check_mark: Program `Switch` and `Active`                                   |
-| Cycle is complete            | :heavy_check_mark: Program `Switch`, `Active`, and `Stateless Programmable Switch` |
-| Door opened                  | :heavy_check_mark: `Current Door State`                                            |
-| Door closed                  | :heavy_check_mark: `Current Door State`                                            |
-| Salt supply running low      | :heavy_multiplication_x: Not supported (no API event)                              |
-| Rinse aid supply running low | :heavy_multiplication_x: Not supported (no API event)                              |
+| IFTTT Trigger                | HomeKit Equivalent                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| Dishwasher turned on         | :heavy_check_mark: Power `Switch`                                                                 |
+| Dishwasher turned off        | :heavy_check_mark: Power `Switch`                                                                 |
+| Cycle starts                 | :heavy_check_mark: Program `Switch` (configurable) and `Active`                                   |
+| Cycle is complete            | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
+| Door opened                  | :heavy_check_mark: `Current Door State`                                                           |
+| Door closed                  | :heavy_check_mark: `Current Door State`                                                           |
+| Salt supply running low      | :heavy_multiplication_x: Not supported (no API event)                                             |
+| Rinse aid supply running low | :heavy_multiplication_x: Not supported (no API event)                                             |
 
 ### Actions
 
 | IFTTT Action           | HomeKit Equivalent                  |
 | ---------------------- | ----------------------------------- |
-| Start program          | :heavy_check_mark: Program `Switch` |
+| Start program          | :heavy_check_mark: Program `Switch` (configurable) |
 | Start selected program | :x: Not currently implemented       |
-| Stop program           | :heavy_check_mark: Program `Switch` |
+| Stop program           | :heavy_check_mark: Program `Switch` (configurable) |
 | Turn on dishwasher     | :heavy_check_mark: Power `Switch`   |
 | Turn off dishwasher    | :heavy_check_mark: Power `Switch`   |
 
@@ -77,23 +77,23 @@ IFTTT does not support any actions for Hob appliances.
 
 ### Triggers
 
-| IFTTT Trigger                | HomeKit Equivalent                                                                 |
-| ---------------------------- | ---------------------------------------------------------------------------------- |
-| Cycle starts                 | :heavy_check_mark: Program `Switch`, `Active`                                      |
-| Cycle is complete            | :heavy_check_mark: Program `Switch`, `Active`, and `Stateless Programmable Switch` |
-| Door opened                  | :heavy_check_mark: `Current Door State`                                            |
-| Door closed                  | :heavy_check_mark: `Current Door State`                                            |
-| Condensate container is full | :heavy_multiplication_x: Not supported (no API event)                              |
-| Lint filter is full          | :heavy_multiplication_x: Not supported (no API event)                              |
+| IFTTT Trigger                | HomeKit Equivalent                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| Cycle starts                 | :heavy_check_mark: Program `Switch` (configurable), `Active`                                      |
+| Cycle is complete            | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
+| Door opened                  | :heavy_check_mark: `Current Door State`                                                           |
+| Door closed                  | :heavy_check_mark: `Current Door State`                                                           |
+| Condensate container is full | :heavy_multiplication_x: Not supported (no API event)                                             |
+| Lint filter is full          | :heavy_multiplication_x: Not supported (no API event)                                             |
 
 ### Actions
 
 | IFTTT Action            | HomeKit Equivalent                                      |
 | ----------------------- | ------------------------------------------------------- |
-| Start automatic program | :heavy_check_mark: Program `Switch`                     |
-| Start time program      | :heavy_check_mark: Program `Switch`                     |
+| Start automatic program | :heavy_check_mark: Program `Switch` (configurable)      |
+| Start time program      | :heavy_check_mark: Program `Switch` (configurable)      |
 | Start selected program  | :x: Not currently implemented                           |
-| Stop program            | :heavy_check_mark: Program `Switch`                     |
+| Stop program            | :heavy_check_mark: Program `Switch` (configurable)      |
 | Pause program           | :heavy_check_mark: `Active`                             |
 | Resume program          | :heavy_check_mark: `Active`                             |
 | Turn off dryer          | :heavy_multiplication_x: Not supported (no API support) |
@@ -147,17 +147,17 @@ IFTTT does not support any actions for Hob appliances.
 
 ### Triggers
 
-| IFTTT Trigger               | HomeKit Equivalent                                                                 |
-| --------------------------- | ---------------------------------------------------------------------------------- |
-| Oven turned on              | :heavy_check_mark: Power `Switch`                                                  |
-| Oven turned off             | :heavy_check_mark: Power `Switch`                                                  |
-| Oven started                | :heavy_check_mark: Program `Switch` and `Active`                                   |
-| Oven finished               | :heavy_check_mark: Program `Switch`, `Active`. and `Stateless Programmable Switch` |
-| Oven clock timer elapsed    | :heavy_check_mark: `Stateless Programmable Switch`                                 |
-| Preheat temperature reached | :heavy_check_mark: `Stateless Programmable Switch`                                 |
-| Door opened                 | :heavy_check_mark: `Current Door State`                                            |
-| Door closed                 | :heavy_check_mark: `Current Door State`                                            |
-| Child lock deactivated      | :heavy_multiplication_x: Not supported (no API event)                              |
+| IFTTT Trigger               | HomeKit Equivalent                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------- |
+| Oven turned on              | :heavy_check_mark: Power `Switch`                                                                 |
+| Oven turned off             | :heavy_check_mark: Power `Switch`                                                                 |
+| Oven started                | :heavy_check_mark: Program `Switch` (configurable) and `Active`                                   |
+| Oven finished               | :heavy_check_mark: Program `Switch` (configurable), `Active`. and `Stateless Programmable Switch` |
+| Oven clock timer elapsed    | :heavy_check_mark: `Stateless Programmable Switch`                                                |
+| Preheat temperature reached | :heavy_check_mark: `Stateless Programmable Switch`                                                |
+| Door opened                 | :heavy_check_mark: `Current Door State`                                                           |
+| Door closed                 | :heavy_check_mark: `Current Door State`                                                           |
+| Child lock deactivated      | :heavy_multiplication_x: Not supported (no API event)                                             |
 
 ### Actions
 
@@ -175,41 +175,41 @@ The lack of [[Oven-Scope|Scopes]] can be overcome by using [homebridge-ifttt](ht
 
 ### Triggers
 
-| IFTTT Trigger   | HomeKit Equivalent                                                 |
-| --------------- | ------------------------------------------------------------------ |
-| Roxxter started | :heavy_check_mark: Program `Switch`, `Active`, and `Status Active` |
+| IFTTT Trigger   | HomeKit Equivalent                                                                |
+| --------------- | --------------------------------------------------------------------------------- |
+| Roxxter started | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Status Active` |
 
 ### Actions
 
-| IFTTT Action         | HomeKit Equivalent                      |
-| -------------------- | --------------------------------------- |
-| Clean map            | :heavy_check_mark: Program `Switch`     |
-| Go home              | :heavy_check_mark: Program `Switch`     |
-| Change cleaning mode | :x: Not currently implemented           |
-| Stop program         | :heavy_check_mark: Program `Switch`     |
-| Pause program        | :heavy_check_mark: `Active`             |
-| Resume program       | :heavy_check_mark: `Active`             |
+| IFTTT Action         | HomeKit Equivalent                                 |
+| -------------------- | -------------------------------------------------- |
+| Clean map            | :heavy_check_mark: Program `Switch` (configurable) |
+| Go home              | :heavy_check_mark: Program `Switch` (configurable) |
+| Change cleaning mode | :x: Not currently implemented                      |
+| Stop program         | :heavy_check_mark: Program `Switch` (configurable) |
+| Pause program        | :heavy_check_mark: `Active`                        |
+| Resume program       | :heavy_check_mark: `Active`                        |
 
 ## [Home Connect Washer](https://ifttt.com/hc_washer) (Washer and WasherDryer)
 
 ### Triggers
 
-| IFTTT Trigger          | HomeKit Equivalent                                                                 |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| Cycle starts           | :heavy_check_mark: Program `Switch`, `Active`                                      |
-| Cycle is complete      | :heavy_check_mark: Program `Switch`, `Active`, and `Stateless Programmable Switch` |
-| Door opened            | :heavy_check_mark: `Current Door State`                                            |
-| Door closed            | :heavy_check_mark: `Current Door State`                                            |
-| i-Dos content 1 is low | :heavy_multiplication_x: Not supported (no API event)                              |
-| i-Dos content 2 is low | :heavy_multiplication_x: Not supported (no API event)                              |
+| IFTTT Trigger          | HomeKit Equivalent                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| Cycle starts           | :heavy_check_mark: Program `Switch` (configurable), `Active`                                      |
+| Cycle is complete      | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
+| Door opened            | :heavy_check_mark: `Current Door State`                                                           |
+| Door closed            | :heavy_check_mark: `Current Door State`                                                           |
+| i-Dos content 1 is low | :heavy_multiplication_x: Not supported (no API event)                                             |
+| i-Dos content 2 is low | :heavy_multiplication_x: Not supported (no API event)                                             |
 
 ### Actions
 
 | IFTTT Action           | HomeKit Equivalent                                      |
 | ---------------------- | ------------------------------------------------------- |
-| Start program          | :heavy_check_mark: Program `Switch`                     |
+| Start program          | :heavy_check_mark: Program `Switch` (configurable)      |
 | Start selected program | :x: Not currently implemented                           |
-| Stop program           | :heavy_check_mark: Program `Switch`                     |
+| Stop program           | :heavy_check_mark: Program `Switch` (configurable)      |
 | Pause program          | :heavy_check_mark: `Active`                             |
 | Resume program         | :heavy_check_mark: `Active`                             |
 | Turn off washer        | :heavy_multiplication_x: Not supported (no API support) |
