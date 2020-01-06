@@ -16,8 +16,9 @@ The format of the `config.json` file is:
         "clientid":     <clientid-string>,
         <haid-string #1>: {
             "programs": [{
-                "name": <program-name-string #1>,
-                "key":  <program-key-string #1>,
+                "name":        <program-name-string #1>,
+                "key":         <program-key-string #1>,
+                "selectonly":  true|false,
                 "options": {
                     <program-option-key-string #1>: <program-option-value #1>,
                     <program-option-key-string #2>: <program-option-value #2>,
@@ -25,16 +26,18 @@ The format of the `config.json` file is:
                     <program-option-key-string #n>: <program-option-value #n>
                 }
             },{
-                "name": <program-name-string #2>,
-                "key":  <program-key-string #2>,
+                "name":        <program-name-string #2>,
+                "key":         <program-key-string #2>,
+                "selectonly":  true|false,
                 "options": {
                     ...
                 }
             },{
                 ...
             },{
-                "name": <program-name-string #n>,
-                "key":  <program-key-string #n>,
+                "name":        <program-name-string #n>,
+                "key":         <program-key-string #n>,
+                "selectonly":  true|false,
                 "options": {
                     ...
                 }
@@ -61,6 +64,8 @@ Each appliance to be customised should have an object with a single `programs` k
 Each *program-object* must include a *program-name-member* that is used to identify the HomeKit `Switch`. The value of the `name` key should be a short human-readable description of the program. It must be unique (within the programs for that appliance), and should not contain any special characters.
 
 Each *program-object* must also include a *program-key-member*. The value of the `key` key specifies the identifier used by the Home Connect API to select the program. The same value can be used in multiple program objects, e.g. combined with different options. The supported values can be found in the `Identify` log output or the Home Connect API documentation.
+
+Each *program-object* may include a *program-selectonly-member*. If the value of the `selectonly` key is `true` then the HomeKit `Switch` only selects the program and its options, otherwise it start and stops the program.
 
 Each *program-object* may also include a *program-options-list-member* to modify behaviour of the program. The value of the `options` key is an object with key-value pairs for the options that should be changed from their defaults. It is not necessary to include all supported options. The `Identify` output attempts to list a valid value for each option. This is followed by a second key prefixed with an underscore (`_`) that provides details of the allowed values; either a list of supported enum values, or a description of the range and units for numeric values. (The option keys prefixed by an underscore are ignored when this plugin processes the `config.json` file so can be left as comments.)
 
@@ -135,6 +140,7 @@ The section between (but not including) the outer-most braces (`{` and `}`) can 
 * Remove any *program-object* for programs that are not required.
 * Remove the *program-options-list-member* (the `options` key and its value object) for any programs that should use its current or default values. Alternatively, remove any individual *program-option-member* for options that are not required.
 * Remove the *program-option-member* comments (those where the *program-option-key-string* begins with an underscore character).
+* Add a *program-selectonly-member* (`"selectonly": true`) to each program that should only be selected (rather than started or stopped).
 * Modify the remaining *program-option-value* values to customise the program options as required.
 
 It is also possible to duplicate a *program-object* to add variants of the program that specify different options. If this is done then the *program-name-member* must be modified to give each program a unique name.
@@ -143,7 +149,7 @@ It is also possible to duplicate a *program-object* to add variants of the progr
 
 As an example, to only create `Switch` services for two CoffeeMaker programs (instead of for all six programs that are supported by the simulator):
 1. `My Espresso` (95°C, very strong, small)
-1. `Coffee` (using the program's default options)
+1. `Coffee` (select but do not start the program, allowing its options to be adjusted on the appliance)
 
 then the following configuration could be used:
 ```JSON
@@ -154,16 +160,17 @@ then the following configuration could be used:
         "clientid":     "0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF",
         "BOSCH-HCS06COM1-846D1E984F70": {
             "programs": [{
-                "name": "My Espresso",
-                "key":  "ConsumerProducts.CoffeeMaker.Program.Beverage.Espresso",
+                "name":       "My Espresso",
+                "key":        "ConsumerProducts.CoffeeMaker.Program.Beverage.Espresso",
                 "options": {
                     "ConsumerProducts.CoffeeMaker.Option.CoffeeTemperature": "ConsumerProducts.CoffeeMaker.EnumType.CoffeeTemperature.95C",
                     "ConsumerProducts.CoffeeMaker.Option.BeanAmount":        "ConsumerProducts.CoffeeMaker.EnumType.BeanAmount.VeryStrong",
                     "ConsumerProducts.CoffeeMaker.Option.FillQuantity":      40
                 }
             },{
-                "name": "Coffee",
-                "key":  "ConsumerProducts.CoffeeMaker.Program.Beverage.Coffee"
+                "name":       "Coffee",
+                "key":        "ConsumerProducts.CoffeeMaker.Program.Beverage.Coffee",
+                "selectonly": true
             }]
         }
     }]
