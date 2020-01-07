@@ -49,8 +49,14 @@ Some additional functionality is supported for cooking appliances:
 
 Some additional functionality is supported for cooling appliances:
 
-|                                     | Freezer | FridgeFreezer | Refrigerator | WineCooler |
-| ----------------------------------- | :-----: | :-----------: | :----------: | :--------: |
-| **Freezer door alarm event**        | Notify  | Notify        | -            | -          |
-| **Refrigerator door alarm event**   | -       | Notify        | Notify       | -          |
-| **Freezer temperature alarm event** | Notify  | Notify        | -            | -          |
+|                                     | Freezer    | FridgeFreezer | Refrigerator | WineCooler |
+| ----------------------------------- | :--------: | :-----------: | :----------: | :--------: |
+| **Freezer door alarm event**        | Notify     | Notify        | -            | -          |
+| **Refrigerator door alarm event**   | -          | Notify        | Notify       | -          |
+| **Freezer temperature alarm event** | Notify     | Notify        | -            | -          |
+| **Freezer super mode**              | Read/Write | Read/Write    | -            | -          |
+| **Refrigerator super mode**         | -          | Read/Write    | Read/Write   | -          |
+| **Eco mode**                        | Read/Write | Read/Write    | Read/Write   | -          |
+| **Sabbath mode**                    | Read/Write | Read/Write    | Read/Write   | Read/Write |
+| **Vacation mode**                   | -          | Read/Write    | Read/Write   | -          |
+| **Fresh mode**                      | -          | Read/Write    | Read/Write   | -          |
