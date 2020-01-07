@@ -2,9 +2,9 @@
 
 One of the official ways to integrate Home Connect appliances with other ecosystems is via their [ITTTT](https://ifttt.com) services. This page summarises which IFTTT triggers and actions have corresponding functionality provided by this plugin.
 
-In many cases where IFTTT provides more capabilities than this plugin it is due to Home Connect API limitations; either the functionality is not exposed by the documented public [API](https://developer.home-connect.com/docs), or (in the case of Oven appliances) the required authorisation [[Scopes]] are not granted. In other cases it is because there are no appropriate [[HomeKit Services and Characteristics|HomeKit Mapping]].
+In many cases where IFTTT provides more capabilities than this plugin it is due to Home Connect API limitations; either the functionality is not exposed by the documented public [API](https://developer.home-connect.com/docs), or (in the case of Oven appliances) the required authorisation [[Scopes]] are not granted. In other cases it is because there are no appropriate [[HomeKit Services and Characteristics|HomeKit Mapping]]. In all of these cases it is possible to use [homebridge-ifttt](https://www.npmjs.com/package/homebridge-ifttt) (or the [Shortcuts](https://support.apple.com/en-gb/guide/shortcuts/welcome/ios) app) to trigger [IFTTT Maker Webhooks](https://ifttt.com/maker_webhooks).
 
-IFTTT does not support all of the Home Connect appliance types that are handled by this plugin. It also omits some functionality that this plugin implements. Neither of these are listed here.
+Conversely, IFTTT does not support all of the Home Connect appliance types that are handled by this plugin. It also omits some functionality that this plugin implements. Neither of these are listed here.
 
 ## [Home Connect Coffee Machine](https://ifttt.com/hc_coffee_machine) (CoffeeMaker)
 
@@ -168,8 +168,6 @@ IFTTT does not support any actions for Hob appliances.
 | Stop program       | :heavy_multiplication_x: Not supported (requires `Oven-Control` scope) |
 | Turn on oven       | :heavy_check_mark: Power `Switch`                                      |
 | Turn off oven      | :heavy_check_mark: Power `Switch`                                      |
-
-The lack of [[Oven-Scope|Scopes]] can be overcome by using [homebridge-ifttt](https://www.npmjs.com/package/homebridge-ifttt) (or the [Shortcuts](https://support.apple.com/en-gb/guide/shortcuts/welcome/ios) app) to trigger [IFTTT Maker Webhooks](https://ifttt.com/maker_webhooks).
 
 ## [Home Connect Roxxter](https://ifttt.com/hc_cleaning_robot) (CleaningRobot)
 
