@@ -18,6 +18,7 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Home Appliance` *(custom)*     | `Program Mode`              | Remote control enable / local control status    |
 | `Switch`                        | `On`                        | Power on/off                                    |
 | `Switch`                        | `On`                        | Program select/start/stop (or monitor)          |
+| `Switch`                        | `On`                        | Cooling modes                                   |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
 | `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                         |
 | `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                      |
@@ -75,6 +76,10 @@ For non-Oven appliances:
 * Turning a switch off stops the active program.
 
 Unfortunately, due to Home Connect API permission issues it is not possible for this plugin to control Oven appliances. For this reason, the `Switch` services are read-only and just indicate whether a program is running. See [Home Connect Scopes](Scopes) for more details.
+
+## `Switch` Services for Cooling Modes
+
+Cooling appliances often support special modes (super, vacation, fresh, eco, and sabbath). A `Switch` service is created for each supported mode allowing it to be switched on or off, and the current status viewed.
 
 ## `Stateless Programmable Switch` Services for Events
 
