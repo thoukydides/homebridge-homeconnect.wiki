@@ -112,12 +112,12 @@ IFTTT does not support any actions for Hob appliances.
 
 ### Actions
 
-| IFTTT Action                             | HomeKit Equivalent              |
-| ---------------------------------------- | ------------------------------- |
-| Set refrigerator temperature             | :x: No suitable HomeKit service |
-| Set freezer temperature                  | :x: No suitable HomeKit service |
-| Activate refrigerator Super Cooling mode | :x: Not currently implemented   |
-| Activate freezer Super Freezing mode     | :x: Not currently implemented   |
+| IFTTT Action                             | HomeKit Equivalent               |
+| ---------------------------------------- | -------------------------------- |
+| Set refrigerator temperature             | :x: No suitable HomeKit service  |
+| Set freezer temperature                  | :x: No suitable HomeKit service  |
+| Activate refrigerator Super Cooling mode | :heavy_check_mark: Mode `Switch` |
+| Activate freezer Super Freezing mode     | :heavy_check_mark: Mode `Switch` |
 
 ## [Home Connect Hood](https://ifttt.com/hc_hood) (Hood)
 
