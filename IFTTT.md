@@ -79,7 +79,7 @@ IFTTT does not support any actions for Hob appliances.
 
 | IFTTT Trigger                | HomeKit Equivalent                                                                                |
 | ---------------------------- | ------------------------------------------------------------------------------------------------- |
-| Cycle starts                 | :heavy_check_mark: Program `Switch` (configurable), `Active`                                      |
+| Cycle starts                 | :heavy_check_mark: Program `Switch` (configurable) and `Active`                                      |
 | Cycle is complete            | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
 | Door opened                  | :heavy_check_mark: `Current Door State`                                                           |
 | Door closed                  | :heavy_check_mark: `Current Door State`                                                           |
@@ -194,7 +194,7 @@ IFTTT does not support any actions for Hob appliances.
 
 | IFTTT Trigger          | HomeKit Equivalent                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------- |
-| Cycle starts           | :heavy_check_mark: Program `Switch` (configurable), `Active`                                      |
+| Cycle starts           | :heavy_check_mark: Program `Switch` (configurable) and `Active`                                      |
 | Cycle is complete      | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
 | Door opened            | :heavy_check_mark: `Current Door State`                                                           |
 | Door closed            | :heavy_check_mark: `Current Door State`                                                           |
