@@ -1,6 +1,6 @@
 # HomeKit Services and Characteristics
 
-HomeKit does not define services and characteristics that are appropriate for most home appliances, other than for switching their power on/off. Only Hood appliances can be properly supported by HomeKit currently. Hence, this plugin provides a non-standard `Home Appliance` service to group capabilities that are not natively supported by Apple-defined services.
+HomeKit does not define services and characteristics that are appropriate for most home appliances, other than for switching their power on/off. Only Hood appliances can be properly supported by HomeKit currently. Hence, this plugin adds extra characteristics to the main power `Switch service.
 
 The following HomeKit services and characteristic are used by this plugin.
 
@@ -10,15 +10,15 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Accessory Information`         | `Manufacturer`              | Appliance manufacturer                          |
 | `Accessory Information`         | `Model`                     | Appliance model number (E-Nr)                   |
 | `Accessory Information`         | `Serial Number`             | Appliance `haID` (Home Appliance ID)            |
-| `Home Appliance` *(custom)*     | `Current Door State`        | Door open/closed                                |
-| `Home Appliance` *(custom)*     | `Remaining Duration`        | Program progress                                |
-| `Home Appliance` *(custom)*     | `Active`                    | Operation state program running                 |
-| `Home Appliance` *(custom)*     | `Status Active`             | Operation state normal operation                |
-| `Home Appliance` *(custom)*     | `Status Fault`              | Operation state error                           |
-| `Home Appliance` *(custom)*     | `Program Mode`              | Remote control enable / local control status    |
-| `Switch`                        | `On`                        | Power on/off                                    |
-| `Switch`                        | `On`                        | Program select/start/stop (or monitor)          |
-| `Switch`                        | `On`                        | Cooling modes                                   |
+| `Switch` *(power)*              | `On`                        | Power on/off                                    |
+| `Switch` *(power)*              | `Current Door State`        | Door open/closed                                |
+| `Switch` *(power)*              | `Remaining Duration`        | Program progress                                |
+| `Switch` *(power)*              | `Active`                    | Operation state program running                 |
+| `Switch` *(power)*              | `Status Active`             | Operation state normal operation                |
+| `Switch` *(power)*              | `Status Fault`              | Operation state error                           |
+| `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status    |
+| `Switch` *(program)*            | `On`                        | Program select/start/stop (or monitor)          |
+| `Switch` *(cooling mode)*       | `On`                        | Cooling modes                                   |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
 | `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                         |
 | `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                      |
@@ -33,11 +33,19 @@ The following HomeKit services and characteristic are used by this plugin.
 
 All HomeKit accessories support an `Accessory Information` service. This plugin uses its `Manufacturer`, `Model`, and `Serial Number` characteristics to report information about the appliance. It also uses the `Identify` routine to trigger reading information from the appliance, such as details of its supported programs, which are then written to the Homebridge log file.
 
-## `Home Appliance` Service
+## `Switch` Service for Power
 
-This plugin creates a (non-standard) `Home Appliance` service for each appliance, which is used to indicate the current status of the appliance.
+This plugin creates a `Switch` for each appliance's power state.
 
-For appliances that have a door the `Current Door State` characteristic is set to the last state (open or closed) reported by the appliance. FridgeFreezer appliances have multiple doors, but the Home Connect API does not distinguish between them and just reports whether the action was to open or close a door. However, for those appliances the door alarm events can be used to trigger automations.
+For appliances that do not support being switched off via the Home Connect API (which surprisingly includes Dryer, Washer, and WasherDryer appliances) this `Switch` is read-only, i.e. it just indicates the state of the appliance.
+
+For other appliances the `Switch` allows the appliance to be switched on or off. (CleaningRobot, CoffeeMaker, CookProcessor, and Oven appliances actually switch to standby rather than off.)
+
+### Extra Power `Switch` Characteristics
+
+This plugin creates additional characteristics on the main power `Switch` service to indicate the current status of the appliance.
+
+For appliances that have a door, the `Current Door State` characteristic is set to the last state (open or closed) reported by the appliance. FridgeFreezer appliances have multiple doors, but the Home Connect API does not distinguish between them and just reports whether the action was to open or close a door. However, for those appliances the door alarm events can be used to trigger automations.
 
 For appliances that provide a countdown of the remaining program time this is reported in the `Remaining Duration` characteristic.
 
@@ -51,15 +59,7 @@ The `Program Mode` characteristic indicates the remote or local control status:
 * Else, if either remote control or remote start is disabled on the appliance then it is set to `No Programs Scheduled` (displayed as **MANUAL** in Elgato Eve, or **Program not Scheduled** in Home+).
 * Otherwise it is set to `Program Scheduled` (displayed as **SCHEDULE** in Elgato Even, or **Program Scheduled** in Home+).
 
-This service is not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
-
-## `Switch` Service for Power
-
-This plugin also creates a `Switch` for each appliance's power state.
-
-For appliances that do not support being switched off via the Home Connect API (which surprisingly includes Dryer, Washer, and WasherDryer appliances) this `Switch` is read-only, i.e. it just indicates the state of the appliance.
-
-For other appliances the `Switch` allows the appliance to be switched on or off. (CleaningRobot, CoffeeMaker, CookProcessor, and Oven appliances actually switch to standby rather than off.)
+These characteristics are not part of the standard `Switch` service as defined by Apple, and are not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
 
 ## `Switch` Services for Programs
 
