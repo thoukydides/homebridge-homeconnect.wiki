@@ -4,20 +4,22 @@ A JSON *object* should be included for this plugin in the `"platforms"` array of
 
 ## Grammar
 
-| Component             |   | Definition |
-| --------------------- |:-:| ---------- |
-|                       |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *simulator-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member* ) * <br> `}` `]` |
-| *platform-member*     | = | `"platform"` `:` `"HomeConnect"` |
-| *clientid-member*     | = | `"clientid"` `:` *clientid-string* |
-| *simulator-member*    | = | `"simulator"` `:` `true` |
-| *appliance-member*    | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
-| *programs-list-member*     | = | `"programs"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-object* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-object* ) * ] <br> `]` |
-| *program-object*      | = | `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *program-name-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *program-key-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-selectonly-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-options-list-member* ] <br> `}` |
-| *program-name-member* | = |`"name"` `:` *program-name-string* |
-| *program-key-member*  | = | `"key"` `:` *program-key-string* |
-| *program-selectonly-member*  | = | `"selectonly"` `:` `true` |
+| Component                     |   | Definition |
+| ------------------------- |:-:| ---------- |
+|                               |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *simulator-member* ] <br>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *language-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member* ) * <br> `}` `]` |
+| *platform-member*             | = | `"platform"` `:` `"HomeConnect"` |
+| *clientid-member*             | = | `"clientid"` `:` *clientid-string* |
+| *simulator-member*            | = | `"simulator"` `:` `true` |
+| *language-member*             | = | `"language"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *language-api-member* <br> `}`
+| *language-api-member*         | = | `"api"` `:` *language-api-string* |
+| *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
+| *programs-list-member*        | = | `"programs"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-object* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-object* ) * ] <br> `]` |
+| *program-object*              | = | `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *program-name-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *program-key-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-selectonly-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-options-list-member* ] <br> `}` |
+| *program-name-member*         | = |`"name"` `:` *program-name-string* |
+| *program-key-member*          | = | `"key"` `:` *program-key-string* |
+| *program-selectonly-member*   | = | `"selectonly"` `:` `true` |
 | *program-options-list-member* | = | `"options"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-option-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-option-member* ) * ] <br> `}`|
-| *program-option-member* | = | *program-option-key-string* `:` *program-option-value* |
+| *program-option-member*       | = | *program-option-key-string* `:` *program-option-value* |
 
 ### *platform-member*
 
@@ -42,6 +44,12 @@ This member should be omitted (or have its value set to `false`) when connecting
 Each `appliance-member` customises the behaviour of a single appliance. A separate instance is required for each appliance to be customised. There can be zero or more instances, each with a unique *haid-string* key.
 
 The *haid-string* is the `haId` used to uniquely identify the appliance for the Home Connect API. It is comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `SIEMENS-HB678GBS6B-0123456789AB`). This can be found within HomeKit apps as the appliance's *Serial Number*. It is also written to the Homebridge log file after using the HomeKit `Identify` method on the accessory (and as part of the Home Connect request URLs when debug is enabled by starting Homebridge with the `-D` option).
+
+### *language-api-member*
+
+The value for the `api` key (within the `language` object) can be used to specify the language that is used for the Home Connect API. Use one of the [Supported Language Tags](https://developer.home-connect.com/docs/general/languages) listed in the Home Connect documentation. If this option is not specified then the default is `en-GB` for British English.
+
+This setting currently only affects the names of the `Switch` services used to start programs.
 
 ### *programs-list-member*
 
