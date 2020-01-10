@@ -14,6 +14,10 @@ The format of the `config.json` file is:
     [{
         "platform":     "HomeConnect",
         "clientid":     <clientid-string>,
+        "language": {
+            "api":      "en-GB",
+        },
+        "simulator":    false,
         <haid-string #1>: {
             "programs": [{
                 "name":        <program-name-string #1>,
