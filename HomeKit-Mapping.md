@@ -51,7 +51,7 @@ For appliances that provide a countdown of the remaining program time this is re
 
 The `Active`, `Status Active`, and `Status Fault` characteristics are used to indicate the operation state of the appliance:
 * `Active` is set when a program is currently running (including delayed start and in the process of aborting). For appliances that support pause and resume this characteristic also controls that functionality.
-* `Status Active` is cleared if a program is active but not running normally (e.g. when it is paused, requires user interaction, has an error, or is in the process of aborting). (Elgato Even only shows this status when it is active.)
+* `Status Active` is cleared if a program is active but not running normally (e.g. when it is paused, requires user interaction, has an error, or is in the process of aborting). (Elgato Eve only shows this status when it is active.)
 * `Status Error` indicates when the appliance actually reports an error. (Elgato Eve only shows this status when it is active.)
 
 The `Program Mode` characteristic indicates the remote or local control status:
