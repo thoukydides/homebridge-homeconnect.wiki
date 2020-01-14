@@ -61,7 +61,7 @@ When included the value must be an array of *program-object* values, each of whi
 
 ### *program-name-member*
 
-Each *program-object* includes a `program-name-string` to provide a short human-readable description of the program. This is used to identify the HomeKit Switch. For a particular appliance each `program-name-string` must be unique (but the same value can be used for programs on different appliances).
+Each *program-object* includes a `program-name-string` to provide a short human-readable description of the program. This is used to identify the HomeKit `Switch`. For a particular appliance each `program-name-string` must be unique (but the same value can be used for programs on different appliances).
 
 HomeKit has restrictions on the characters that can be included in the names of characteristics. It is safest to only use alphanumeric characters (letters and numbers), although hyphens (`-`) and apostrophes (`'`) can be included as long as they are not the first or last character of the string.
 
