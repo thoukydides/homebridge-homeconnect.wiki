@@ -125,8 +125,8 @@ IFTTT does not support any actions for Hob appliances.
 
 | IFTTT Trigger                                 | HomeKit Equivalent                                     |
 | --------------------------------------------- | ------------------------------------------------------ |
-| Hood turned on                                | :heavy_check_mark: Power `Switch`, `Fan`, and `Active` |
-| Hood turned off                               | :heavy_check_mark: Power `Switch`, `Fan`, and `Active` |
+| Hood turned on                                | :heavy_check_mark: Power `Switch` and `Fan`            |
+| Hood turned off                               | :heavy_check_mark: Power `Switch` and `Fan`            |
 | Carbon filter saturation nearly reached       | :heavy_multiplication_x: Not supported (no API event)  |
 | Grease filter saturation reached              | :heavy_multiplication_x: Not supported (no API event)  |
 | Regenerative carbon filter saturation reached | :heavy_multiplication_x: Not supported (no API event)  |
