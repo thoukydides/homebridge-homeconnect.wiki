@@ -12,18 +12,19 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Accessory Information`         | `Serial Number`             | Appliance `haID` (Home Appliance ID)            |
 | `Switch` *(power)*              | `On`                        | Power on/off                                    |
 | `Switch` *(power)*              | `Current Door State`        | Door open/closed                                |
-| `Switch` *(power)*              | `Remaining Duration`        | Program progress                                |
-| `Switch` *(power)*              | `Active`                    | Operation state program running                 |
-| `Switch` *(power)*              | `Status Active`             | Operation state normal operation                |
-| `Switch` *(power)*              | `Status Fault`              | Operation state error                           |
 | `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status    |
-| `Switch` *(program)*            | `On`                        | Program select/start/stop (or monitor)          |
+| `Switch` *(active program)*     | `On`                        | Operation state program running                 |
+| `Switch` *(active program)*     | `Status Active`             | Operation state normal operation                |
+| `Switch` *(active program)*     | `Status Fault`              | Operation state error                           |
+| `Switch` *(active program)*     | `Remaining Duration`        | Program progress                                |
+| `Switch` *(specific program)*   | `On`                        | Program select/start/stop (or monitor)          |
 | `Switch` *(cooling mode)*       | `On`                        | Cooling modes                                   |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
 | `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                         |
 | `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                      |
 | `Fan` *(v2)*                    | `Target Fan State`          | Hood fan manual/automatic                       |
 | `Fan` *(v2)*                    | `Rotation Speed`            | Hood fan speed                                  |
+| `Fan` *(v2)*                    | `Remaining Duration`        | Program progress                                |
 | `Lightbulb`                     | `On`                        | Hood *(ambient or functional)* light on/off     |
 | `Lightbulb`                     | `Brightness`                | Hood *(ambient or functional)* light brightness |
 | `Lightbulb`                     | `Hue`                       | Hood *(ambient)* light colour                   |
@@ -47,17 +48,24 @@ This plugin creates additional characteristics on the main power `Switch` servic
 
 For appliances that have a door, the `Current Door State` characteristic is set to the last state (open or closed) reported by the appliance. FridgeFreezer appliances have multiple doors, but the Home Connect API does not distinguish between them and just reports whether the action was to open or close a door. However, for those appliances the door alarm events can be used to trigger automations.
 
-For appliances that provide a countdown of the remaining program time this is reported in the `Remaining Duration` characteristic.
-
-The `Active`, `Status Active`, and `Status Fault` characteristics are used to indicate the operation state of the appliance:
-* `Active` is set when a program is currently running (including delayed start and in the process of aborting). For appliances that support pause and resume this characteristic also controls that functionality.
-* `Status Active` is cleared if a program is active but not running normally (e.g. when it is paused, requires user interaction, has an error, or is in the process of aborting). (Elgato Eve only shows this status when it is active.)
-* `Status Error` indicates when the appliance actually reports an error. (Elgato Eve only shows this status when it is active.)
-
 The `Program Mode` characteristic indicates the remote or local control status:
 * If the appliance is being manually controlled locally then it is set to `Program Scheduled, currently overriden to manual mode` (displayed as **OVERRIDE** in Elgato Eve, or **Manual Mode** in Home+).
 * Else, if either remote control or remote start is disabled on the appliance then it is set to `No Programs Scheduled` (displayed as **MANUAL** in Elgato Eve, or **Program not Scheduled** in Home+).
 * Otherwise it is set to `Program Scheduled` (displayed as **SCHEDULE** in Elgato Even, or **Program Scheduled** in Home+).
+
+These characteristics are not part of the standard `Switch` service as defined by Apple, and are not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
+
+## `Switch` Service for Active Program
+
+For most appliances that support programs a `Switch` service indicates when a program is currently running (including delayed start and in the process of aborting). For appliances that support pause and resume this also controls that functionality.
+
+### Extra Active Program `Switch` Characteristics
+
+The `Status Active` and `Status Fault` characteristics are used to indicate the operation state of the appliance:
+* `Status Active` is cleared if a program is active but not running normally (e.g. when it is paused, requires user interaction, has an error, or is in the process of aborting). (Elgato Eve only shows this status when it is active.)
+* `Status Error` indicates when the appliance actually reports an error. (Elgato Eve only shows this status when it is active.)
+
+For appliances that provide a countdown of the remaining program time this is reported in the `Remaining Duration` characteristic.
 
 These characteristics are not part of the standard `Switch` service as defined by Apple, and are not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
 
@@ -96,3 +104,9 @@ A `Fan` *(v2)* service provides control over the Hood's fan programs (instead of
 If the Hood incorporates a *functional light* then a *Lightbulb* service allows it to be switched on and off, and its brightness adjusted.
 
 If the Hood incorporates an *ambient light* then a second *Lightbulb* service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
+
+### Extra `Fan` Characteristic
+
+The remaining program time (for fan run-on) is reported in the `Remaining Duration` characteristic.
+
+This characteristic is not part of the standard `Fan` service as defined by Apple, and is not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
