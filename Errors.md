@@ -1,0 +1,45 @@
+# Error Messages
+
+Like most Homebridge plugins, this plugin logs information at different levels based on its severity:
+* **Error** *(red bold)*: Errors that might be important. This is also used to highlight the authorisation URL.
+* **Warn** *(yellow)*: Something unusual has happened that may merit special attention, e.g. restricted functionality due to a configuration error.
+* **Log** *(white)*: Normal activity.
+* **Debug** *(grey)*: This is used for more verbose and technical information that is useful for debugging problems with this plugin. It includes stack backtraces for errors, and a list of all Home Connect API requests that are issued.
+
+The **Debug** log level is hidden unless Homebridge is run with `-D` added to its command line. Please enable this when reporting an issue with this plugin. It is very difficult to debug issues without this level of logging.
+
+Note that Homebridge supports a second debug mode enabled using the `DEBUG=*` environment variable. This enables tracing of [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS) HomeKit exchanges. It does not affect logging by this plugin.
+
+## Home Connect API Errors
+
+The Homebridge log file shows all errors returned by the Home Connect API. In most cases this does **not** indicate a problem with this plugin.
+
+An incomplete list of Home Connect API errors can be found in the [API Errors](https://developer.home-connect.com/docs/general/apierrors) documentation.
+
+Some common cases are described in the following sections.
+
+### Home Connect API Unavailable
+
+The Home Connect service is sometimes unavailable, e.g. during maintenance. When this happens requests from this plugin are rejected with a variety of error messages. These include:
+* `Proxy Error`
+* `Gateway Time-out`
+* `Internal Server Error`
+* `Service Temporarily Unavailable`
+* `HomeAppliance did not respond in time. [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
+* `HomeAppliance did not respond to connection initialization requests in time, it might be offline [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
+* `Timeout on Home Connect subsystem. Please try it again. [SDK.Error.504.GatewayTimeout]`
+
+In particularly serious cases it is not even possible to establish an HTTPS connection to the Home Connect server. This results error messages such as:
+* `Client network socket disconnected before secure TLS connection was established`
+* `connect ETIMEDOUT`
+
+None of these are due to problems with this plugin. In most cases the plugin will recover when the Home Connect servers start responding correctly.
+
+### Expected Home Connect API Errors
+
+Many errors are expected and unavoidable. This plugin attempts to minimise these cases, e.g. by only issuing a request if it is expected to succeed based on knowledge of the appliance state, and caching the results of requests that are not expected to change. This is done to minimise the risk of exceeding the [[Home Connect Rate Limits|Rate Limits]].
+
+Some examples of expected errors include:
+* At start-up this plugin needs to identify the appliance capabilities, e.g. whether a Hood supports ambient lighting. The only way to do this is to query the corresponding setting, which returns an error (usually `SDK.Error.UnsupportedSetting` from the physical appliances or `SDK.Simulator.InternalError` from the simulator) if the appliance does not support that functionality.
+* After connection to an appliance has been lost and re-established it is necessary to poll the current state. This results in errors for state that is not currently available, e.g. when querying the currently selected program when none is selected.
+* Sometimes an appliance is unable to respond to a request because it is not in the necessary state.
