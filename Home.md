@@ -16,4 +16,5 @@ Home Connect home appliances plugin for [Homebridge](https://github.com/nfarina/
 * [[If This Then That (IFTTT)|IFTTT]]
 * [[Home Connect Authorisation Scopes|Scopes]] *or* why Oven appliances cannot be controlled
 * [[Home Connect Rate Limiting|Rate Limits]] *or* how to avoid your account being locked
+* [[Error Messages|Errors]]
 * [[Tested Appliances|Testing]]
