@@ -8,5 +8,6 @@
 * [[HomeKit Mapping]]
 * [[IFTTT]]
 * [[Scopes]]
+* [[Errors]]
 * [[Rate Limits]]
 * [[Testing]]
