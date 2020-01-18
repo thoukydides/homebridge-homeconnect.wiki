@@ -2,6 +2,12 @@
 
 A JSON *object* should be included for this plugin in the `"platforms"` array of Homebridge's `config.json` file.
 
+## Homebridge Config UI X
+
+The easiest way to configure this plugin is via the [homebridge-config-ui-x](https://github.com/oznu/homebridge-config-ui-x) graphical settings editor.
+
+The configuration schema file is dynamically updated with the Home Connect authorisation URL and the appropriate options for the connected appliances. This is only possible if the plugin has write permission for the `config.schema.json` file in its installation directory. If Homebridge is run as a different user to that used for the installation then it may be necessary to change the file permissions manually.
+
 ## Grammar
 
 | Component                     |   | Definition |
@@ -12,10 +18,11 @@ A JSON *object* should be included for this plugin in the `"platforms"` array of
 | *simulator-member*            | = | `"simulator"` `:` `true` |
 | *language-member*             | = | `"language"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *language-api-member* <br> `}`
 | *language-api-member*         | = | `"api"` `:` *language-api-string* |
-| *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
+| *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *addprograms-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
+| *addprograms-member*         | = | `"addprograms"` `:` `"none"` \| `"auto"` \| `"custom"` |
 | *programs-list-member*        | = | `"programs"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-object* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-object* ) * ] <br> `]` |
 | *program-object*              | = | `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *program-name-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *program-key-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-selectonly-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-options-list-member* ] <br> `}` |
-| *program-name-member*         | = |`"name"` `:` *program-name-string* |
+| *program-name-member*         | = | `"name"` `:` *program-name-string* |
 | *program-key-member*          | = | `"key"` `:` *program-key-string* |
 | *program-selectonly-member*   | = | `"selectonly"` `:` `true` |
 | *program-options-list-member* | = | `"options"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-option-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-option-member* ) * ] <br> `}`|
@@ -50,6 +57,13 @@ The *haid-string* is the `haId` used to uniquely identify the appliance for the 
 The value for the `api` key (within the `language` object) can be used to specify the language that is used for the Home Connect API. Use one of the [Supported Language Tags](https://developer.home-connect.com/docs/general/languages) listed in the Home Connect documentation. If this option is not specified then the default is `en-GB` for British English.
 
 This setting currently only affects the names of the `Switch` services used to start programs.
+
+### *addprograms-member*
+
+The value for the `addprograms` key is not currently used by this plugin. It is only included in the configuration schema (`config.schema.json`) as workaround for [homebridge-config-ui-x](https://github.com/oznu/homebridge-config-ui-x) limitations. The possible values are:
+* `"none"`: Set *programs-list-member* to `"programs": []`.
+* `"auto"`: Removes *programs-list-member* from the configuration.
+* `"custom"`: Manual configuration of *programs-list-member*.
 
 ### *programs-list-member*
 
