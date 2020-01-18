@@ -6,7 +6,9 @@ By default this plugin creates a `Switch` for each program that the appliance su
 
 ## Customising Programs
 
-The easiest way to customise the list of programs for an appliance is to use HomeKit's `Identify` mechanism, which triggers this plugin to write a template configuration to the Homebridge log file. Unfortunately, Apple's Home app in iOS 13 does not appear to provide a way to trigger the `Identify` routine, so use one of the recommended third-party [[HomeKit Apps]] instead.
+The easiest way to configure this plugin is via the [homebridge-config-ui-x](https://github.com/oznu/homebridge-config-ui-x) graphical settings editor. This plugin dynamically updates its configuration schema with details of the programs and options supported by each connected appliance.
+
+Otherwise, use HomeKit's `Identify` mechanism to trigger this plugin to write a template configuration to the Homebridge log file. Unfortunately, Apple's Home app in iOS 13 does not appear to provide a way to trigger the `Identify` routine, so use one of the recommended third-party [[HomeKit Apps]] instead.
 
 The format of the `config.json` file is:
 ```
