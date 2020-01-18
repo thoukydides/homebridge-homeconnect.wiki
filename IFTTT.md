@@ -65,13 +65,13 @@ IFTTT does not support any actions for Hob appliances.
 
 ### Actions
 
-| IFTTT Action           | HomeKit Equivalent                  |
-| ---------------------- | ----------------------------------- |
+| IFTTT Action           | HomeKit Equivalent                                 |
+| ---------------------- | -------------------------------------------------- |
 | Start program          | :heavy_check_mark: Program `Switch` (configurable) |
-| Start selected program | :x: Not currently implemented       |
+| Start selected program | :heavy_check_mark: Active `Switch`                 |
 | Stop program           | :heavy_check_mark: Program `Switch` (configurable) |
-| Turn on dishwasher     | :heavy_check_mark: Power `Switch`   |
-| Turn off dishwasher    | :heavy_check_mark: Power `Switch`   |
+| Turn on dishwasher     | :heavy_check_mark: Power `Switch`                  |
+| Turn off dishwasher    | :heavy_check_mark: Power `Switch`                  |
 
 ## [Home Connect Dryer](https://ifttt.com/hc_dryer) (Dryer and WasherDryer)
 
@@ -79,7 +79,7 @@ IFTTT does not support any actions for Hob appliances.
 
 | IFTTT Trigger                | HomeKit Equivalent                                                                                |
 | ---------------------------- | ------------------------------------------------------------------------------------------------- |
-| Cycle starts                 | :heavy_check_mark: Program `Switch` (configurable) and `Active`                                      |
+| Cycle starts                 | :heavy_check_mark: Program `Switch` (configurable) and `Active`                                   |
 | Cycle is complete            | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
 | Door opened                  | :heavy_check_mark: `Current Door State`                                                           |
 | Door closed                  | :heavy_check_mark: `Current Door State`                                                           |
@@ -92,7 +92,7 @@ IFTTT does not support any actions for Hob appliances.
 | ----------------------- | ------------------------------------------------------- |
 | Start automatic program | :heavy_check_mark: Program `Switch` (configurable)      |
 | Start time program      | :heavy_check_mark: Program `Switch` (configurable)      |
-| Start selected program  | :x: Not currently implemented                           |
+| Start selected program  | :heavy_check_mark: Active `Switch`                      |
 | Stop program            | :heavy_check_mark: Program `Switch` (configurable)      |
 | Pause program           | :heavy_check_mark: `Active`                             |
 | Resume program          | :heavy_check_mark: `Active`                             |
@@ -194,7 +194,7 @@ IFTTT does not support any actions for Hob appliances.
 
 | IFTTT Trigger          | HomeKit Equivalent                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------- |
-| Cycle starts           | :heavy_check_mark: Program `Switch` (configurable) and `Active`                                      |
+| Cycle starts           | :heavy_check_mark: Program `Switch` (configurable) and `Active`                                   |
 | Cycle is complete      | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
 | Door opened            | :heavy_check_mark: `Current Door State`                                                           |
 | Door closed            | :heavy_check_mark: `Current Door State`                                                           |
@@ -206,7 +206,7 @@ IFTTT does not support any actions for Hob appliances.
 | IFTTT Action           | HomeKit Equivalent                                      |
 | ---------------------- | ------------------------------------------------------- |
 | Start program          | :heavy_check_mark: Program `Switch` (configurable)      |
-| Start selected program | :x: Not currently implemented                           |
+| Start selected program | :heavy_check_mark: Active `Switch`                      |
 | Stop program           | :heavy_check_mark: Program `Switch` (configurable)      |
 | Pause program          | :heavy_check_mark: `Active`                             |
 | Resume program         | :heavy_check_mark: `Active`                             |
