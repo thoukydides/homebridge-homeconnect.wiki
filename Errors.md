@@ -35,6 +35,14 @@ In particularly serious cases it is not even possible to establish an HTTPS conn
 
 None of these are due to problems with this plugin. In most cases the plugin will recover when the Home Connect servers start responding correctly.
 
+### Home Connect API Bugs
+
+The Home Connect API has quite a few ~~bugs~~ features. Some that generate unexpected errors include:
+* `HomeAppliance reported an error [BSH.Common.Error.InvalidUIDValue]`
+  * This is returned when querying the supported programs for a Thermador Oven (PRD486WDHU/01) that does not support remote control. According to Home Connect developer support this should be fixed. ([#2](https://github.com/thoukydides/homebridge-homeconnect/issues/2))
+* `HomeAppliance reported an error [BSH.Common.Error.WriteRequest.NotAvailableByList]`
+  * One cause of this is attempting to switch an Bosch Oven (HB678GBS6B/50) appliance to standby. This used to work.
+
 ### Expected Home Connect API Errors
 
 Many errors are expected and unavoidable. This plugin attempts to minimise these cases, e.g. by only issuing a request if it is expected to succeed based on knowledge of the appliance state, and caching the results of requests that are not expected to change. This is done to minimise the risk of exceeding the [[Home Connect Rate Limits|Rate Limits]].
