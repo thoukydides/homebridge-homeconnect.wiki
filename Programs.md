@@ -87,9 +87,9 @@ Running `Identify` against the [simulated CoffeeMaker](https://developer.home-co
 [HomeConnect] [CoffeeMaker Simulator] BSH.Common.Status.RemoteControlStartAllowed=true
 [HomeConnect] [CoffeeMaker Simulator] connected=true
 ```
-The plugin then queries the appliance for its supported programs and the options that they each support. When it has collated the results it writes a line to the log summarising how many programs are currently available:
+The plugin then updates its cache of programs that the appliance supports. When it has collated the results it writes a line to the log summarising how many programs the appliance supports:
 ```
-[HomeConnect] [CoffeeMaker Simulator] 6 of 6 programs available
+[HomeConnect] [CoffeeMaker Simulator] 6 programs supported
 ```
 This is immediately followed by a JSON structure that describes all of the appliance's programs and their options:
 ```
