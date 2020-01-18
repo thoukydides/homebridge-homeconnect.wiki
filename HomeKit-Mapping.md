@@ -57,7 +57,19 @@ These characteristics are not part of the standard `Switch` service as defined b
 
 ## `Switch` Service for Active Program
 
-For most appliances that support programs a `Switch` service indicates when a program is currently running (including delayed start and in the process of aborting). For appliances that support pause and resume this also controls that functionality.
+For most appliances that support programs a `Switch` service indicates when a program is currently running (including delayed start and in the process of aborting). It also allows the currently selected program to be started, or the active program to be stopped. For appliances that support pause and resume this also controls that functionality.
+
+For non-Oven appliances:
+* Turning the switch on while the active program is paused attempts to resume it if supported by the appliance. Otherwise, it attempts to start the selected program. For this to work most appliances require:
+  * Connection to the Home Connect servers
+  * Powered on
+  * No active program
+  * [Remote control](https://developer.home-connect.com/docs/api/status/remotecontrolactivationstate) enabled
+  * [Remote program start](https://developer.home-connect.com/docs/api/status/remotestartallowancestate) enabled
+  * No recent local (manual) control
+* Turning a switch off attempts to pause the active program if supported by the appliance and the appliance is not in an error state. Otherwise it stops the active program.
+
+Unfortunately, due to Home Connect API permission issues it is not possible for this plugin to control Oven appliances. For this reason, the `Switch` service is read-only and just indicates whether a program is running. See [Home Connect Scopes](Scopes) for more details.
 
 ### Extra Active Program `Switch` Characteristics
 
@@ -77,9 +89,11 @@ By default a `Switch` is automatically created for each program that the applian
 
 For non-Oven appliances:
 * Turning a switch on attempts to either start (or just select) the corresponding program (with any configured options). For this to work most appliances require:
+  * Connection to the Home Connect servers
   * Powered on
   * No active program
-  * [Remote program start](https://developer.home-connect.com/docs/api/status/remotestartallowancestate) enabled (or [remote control](https://developer.home-connect.com/docs/api/status/remotecontrolactivationstate) if just selecting the program)
+  * [Remote control](https://developer.home-connect.com/docs/api/status/remotecontrolactivationstate) enabled
+  * [Remote program start](https://developer.home-connect.com/docs/api/status/remotestartallowancestate) enabled (not required if just selecting the program)
   * No recent local (manual) control
 * Turning a switch off stops the active program.
 
