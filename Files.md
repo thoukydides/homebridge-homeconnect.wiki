@@ -2,7 +2,17 @@
 
 This plugin stores state in a few different files within the `~/.homebridge` directory (or whichever directory Homebridge has been configured to use via its `-U` option).
 
-## Homebridge Platform Accessory
+## Homebridge
+
+### Platform Accessory
+
+### Persistent Cache
+
+Homebridge (or more specifically [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS) which implements the HomeKit Accessory Protocol) creates two files in `~/.homebridge/persist` (where `XXXXXXXXXXXX` is replaced by the Homebridge `username` specified in the `config.json` file):
+* `AccessoryInfo.XXXXXXXXXXXX.json`: Records internal HAP server information, such as encryption keys and the username.
+* `IdentifierCache.XXXXXXXXXXXX.json`: Records the HomeKit Accessory instance IDs (`aid`) and Service and Characteristic instance IDs (`iid`) that have been assigned.
+
+These files store critical information about all plugins installed in the Homebridge instance.
 
 ## Configuration Schema
 
