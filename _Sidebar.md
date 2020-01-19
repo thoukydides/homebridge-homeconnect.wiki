@@ -10,4 +10,5 @@
 * [[Scopes]]
 * [[Rate Limits]]
 * [[Errors]]
+* [[Files]]
 * [[Testing]]
