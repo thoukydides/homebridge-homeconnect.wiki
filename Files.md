@@ -6,7 +6,7 @@ This plugin stores state in a few different files within the `~/.homebridge` dir
 
 ### Platform Accessory
 
-This plugin implements a dynamic platform plugin. [Homebridge](https://github.com/nfarina/homebridge) stores full details of all platform accessories (with their services and characteristics) in `~/.homebridge-homeconnect/accessories/cachedAccessories`. A small amount of additional state is added to the `context` of each accessory to help clean-up unused services when the plugin configuration is changed.
+This plugin implements a dynamic platform plugin. [Homebridge](https://github.com/nfarina/homebridge) stores full details of all platform accessories (with their services and characteristics) in `~/.homebridge/accessories/cachedAccessories`. A small amount of additional state is added to the `context` of each accessory to help clean-up unused services when the plugin configuration is changed.
 
 ### Persistent Cache
 
