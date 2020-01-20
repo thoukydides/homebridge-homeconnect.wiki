@@ -28,7 +28,10 @@ Other Home Connect integrations have the same limitation, e.g. the [FHEM Wiki](h
 The Home Connect Developer Agreement suggests that permission to use these additional scopes may be granted via a Partner Agreement. Unfortunately, this is unlikely to be available to individuals because the Developer Agreement also says (in section 2.1):
 > This Agreement shall only apply to business Users. HC will not conclude any agreements based on these provisions with consumers within the meaning of Section 13 of the German Civil Code (*Bürgerliches Gesetzbuch,* “BGB”).
 
-However, Home Connect developer support invite [contact](https://developer.home-connect.com/support/contact) with any questions...
+Asking [Home Connect developer support](https://developer.home-connect.com/support/contact) about `Oven-Control` and `Hob-Control` scopes received the following response:
+> We are discussing your case, and similar internally now, while unfortunately like you noticed agreement with Home Connect is for business users, due to legal limitations, and potential risk of not correct usage of Hob (actually event with this scope it is not possible at this moment to control Hob via API, as there is no program which you could use) or Oven.  
+>
+> Never less I will inform you about results of this discussion soon
 
 ## Workaround using IFTTT
 
