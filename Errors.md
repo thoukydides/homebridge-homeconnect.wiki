@@ -45,7 +45,7 @@ The Home Connect API has quite a few ~~bugs~~ features. Some that generate unexp
 
 ### Expected Home Connect API Errors
 
-Many errors are expected and unavoidable. This plugin attempts to minimise these cases, e.g. by only issuing a request if it is expected to succeed based on knowledge of the appliance state, and caching the results of requests that are not expected to change. This is done to minimise the risk of exceeding the [[Home Connect Rate Limits|Rate Limits]].
+Many errors are expected and unavoidable. This plugin attempts to minimise these cases, e.g. by only issuing a request if it is expected to succeed based on knowledge of the appliance state, and caching the results of requests that are not expected to change. This is done to reduce the risk of exceeding the [[Home Connect Rate Limits|Rate Limits]].
 
 Some examples of expected errors include:
 * At start-up this plugin needs to identify the appliance capabilities, e.g. whether a Hood supports ambient lighting. The only way to do this is to query the corresponding setting, which returns an error (e.g. `SDK.Error.UnsupportedSetting` from the physical appliances or `SDK.Simulator.InternalError` from the simulator) if the appliance does not support that functionality.
