@@ -29,6 +29,9 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Lightbulb`                     | `Brightness`                | Hood *(ambient or functional)* light brightness |
 | `Lightbulb`                     | `Hue`                       | Hood *(ambient)* light colour                   |
 | `Lightbulb`                     | `Saturation`                | Hood *(ambient)* light colour                   |
+| `Battery Service`               | `Battery Level`             | CleaningRobot battery charge level              |
+| `Battery Service`               | `Status Low Battery`        | CleaningRobot battery charge level              |
+| `Battery Service`               | `Charging State`            | CleaningRobot docked and charging status        |
 
 ## `Accessory Information` Service
 
@@ -115,12 +118,21 @@ This plugin treats Hood appliances specially because HomeKit does support approp
 
 A `Fan` *(v2)* service provides control over the Hood's fan programs (instead of using `Switch` services). This allows the fan to be switched on or off, selection of manual or automatic mode, and (in manual mode) selection of the fan speed. If the fan supports intensive modes then these are treated as the highest fan speeds. (No control is provided over fan run-on.)
 
-If the Hood incorporates a *functional light* then a *Lightbulb* service allows it to be switched on and off, and its brightness adjusted.
+If the Hood incorporates a *functional light* then a `Lightbulb` service allows it to be switched on and off, and its brightness adjusted.
 
-If the Hood incorporates an *ambient light* then a second *Lightbulb* service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
+If the Hood incorporates an *ambient light* then a second `Lightbulb` service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
 
 ### Extra `Fan` Characteristic
 
 The remaining program time (for fan run-on) is reported in the `Remaining Duration` characteristic.
 
 This characteristic is not part of the standard `Fan` service as defined by Apple, and is not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
+
+## `Battery Service` Service for CleaningRobot appliances
+
+For CleaningRobot appliances this plugin creates a `Battery Service` to indicate the current battery status. Low battery status is indicated when the charge level falls to 15%.
+
+The `Charging State` characteristic is used to indicate both whether the appliance is connected to the docking station, and whether the battery is charging:
+* `Not Charging` is reported if the battery is currently charging.
+* `Charging` is reported if the appliance is connected to the docking station, but is not currently charging.
+* `Not Chargeable` is reported if the appliance is not connected to the docking station.
