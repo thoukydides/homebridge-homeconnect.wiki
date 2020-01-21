@@ -54,7 +54,7 @@ For appliances that have a door, the `Current Door State` characteristic is set 
 The `Program Mode` characteristic indicates the remote or local control status:
 * If the appliance is being manually controlled locally then it is set to `Program Scheduled, currently overriden to manual mode` (displayed as **OVERRIDE** in Elgato Eve, or **Manual Mode** in Home+).
 * Else, if either remote control or remote start is disabled on the appliance then it is set to `No Programs Scheduled` (displayed as **MANUAL** in Elgato Eve, or **Program not Scheduled** in Home+).
-* Otherwise it is set to `Program Scheduled` (displayed as **SCHEDULE** in Elgato Even, or **Program Scheduled** in Home+).
+* Otherwise it is set to `Program Scheduled` (displayed as **SCHEDULE** in Elgato Eve, or **Program Scheduled** in Home+).
 
 These characteristics are not part of the standard `Switch` service as defined by Apple, and are not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
 
