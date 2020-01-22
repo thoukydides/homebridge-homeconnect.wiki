@@ -6,7 +6,8 @@ A JSON *object* should be included for this plugin in the `"platforms"` array of
 
 The easiest way to configure this plugin is via the [homebridge-config-ui-x](https://github.com/oznu/homebridge-config-ui-x) graphical settings editor.
 
-The configuration schema file is dynamically updated with the Home Connect authorisation URL and the appropriate options for the connected appliances. This is only possible if the plugin has write permission for the `config.schema.json` file in its installation directory. If Homebridge is run as a different user to that used for the installation then it may be necessary to change the file permissions manually.
+The plugin dynamically updates its configuration schema with the Home Connect authorisation URL and the appropriate options for the connected appliances. This is stored as `~/.homebridge/.homebridge-homeconnect-v1.schema.json` (or in 
+Homebridge configuration directory specified using `-U` if different). This requires homebridge-config-ui-x version 4.8.1 or later.
 
 ## Grammar
 
