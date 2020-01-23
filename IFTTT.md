@@ -1,6 +1,6 @@
 # If This Then That (IFTTT) Comparison
 
-One of the official ways to integrate Home Connect appliances with other ecosystems is via their [ITTTT](https://ifttt.com) services. This page summarises which IFTTT triggers and actions have corresponding functionality provided by this plugin.
+One of the official ways to integrate Home Connect appliances with other ecosystems is via their [ITTTT](https://ifttt.com) services. This page lists the triggers and actions that IFTTT supports, and whether this plugin provides equivalent functionality.
 
 In many cases where IFTTT provides more capabilities than this plugin it is due to Home Connect API limitations; either the functionality is not exposed by the documented public [API](https://developer.home-connect.com/docs), or (in the case of Oven appliances) the required authorisation [[Scopes]] are not granted. In other cases it is because there are no appropriate [[HomeKit Services and Characteristics|HomeKit Mapping]]. In all of these cases it is possible to use [homebridge-ifttt](https://www.npmjs.com/package/homebridge-ifttt) (or the [Shortcuts](https://support.apple.com/en-gb/guide/shortcuts/welcome/ios) app) to trigger [IFTTT Maker Webhooks](https://ifttt.com/maker_webhooks).
 
