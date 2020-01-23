@@ -21,10 +21,12 @@ Some common cases are described in the following sections.
 ### Home Connect API Unavailable
 
 The Home Connect service is sometimes unavailable, e.g. during maintenance. When this happens requests from this plugin are rejected with a variety of error messages. These include:
+* `Bad Gateway`
 * `Proxy Error`
 * `Gateway Time-out`
 * `Internal Server Error`
 * `Service Temporarily Unavailable`
+* `Could not validate permissions to access HomeAppliance [500]`
 * `HomeAppliance did not respond in time. [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 * `HomeAppliance did not respond to connection initialization requests in time, it might be offline [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 * `Timeout on Home Connect subsystem. Please try it again. [SDK.Error.504.GatewayTimeout]`
