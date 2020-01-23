@@ -12,7 +12,7 @@ Note that Homebridge supports a second debug mode enabled using the `DEBUG=*` en
 
 ## Home Connect API Errors
 
-The Homebridge log file shows all errors returned by the Home Connect API. In most cases this does **not** indicate a problem with this plugin.
+All errors returned by the Home Connect API are written to the Homebridge log file. In most cases these do **not** indicate a problem with this plugin.
 
 An incomplete list of Home Connect API errors can be found in the [API Errors](https://developer.home-connect.com/docs/general/apierrors) documentation.
 
