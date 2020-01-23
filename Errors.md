@@ -39,7 +39,7 @@ None of these are due to problems with this plugin. In most cases the plugin wil
 
 The Home Connect API has some ~~bugs~~ features. Some that generate unexpected and undocumented errors include:
 * `HomeAppliance reported an error [BSH.Common.Error.InvalidUIDValue]`
-  * This is returned when querying the supported programs for a Thermador Oven (PRD486WDHU/01) that does not support remote control. According to Home Connect developer support this should be fixed. ([#2](https://github.com/thoukydides/homebridge-homeconnect/issues/2))
+  * This was returned when querying the supported programs for a Thermador Oven (PRD486WDHU/01) that does not support remote control. The Home Connect API was modified to only return details for ovens that are fully supported. ([#2](https://github.com/thoukydides/homebridge-homeconnect/issues/2))
 * `HomeAppliance reported an error [BSH.Common.Error.WriteRequest.NotAvailableByList]`
   * One cause of this is attempting to switch an Bosch Oven (HB678GBS6B/50) appliance to standby. This used to work.
 
