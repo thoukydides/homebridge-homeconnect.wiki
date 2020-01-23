@@ -8,7 +8,7 @@ Like most Homebridge plugins, this plugin logs information at different levels b
 
 The **Debug** log level is hidden unless Homebridge is run with `-D` added to its command line. Please enable this when reporting an issue with this plugin. It is very difficult to debug issues without this level of logging.
 
-Note that Homebridge supports a second debug mode enabled using the `DEBUG=*` environment variable. This enables tracing of [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS) HomeKit exchanges. It does not affect logging by this plugin.
+Note that Homebridge supports a second debug mode enabled using the `DEBUG=*` environment variable. This enables tracing of [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS) HomeKit exchanges. It does not affect logging by this plugin, and is rarely useful.
 
 ## Home Connect API Errors
 
