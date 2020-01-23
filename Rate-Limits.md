@@ -17,10 +17,3 @@ Some particularly strict limits are:
 These limits are especially easy to exceed by repeatedly clicking on a program's `Switch` when something is preventing remote control. Triggering programs via HomeKit automation could also result in excessive requests. This plugin attempts to trap the main scenarios where a start/stop would fail due to the appliance not being in a suitable state, but there may be some that it misses.
 
 Note that with Hood appliances, turning the fan on or switching it between manual and automatic mode counts as a program start. Turning the fan off counts as a program stop. (The functional and ambient lights do not involve programs.)
-
-## Maximum Number of Appliances
-
-The API also imposes a maximum of:
-> * 10 event monitoring channels per client and Home Connect user account
-
-This plugin uses one event monitoring channel per appliance. Hence, this plugin is likely to fail if there are more than ten appliances in the Home Connect user account.
