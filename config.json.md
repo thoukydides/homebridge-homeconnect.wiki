@@ -132,6 +132,7 @@ Use [JSONLint](https://jsonlint.com/) to check that the modified `config.json` f
 ## Home Connect Programs
 
 Descriptions of the available programs and their options can be found in the [Home Connect API documentation](https://developer.home-connect.com/docs):
+* [CleaningRobot](https://developer.home-connect.com/docs/cleaningrobot/supported_programs_and_options)
 * [CoffeeMaker](https://developer.home-connect.com/docs/coffee-maker/supported_programs_and_options)
 * [Dishwasher](https://developer.home-connect.com/docs/dishwasher/supported_programs_options)
 * [Dryer](https://developer.home-connect.com/docs/dryer/supported_programs_and_options)
