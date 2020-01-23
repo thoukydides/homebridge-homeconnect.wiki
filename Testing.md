@@ -8,7 +8,3 @@ This plugin was developed and tested with:
 ## Simulators
 
 Some additional testing was performed using the [Home Connect appliance simulators](https://developer.home-connect.com/simulator).
-
-## Hood Appliances
-
-This plugin implements significant additional functionality for Hood appliances that has not been tested. Please add any feedback relating to fan and functional/ambient light control to [issue #2](https://github.com/thoukydides/homebridge-homeconnect/issues/2).
