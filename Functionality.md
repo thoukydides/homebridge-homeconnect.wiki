@@ -14,7 +14,6 @@ This plugin supports the following general functionality for different appliance
 | **Operation state status**      | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read   | -                    | Read            |
 | **Remote/local control status** | -             | Read        | -             | Read       | Read                       | -                                                   | Read   | Read                 | Read            |
 
-* This plugin has only been [[tested with a few appliance types|Testing]].
 * :no_entry: Oven appliances cannot be controlled by this plugin due to the required [[Home Connect Authorisation Scopes|Scopes]] not being granted.
 * :tornado: For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances more appropriate `Fan` and `Lightbulb` service types are used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.
 
@@ -33,18 +32,16 @@ Some additional functionality is supported for cleaning appliances:
 
 Some additional functionality is supported for cooking appliances:
 
-|                                | CoffeeMaker | CookProcessor | Hob    | Hood                         | Oven   |
-| ------------------------------ | :---------: | :-----------: | :----: | :--------------------------: | :----: |
-| **Fan speed/auto control**     | -           | -             |        | Read/Write :crossed_fingers: | -      |
-| **Functional light control**   | -           | -             |        | Read/Write :crossed_fingers: | -      |
-| **Ambient light control**      | -           | -             |        | Read/Write :crossed_fingers: | -      |
-| **Timer finished event**       | -           | -             | Notify |                              | Notify |
-| **Preheat finished event**     | -           | -             | Notify |                              | Notify |
-| **Bean container empty event** | Notify      | -             | -      | -                            | -      |
-| **Water tank empty event**     | Notify      | -             | -      | -                            | -      |
-| **Drip tray full event**       | Notify      | -             | -      | -                            | -      |
-
-* :crossed_fingers: Control of the fan and light(s) in Hood appliances has been implemented but not been fully tested. Please add any feedback to [issue #2](https://github.com/thoukydides/homebridge-homeconnect/issues/2).
+|                                | CoffeeMaker | CookProcessor | Hob    | Hood       | Oven   |
+| ------------------------------ | :---------: | :-----------: | :----: | :--------: | :----: |
+| **Fan speed/auto control**     | -           | -             |        | Read/Write | -      |
+| **Functional light control**   | -           | -             |        | Read/Write | -      |
+| **Ambient light control**      | -           | -             |        | Read/Write | -      |
+| **Timer finished event**       | -           | -             | Notify | -          | Notify |
+| **Preheat finished event**     | -           | -             | Notify | -          | Notify |
+| **Bean container empty event** | Notify      | -             | -      | -          | -      |
+| **Water tank empty event**     | Notify      | -             | -      | -          | -      |
+| **Drip tray full event**       | Notify      | -             | -      | -          | -      |
 
 ## Cooling Appliances
 
