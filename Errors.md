@@ -23,6 +23,7 @@ Some common cases are described in the following sections.
 The Home Connect service is sometimes unavailable, e.g. during maintenance. When this happens requests from this plugin are rejected with a variety of error messages. These include:
 * `Bad Gateway`
 * `Proxy Error`
+* `Gateway Timeout`
 * `Gateway Time-out`
 * `Internal Server Error`
 * `Service Temporarily Unavailable`
