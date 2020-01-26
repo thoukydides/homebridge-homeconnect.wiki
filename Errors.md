@@ -31,6 +31,8 @@ The Home Connect service is sometimes unavailable, e.g. during maintenance. When
 * `HomeAppliance did not respond in time. [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 * `HomeAppliance did not respond to connection initialization requests in time, it might be offline [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 * `Timeout on Home Connect subsystem. Please try it again. [SDK.Error.504.GatewayTimeout]`
+* `502 - "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received an invalid\r\nresponse from an upstream server.<br />\r\nThe proxy server could not handle the request <em><a href=\"/api/homeappliances/SIEMENS-EX677LYV1E-68A40E279BB3/status\">GET&nbsp;/api/homeappliances/SIEMENS-EX677LYV1E-68A40E279BB3/status</a></em>.<p>\nReason: <strong>Error reading from remote server</strong></p></p>\n</body></html>\n"`
+* `503 - "The server was not able to produce a timely response to your request.\r\nPlease try again in a short while!"`
 * `503 - "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Temporarily Unavailable</title>\n</head><body>\n<h1>Service Temporarily Unavailable</h1>\n<p>The server is temporarily unable to service your\nrequest due to maintenance downtime or capacity\nproblems. Please try again later.</p>\n</body></html>\n"`
 
 In particularly serious cases it is not even possible to establish an HTTPS connection to the Home Connect server. This results error messages such as:
