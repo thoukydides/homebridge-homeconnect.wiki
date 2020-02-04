@@ -16,7 +16,7 @@ All errors returned by the Home Connect API are written to the Homebridge log fi
 
 An incomplete list of Home Connect API errors can be found in the [API Errors](https://developer.home-connect.com/docs/general/apierrors) documentation.
 
-Some common cases are described in the following sections. None of these cases are due to problems with this plugin. In most cases the plugin will recover when the Home Connect servers start responding correctly.
+Some common errors are described in the following sections. None of them are due to problems with this plugin. In most cases the plugin will recover when the Home Connect servers start responding correctly.
 
 ### Home Connect Servers Unreachable
 
