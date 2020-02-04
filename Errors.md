@@ -29,8 +29,8 @@ These errors are sometimes caused by the Home Connect servers being unavailable.
 ### Home Connect Appliance Unreachable
 
 The following errors indicate that the Home Connect servers cannot communicate with the appliance:
-* `HomeAppliance did not respond in time. [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 * `HomeAppliance is offline [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
+* `HomeAppliance did not respond in time. [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 * `HomeAppliance did not respond to connection initialization requests in time, it might be offline [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 
 They are sometimes caused by problems with the Home Connect servers. However, they may also be due to a problem with the appliances themselves, or the internet connection between the appliances and the Home Connect servers.
@@ -68,13 +68,18 @@ Home Connect implements very strict [[Rate Limits]] on API requests. Exceeding t
 * `The rate limit "50 calls in 1 minute" was reached. Requests are blocked during the remaining period of ... seconds. [429]`
 * `The rate limit "10 successive error calls in 10 minutes" was reached. Requests are blocked during the remaining period of ... seconds. [429]`
 
+This plugin does its best to avoid hitting the rate limits, e.g. by subscribing to an event stream instead of polling appliance state, only issuing requests to the Home Connect servers that are expected to succeed based on knowledge of the appliance state, and caching results that are not expected to change.
+
+However, sometimes the rate limits are still exceeded, especially when there are errors due to Home Connect server problems or an intermittent internet connection. When this happens the plugin respects any `Retry-After` headers, and recovers automatically when the connection is restored.
+
 ### Expected Home Connect API Errors
 
-Many errors are expected and unavoidable. This plugin attempts to minimise these cases, e.g. by only issuing a request if it is expected to succeed based on knowledge of the appliance state, and caching the results of requests that are not expected to change. This is done to reduce the risk of exceeding the [[Home Connect Rate Limits|Rate Limits]].
-
-Some examples of expected errors include:
-* At start-up this plugin needs to identify the appliance capabilities, e.g. whether a Hood supports ambient lighting. The only way to do this is to query the corresponding setting, which returns an error (e.g. `SDK.Error.UnsupportedSetting` from the physical appliances or `SDK.Simulator.InternalError` from the simulator) if the appliance does not support that functionality.
+Finally, some errors are expected during correct operation. These include:
+* `Setting not found for HomeAppliance [SDK.Error.UnsupportedSetting]`
+* `An internal error occured` (sic) `[SDK.Simulator.InternalError]` 
+  * At start-up this plugin needs to identify the appliance capabilities, e.g. whether a Hood supports ambient lighting. This is implemented by querying the relevant setting, which returns an error if the appliance does not support that functionality.
 * `There is no program selected [SDK.Error.NoProgramSelected]`
 * `There is no program active [SDK.Error.NoProgramActive]`
-  * After connection to an appliance has been lost and re-established it is necessary to poll the current state. This results in errors for state that is not currently available or not supported by the appliance (e.g. when querying which program is selected).
+  * After connection to an appliance has been lost and re-established it is necessary to poll the current state. This results in errors for state that is not currently available or not supported by the appliance.
 * `Request cannot be performed in the current operation state [SDK.Error.WrongOperationState]`
+  * Some appliances do not support all operations in some states, e.g. a Siemens Dishwasher (SN678D06TG/53) does not allow the available programs to be read when a program has finished but the door has not been opened.
