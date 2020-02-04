@@ -33,7 +33,7 @@ The following errors indicate that the Home Connect servers cannot communicate w
 * `HomeAppliance is offline [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 * `HomeAppliance did not respond to connection initialization requests in time, it might be offline [SDK.Error.HomeAppliance.Connection.Initialization.Failed]`
 
-These errors are sometimes caused by problems with the Home Connect servers. They may also be due to a problem with the appliances, or the internet connection between the appliances and the Home Connect servers.
+They are sometimes caused by problems with the Home Connect servers. However, they may also be due to a problem with the appliances themselves, or the internet connection between the appliances and the Home Connect servers.
 
 ### Home Connect Servers Unavailable
 
@@ -61,10 +61,20 @@ The Home Connect API has some ~~bugs~~ features. Some that generate unexpected a
 * `HomeAppliance reported an error [BSH.Common.Error.WriteRequest.NotAvailableByList]`
   * One cause of this is attempting to switch an Bosch Oven (HB678GBS6B/50) appliance to standby. This used to work.
 
+### Home Connect Rate Limits
+
+Home Connect implements very strict [[Rate Limits]] on API requests. Exceeding these limits results in a variety of errors including:
+* `Too Many Requests`
+* `The rate limit "50 calls in 1 minute" was reached. Requests are blocked during the remaining period of ... seconds. [429]`
+* `The rate limit "10 successive error calls in 10 minutes" was reached. Requests are blocked during the remaining period of ... seconds. [429]`
+
 ### Expected Home Connect API Errors
 
 Many errors are expected and unavoidable. This plugin attempts to minimise these cases, e.g. by only issuing a request if it is expected to succeed based on knowledge of the appliance state, and caching the results of requests that are not expected to change. This is done to reduce the risk of exceeding the [[Home Connect Rate Limits|Rate Limits]].
 
 Some examples of expected errors include:
 * At start-up this plugin needs to identify the appliance capabilities, e.g. whether a Hood supports ambient lighting. The only way to do this is to query the corresponding setting, which returns an error (e.g. `SDK.Error.UnsupportedSetting` from the physical appliances or `SDK.Simulator.InternalError` from the simulator) if the appliance does not support that functionality.
-* After connection to an appliance has been lost and re-established it is necessary to poll the current state. This results in errors for state that is not currently available or not supported by the appliance (e.g. `SDK.Error.NoProgramSelected` when querying which program is selected).
+* `There is no program selected [SDK.Error.NoProgramSelected]`
+* `There is no program active [SDK.Error.NoProgramActive]`
+  * After connection to an appliance has been lost and re-established it is necessary to poll the current state. This results in errors for state that is not currently available or not supported by the appliance (e.g. when querying which program is selected).
+* `Request cannot be performed in the current operation state [SDK.Error.WrongOperationState]`
