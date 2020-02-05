@@ -76,7 +76,7 @@ However, sometimes the rate limits are still exceeded, especially when there are
 
 Finally, some errors are expected during correct operation. These include:
 * `Setting not found for HomeAppliance [SDK.Error.UnsupportedSetting]`
-* `An internal error occured` (sic) `[SDK.Simulator.InternalError]` 
+* `An internal error occured` *(sic)* `[SDK.Simulator.InternalError]` 
   * At start-up this plugin needs to identify the appliance capabilities, e.g. whether a Hood supports ambient lighting. This is implemented by querying the relevant setting, which returns an error if the appliance does not support that functionality.
 * `There is no program selected [SDK.Error.NoProgramSelected]`
 * `There is no program active [SDK.Error.NoProgramActive]`
