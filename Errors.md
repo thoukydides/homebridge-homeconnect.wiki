@@ -78,4 +78,4 @@ Finally, some errors are expected during correct operation. These include:
 * `There is no program selected [SDK.Error.NoProgramSelected]`
   * After connection to an appliance has been lost and re-established it is necessary to poll the current state. This results in errors for state that is not currently available or not supported by the appliance.
 * `Request cannot be performed in the current operation state [SDK.Error.WrongOperationState]`
-  * Some appliances do not support all operations in some states, e.g. a Siemens Dishwasher (SN678D06TG/53) does not allow the available programs to be read when a program has finished but the door has not been opened.
+  * Some appliances do not support all operations in some states, e.g. a Siemens Dishwasher (SN678D06TG/53) does not allow the available programs to be read when a program has finished but the door has not been opened. The API documentation does not specify these constraints.
