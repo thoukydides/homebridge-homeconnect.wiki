@@ -75,11 +75,7 @@ However, sometimes the rate limits are still exceeded, especially when there are
 ### Expected Home Connect API Errors
 
 Finally, some errors are expected during correct operation. These include:
-* `Setting not found for HomeAppliance [SDK.Error.UnsupportedSetting]`
-* `An internal error occured` *(sic)* `[SDK.Simulator.InternalError]` 
-  * At start-up this plugin needs to identify the appliance capabilities, e.g. whether a Hood supports ambient lighting. This is implemented by querying the relevant setting, which returns an error if the appliance does not support that functionality.
 * `There is no program selected [SDK.Error.NoProgramSelected]`
-* `There is no program active [SDK.Error.NoProgramActive]`
   * After connection to an appliance has been lost and re-established it is necessary to poll the current state. This results in errors for state that is not currently available or not supported by the appliance.
 * `Request cannot be performed in the current operation state [SDK.Error.WrongOperationState]`
   * Some appliances do not support all operations in some states, e.g. a Siemens Dishwasher (SN678D06TG/53) does not allow the available programs to be read when a program has finished but the door has not been opened.
