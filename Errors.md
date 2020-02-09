@@ -21,6 +21,7 @@ Some common errors are described in the following sections. None of them are due
 ### Home Connect Servers Unreachable
 
 The following errors are generated locally if it is not possible to establish a connection to the Home Connect servers (or when no keep-alive messages stop being received over the event stream connection):
+* `ETIMEDOUT`
 * `connect ETIMEDOUT ...:443`
 * `Client network socket disconnected before secure TLS connection was established`
 
