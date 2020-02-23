@@ -9,6 +9,8 @@ The easiest way to configure this plugin is via the [homebridge-config-ui-x](htt
 The plugin dynamically updates its configuration schema with the Home Connect authorisation URL and the appropriate options for the connected appliances. This is stored as `~/.homebridge/.homebridge-homeconnect-v1.schema.json` (or in 
 Homebridge configuration directory specified using `-U` if different).
 
+The supported programs and their options are read from the appliances when the plugin is started. Some appliances do not return all of the options supported by a program unless the program is first selected. Hence, the first time that the plugin is started, or when the HomeKit `Identify` routine is invoked, it switches the appliance on (if necessary), selects each program in turn to read their options, and then restores the previously selected program and power state. It also updates the supported program options each time that a program is manually selected.
+
 ## Grammar
 
 | Component                     |   | Definition |
