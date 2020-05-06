@@ -26,10 +26,10 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Fan` *(v2)*                    | `Target Fan State`          | Hood fan manual/automatic                       |
 | `Fan` *(v2)*                    | `Rotation Speed`            | Hood fan speed                                  |
 | `Fan` *(v2)*                    | `Remaining Duration`        | Program progress                                |
-| `Lightbulb`                     | `On`                        | Hood *(ambient or functional)* light on/off     |
-| `Lightbulb`                     | `Brightness`                | Hood *(ambient or functional)* light brightness |
-| `Lightbulb`                     | `Hue`                       | Hood *(ambient)* light colour                   |
-| `Lightbulb`                     | `Saturation`                | Hood *(ambient)* light colour                   |
+| `Lightbulb`                     | `On`                        | Light *(ambient or functional)* on/off          |
+| `Lightbulb`                     | `Brightness`                | Light *(ambient or functional)* brightness      |
+| `Lightbulb`                     | `Hue`                       | Light *(ambient)* colour                        |
+| `Lightbulb`                     | `Saturation`                | Light *(ambient)* colour                        |
 | `Battery Service`               | `Battery Level`             | CleaningRobot battery charge level              |
 | `Battery Service`               | `Status Low Battery`        | CleaningRobot battery charge level              |
 | `Battery Service`               | `Charging State`            | CleaningRobot docked and charging status        |
@@ -115,15 +115,11 @@ Most appliance types can generate events, e.g. indicating when a program has fin
 
 Apple's Home app only shows numeric labels for these services instead of their names. This makes it difficult to construct HomeKit automations from these triggers. See the recommended [[HomeKit Apps]] that should be used instead.
 
-## `Fan` and `Lightbulb` Services for Hood Appliances
+## `Fan` Service for Hood Appliances
 
 This plugin treats Hood appliances specially because HomeKit does support appropriate services and characteristics natively.
 
 A `Fan` *(v2)* service provides control over the Hood's fan programs (instead of using `Switch` services). This allows the fan to be switched on or off, selection of manual or automatic mode, and (in manual mode) selection of the fan speed. If the fan supports intensive modes then these are treated as the highest fan speeds. (No control is provided over fan run-on.)
-
-If the Hood incorporates a *functional light* then a `Lightbulb` service allows it to be switched on and off, and its brightness adjusted.
-
-If the Hood incorporates an *ambient light* then a second `Lightbulb` service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
 
 ### Extra `Fan` Characteristic
 
@@ -131,7 +127,13 @@ The remaining program time (for fan run-on) is reported in the `Remaining Durati
 
 This characteristic is not part of the standard `Fan` service as defined by Apple, and is not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
 
-## `Battery Service` Service for CleaningRobot appliances
+## `Lightbulb` Service for Functional and Ambient Lights
+
+If a Hood appliance incorporates a *functional light* then a `Lightbulb` service allows it to be switched on and off, and its brightness adjusted.
+
+If a Dishwasher or Hood incorporates an *ambient light* then a `Lightbulb` service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
+
+## `Battery Service` Service for CleaningRobot Appliances
 
 For CleaningRobot appliances this plugin creates a `Battery Service` to indicate the current battery status. Low battery status is indicated when the charge level falls to 15%.
 
