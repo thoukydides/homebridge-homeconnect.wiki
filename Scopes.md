@@ -14,7 +14,7 @@ The [Home Connect Authorization Scopes documentation](https://developer.home-con
 * `Hob-Control`
 * `Oven-Control`
 
-However, it appears that the physical appliances allow `FridgeFreezer-Control` but restrict `FridgeFreezer-Images`. Additionally, the appliance simulator disallows `CookProcessor-Control` and `FridgeFreezer-Control`.
+However, it appears that the physical appliances allow `FridgeFreezer-Control` but restrict `FridgeFreezer-Images`.
 
 The net result of this is that it is not possible to use this plugin to control Oven appliances, other than switching their power on or off. Functionality is limited to read-only status and notification events.
 
