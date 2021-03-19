@@ -43,14 +43,19 @@ If the Home Connect Servers do not respond correctly then the following errors m
 * `Gateway Timeout`
 * `Gateway Time-out`
 * `Internal Server Error`
+* `Service Unavailable`
 * `Service Temporarily Unavailable`
+* `Unauthorized`
+* `408 - "<html><body><h1>408 Request Time-out</h1>\nYour browser didn't send a complete request in time.\n</body></html>\n"`
 * `502 - "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received an invalid\r\nresponse from an upstream server.<br />\r\nThe proxy server could not handle the request <em><a href=\"/api/homeappliances/...">GET&nbsp;/api/homeappliances/...</a></em>.<p>\nReason: <strong>Error reading from remote server</strong></p></p>\n</body></html>\n"`
 * `503 - "The server was not able to produce a timely response to your request.\r\nPlease try again in a short while!"`
 * `503 - "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Temporarily Unavailable</title>\n</head><body>\n<h1>Service Temporarily Unavailable</h1>\n<p>The server is temporarily unable to service your\nrequest due to maintenance downtime or capacity\nproblems. Please try again later.</p>\n</body></html>\n"`
 
 When the Home Connect servers do respond but are not working correctly they may return the following errors:
+* `internal error (Home Connect subsystem) [500]`
 * `Could not validate permissions to access HomeAppliance [500]`
 * `Invalid response from Home Connect subsystem. Please try it again. [502]`
+* `Home Connect subsystem not available. Please try it again. [503]`
 * `Timeout on Home Connect subsystem. Please try it again. [SDK.Error.504.GatewayTimeout]`
 
 ### Home Connect API Bugs
@@ -76,6 +81,7 @@ However, sometimes the rate limits are still exceeded, especially when there are
 
 Finally, some errors are expected during correct operation. These include:
 * `There is no program selected [SDK.Error.NoProgramSelected]`
+* `There is no program active [SDK.Error.NoProgramActive]`
   * After connection to an appliance has been lost and re-established it is necessary to poll the current state. This results in errors for state that is not currently available or not supported by the appliance.
 * `Request cannot be performed in the current operation state [SDK.Error.WrongOperationState]`
   * Some appliances do not support all operations in some states, e.g. a Siemens Dishwasher (SN678D06TG/53) does not allow the available programs to be read when a program has finished but the door has not been opened. The API documentation does not specify these constraints.
