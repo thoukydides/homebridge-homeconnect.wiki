@@ -14,7 +14,7 @@ Home Connect home appliances plugin for [Homebridge](https://github.com/nfarina/
 * [[Supported Home Connect Functionality|Functionality]]
 * [[HomeKit Services and Characteristics|HomeKit Mapping]]
 * [[If This Then That (IFTTT)|IFTTT]]
-* [[Home Connect Authorisation Scopes|Scopes]] *or* why Oven appliances cannot be controlled
+* [[Home Connect Authorisation Scopes|Scopes]]
 * [[Home Connect Rate Limiting|Rate Limits]] *or* how to avoid your account being locked
 * [[Error Messages|Errors]]
 * [[Files Storing Plugin State|Files]]
