@@ -8,7 +8,7 @@ This plugin supports the following general functionality for different appliance
 | **Door open/closed**            | -             | Read        | -             | Read       | Read                       | Read                                                | -      | -                    | Read            |
 | **Door lock**                   | -             | -           | -             | -          | Read                       | -                                                   | -      | -                    | Read            |
 | **Ambient light control**       | -             | -           |               | Read/Write | -                          | -                                                   | -      | Read/Write           |                 |
-| **Program select/start/stop**   | Read/Write    | Read/Write  | -             | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read :no_entry: |
+| **Program select/start/stop**   | Read/Write    | Read/Write  | -             | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read/Write      |
 | **Program finished event**      | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | Notify | Notify               | Notify          |
 | **Program aborted event**       | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | -      |                      | Notify          |
 | **Program time remaining**      | -             | Read        | Read          | Read       | Read                       | -                                                   | -      | Read                 | Read            |
@@ -16,7 +16,6 @@ This plugin supports the following general functionality for different appliance
 | **Operation state status**      | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read   | -                    | Read            |
 | **Remote/local control status** | -             | Read        | -             | Read       | Read                       | -                                                   | Read   | Read                 | Read            |
 
-* :no_entry: Oven appliances cannot be controlled by this plugin due to the required [[Home Connect Authorisation Scopes|Scopes]] not being granted.
 * :tornado: For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances a more appropriate `Fan` service types is used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.
 
 ## Cleaning Appliances
