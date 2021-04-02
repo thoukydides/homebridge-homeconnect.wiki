@@ -45,7 +45,7 @@ Alternatively, test with the [Home Connect simulated appliances](https://develop
 
 ### *simulator-member*
 
-Set the value for the `simulator` key to `true` when using the [Home Connect simulated appliances](https://developer.home-connect.com/simulator/) (i.e. when the *clientid-member* is set to the Client ID of the *API Web Client*). This changes the URL used to connect to the Home Connect API endpoint, the authorisation mechanism, and the [[Scopes]] that are authorised. When this is done authorisation is completely automatic; it is not necessary to copy an authorisation URL into a web browser.
+Set the value for the `simulator` key to `true` when using the [Home Connect simulated appliances](https://developer.home-connect.com/simulator/) (i.e. when the *clientid-member* is set to the Client ID of the *API Web Client*). This changes the URL used to connect to the Home Connect API endpoint and the authorisation mechanism. When this is done authorisation is completely automatic; it is not necessary to copy an authorisation URL into a web browser.
 
 This member should be omitted (or have its value set to `false`) when connecting to physical appliances.
 
