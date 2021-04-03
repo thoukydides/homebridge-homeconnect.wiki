@@ -2,19 +2,19 @@
 
 This plugin supports the following general functionality for different appliance types:
 
-|                                 | CleaningRobot | CoffeeMaker | CookProcessor | Dishwasher | Dryer/ Washer/ WasherDryer | FridgeFreezer / Freezer / Refrigerator / WineCooler | Hob    | Hood                 | Oven            |
-| ------------------------------- | :-----------: | :---------: | :-----------: | :--------: | :------------------------: | :-------------------------------------------------: | :----: | :------------------: | :-------------: |
-| **Power on/off**                | Read/Write    | Read/Write  | Read/Write    | Read/Write | Read                       | Read                                                | Read   | Read/Write           | Read/Write      |
-| **Door open/closed**            | -             | Read        | -             | Read       | Read                       | Read                                                | -      | -                    | Read            |
-| **Door lock**                   | -             | -           | -             | -          | Read                       | -                                                   | -      | -                    | Read            |
-| **Ambient light control**       | -             | -           |               | Read/Write | -                          | -                                                   | -      | Read/Write           |                 |
-| **Program select/start/stop**   | Read/Write    | Read/Write  | -             | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read/Write      |
-| **Program finished event**      | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | Notify | Notify               | Notify          |
-| **Program aborted event**       | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | -      |                      | Notify          |
-| **Program time remaining**      | -             | Read        | Read          | Read       | Read                       | -                                                   | -      | Read                 | Read            |
-| **Operation state active**      | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read   | Read                 | Read            |
-| **Operation state status**      | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read   | -                    | Read            |
-| **Remote/local control status** | -             | Read        | -             | Read       | Read                       | -                                                   | Read   | Read                 | Read            |
+|                                 | CleaningRobot | CoffeeMaker | CookProcessor | Dishwasher | Dryer/ Washer/ WasherDryer | FridgeFreezer / Freezer / Refrigerator / WineCooler | Hob    | Hood                 | Oven            | WarmingDrawer |
+| ------------------------------- | :-----------: | :---------: | :-----------: | :--------: | :------------------------: | :-------------------------------------------------: | :----: | :------------------: | :-------------: | :-----------: |
+| **Power on/off**                | Read/Write    | Read/Write  | Read/Write    | Read/Write | Read                       | Read                                                | Read   | Read/Write           | Read/Write      | Read          |
+| **Door open/closed**            | -             | Read        | -             | Read       | Read                       | Read                                                | -      | -                    | Read            | -             |
+| **Door lock**                   | -             | -           | -             | -          | Read                       | -                                                   | -      | -                    | Read            | -             |
+| **Ambient light control**       | -             | -           |               | Read/Write | -                          | -                                                   | -      | Read/Write           |                 | -             |
+| **Program select/start/stop**   | Read/Write    | Read/Write  | -             | Read/Write | Read/Write                 | -                                                   | -      | Read/Write :tornado: | Read/Write      | -             |
+| **Program finished event**      | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | Notify | Notify               | Notify          | -             |
+| **Program aborted event**       | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | -      |                      | Notify          | -             |
+| **Program time remaining**      | -             | Read        | Read          | Read       | Read                       | -                                                   | -      | Read                 | Read            | -             |
+| **Operation state active**      | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read   | Read                 | Read            | Read          |
+| **Operation state status**      | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read   | -                    | Read            | Read          |
+| **Remote/local control status** | -             | Read        | -             | Read       | Read                       | -                                                   | Read   | Read                 | Read            | Read          |
 
 * :tornado: For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances a more appropriate `Fan` service types is used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.
 
@@ -33,15 +33,15 @@ Some additional functionality is supported for cleaning appliances:
 
 Some additional functionality is supported for cooking appliances:
 
-|                                | CoffeeMaker | CookProcessor | Hob    | Hood       | Oven   |
-| ------------------------------ | :---------: | :-----------: | :----: | :--------: | :----: |
-| **Fan speed/auto control**     | -           | -             |        | Read/Write | -      |
-| **Functional light control**   | -           | -             |        | Read/Write | -      |
-| **Timer finished event**       | -           | -             | Notify | -          | Notify |
-| **Preheat finished event**     | -           | -             | Notify | -          | Notify |
-| **Bean container empty event** | Notify      | -             | -      | -          | -      |
-| **Water tank empty event**     | Notify      | -             | -      | -          | -      |
-| **Drip tray full event**       | Notify      | -             | -      | -          | -      |
+|                                | CoffeeMaker | CookProcessor | Hob    | Hood       | Oven   | WarmingDrawer |
+| ------------------------------ | :---------: | :-----------: | :----: | :--------: | :----: | :-----------: |
+| **Fan speed/auto control**     | -           | -             |        | Read/Write | -      | -             |
+| **Functional light control**   | -           | -             |        | Read/Write | -      | -             |
+| **Timer finished event**       | -           | -             | Notify | -          | Notify | -             |
+| **Preheat finished event**     | -           | -             | Notify | -          | Notify | -             |
+| **Bean container empty event** | Notify      | -             | -      | -          | -      | -             |
+| **Water tank empty event**     | Notify      | -             | -      | -          | -      | -             |
+| **Drip tray full event**       | Notify      | -             | -      | -          | -      | -             |
 
 ## Cooling Appliances
 
