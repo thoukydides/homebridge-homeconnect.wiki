@@ -188,6 +188,16 @@ IFTTT does not support any actions for Hob appliances.
 | Pause program        | :heavy_check_mark: `Active`                        |
 | Resume program       | :heavy_check_mark: `Active`                        |
 
+## Home Connect Warming Drawer (WarmingDrawer)
+
+### Triggers
+
+IFTTT does not support any triggers for WarmingDrawer appliances.
+
+### Actions
+
+IFTTT does not support any actions for WarmingDrawer appliances.
+
 ## [Home Connect Washer](https://ifttt.com/hc_washer) (Washer and WasherDryer)
 
 ### Triggers
