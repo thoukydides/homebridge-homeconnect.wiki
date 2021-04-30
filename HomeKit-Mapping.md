@@ -13,6 +13,7 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Switch` *(power)*              | `On`                        | Power on/off                                    |
 | `Switch` *(power)*              | `Current Door State`        | Door open/closed                                |
 | `Switch` *(power)*              | `Lock Current State`        | Door locked/unlocked                            |
+| `Switch` *(power)*              | `Lock Physical Controls`    | Child lock                                      |
 | `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status    |
 | `Switch` *(active program)*     | `On`                        | Operation state program running                 |
 | `Switch` *(active program)*     | `Status Active`             | Operation state normal operation                |
@@ -53,6 +54,8 @@ This plugin creates additional characteristics on the main power `Switch` servic
 For appliances that have a door, the `Current Door State` characteristic is set to the last state (open or closed) reported by the appliance. FridgeFreezer appliances have multiple doors, but the Home Connect API does not distinguish between them and just reports whether the action was to open or close a door. However, for those appliances the door alarm events can be used to trigger automations.
 
 For appliances that can lock their door during operation, the `Lock Current State` characteristic indicates when the door is locked.
+
+For appliances that have a child lock, the `Lock Physical Controls` characteristic allows the child lock to be enabled or disabled.
 
 The `Program Mode` characteristic indicates the remote or local control status:
 * If the appliance is being manually controlled locally then it is set to `Program Scheduled, currently overriden to manual mode` (displayed as **OVERRIDE** in Elgato Eve, or **Manual Mode** in Home+).
