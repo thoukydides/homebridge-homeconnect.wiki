@@ -21,7 +21,7 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Switch` *(active program)*     | `Status Fault`              | Operation state error                           |
 | `Switch` *(active program)*     | `Remaining Duration`        | Program progress                                |
 | `Switch` *(specific program)*   | `On`                        | Program select/start/stop (or monitor)          |
-| `Switch` *(cooling mode)*       | `On`                        | Cooling modes                                   |
+| `Switch` *(mode)*               | `On`                        | Modes                                           |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
 | `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                         |
 | `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                      |
@@ -107,9 +107,9 @@ Turning a switch on attempts to either start (or just select) the corresponding 
 
 Turning a switch off stops the active program.
 
-## `Switch` Services for Cooling Modes
+## `Switch` Services for Modes
 
-Cooling appliances often support special modes (super, vacation, fresh, eco, and sabbath). A `Switch` service is created for each supported mode allowing it to be switched on or off, and the current status viewed.
+Some appliances support special modes, such as cooling modes on refrigeration appliances or sabbath mode. A `Switch` service is created for each supported mode allowing it to be switched on or off, and the current status viewed.
 
 ## `Stateless Programmable Switch` Services for Events
 
