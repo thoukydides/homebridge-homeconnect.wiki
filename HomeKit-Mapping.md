@@ -15,6 +15,7 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Switch` *(power)*              | `Lock Current State`        | Door locked/unlocked                            |
 | `Switch` *(power)*              | `Lock Physical Controls`    | Child lock                                      |
 | `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status    |
+| `Switch` *(power)*              | `Set Duration`              | Alarm clock                                     |
 | `Switch` *(active program)*     | `On`                        | Operation state program running                 |
 | `Switch` *(active program)*     | `Status Active`             | Operation state normal operation                |
 | `Switch` *(active program)*     | `Status Fault`              | Operation state error                           |
@@ -56,6 +57,8 @@ For appliances that have a door, the `Current Door State` characteristic is set 
 For appliances that can lock their door during operation, the `Lock Current State` characteristic indicates when the door is locked.
 
 For appliances that have a child lock, the `Lock Physical Controls` characteristic allows the child lock to be enabled or disabled.
+
+For appliances that support an alarm clock, the `Set Duration` characteristic allows this to be set and monitored.
 
 The `Program Mode` characteristic indicates the remote or local control status:
 * If the appliance is being manually controlled locally then it is set to `Program Scheduled, currently overriden to manual mode` (displayed as **OVERRIDE** in Elgato Eve, or **Manual Mode** in Home+).
