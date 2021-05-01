@@ -8,6 +8,7 @@ This plugin supports the following general functionality for different appliance
 | **Door open/closed**            | -             | Read        | -             | Read       | Read                       | Read                                                | -          | -                    | Read            | -             |
 | **Door lock**                   | -             | -           | -             | -          | Read                       | -                                                   | -          | -                    | Read            | -             |
 | **Child lock**                  | -             | Read/Write  | -             | Read/Write | Read/Write                 | Read/Write                                          | Read/Write | -                    | Read/Write      | Read/Write    |
+| **Sabbath mode**                | -             | -           | -             | -          | -                          | Read/Write                                          | -          | -                    | Read/Write      | -             |
 | **Ambient light control**       | -             | -           |               | Read/Write | -                          | -                                                   | -          | Read/Write           | -               | -             |
 | **Program select/start/stop**   | Read/Write    | Read/Write  | -             | Read/Write | Read/Write                 | -                                                   | -          | Read/Write :tornado: | Read/Write      | Read/Write    |
 | **Program finished event**      | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | Notify     | Notify               | Notify          | -             |
@@ -38,6 +39,7 @@ Some additional functionality is supported for cooking appliances:
 | ------------------------------ | :---------: | :-----------: | :--------: | :--------: | :--------: | :-----------: |
 | **Fan speed/auto control**     | -           | -             | -          | Read/Write | -          | -             |
 | **Functional light control**   | -           | -             | -          | Read/Write | -          | -             |
+| **Cup warmer on/off**          | Read/Write  | -             | -          | -          | -          | -             |
 | **Alarm clock time remaining** | -           | -             | Read/Write | -          | Read/Write | -             |
 | **Alarm clock finished event** | -           | -             | Notify     | -          | Notify     | -             |
 | **Preheat finished event**     | -           | -             | Notify     | -          | Notify     | -             |
@@ -57,6 +59,5 @@ Some additional functionality is supported for cooling appliances:
 | **Freezer super mode**              | Read/Write | Read/Write    | -            | -          |
 | **Refrigerator super mode**         | -          | Read/Write    | Read/Write   | -          |
 | **Eco mode**                        | Read/Write | Read/Write    | Read/Write   | -          |
-| **Sabbath mode**                    | Read/Write | Read/Write    | Read/Write   | Read/Write |
 | **Vacation mode**                   | -          | Read/Write    | Read/Write   | -          |
 | **Fresh mode**                      | -          | Read/Write    | Read/Write   | -          |
