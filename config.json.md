@@ -119,6 +119,8 @@ When the HomeKit `Identify` method is used on an accessory this plugin writes de
 
 Descriptions of the available program options can also be found in the Home Connect API documentation ([see below](#home-connect-programs)).
 
+The `BSH.Common.Option.StartInRelative` and `BSH.Common.Option.FinishInRelative` program options expect a delay value in seconds. However, it is usually more convenient to specify the time of day that the program should start or finish. Hence, as a special case, this plugin allows the value for these options to be specified as an absolute time in `"HH:MM"` format (e.g. `"12:00"` for noon). This time is automatically converted to a delay in seconds when the program is started (using the Homebridge server's timezone).
+
 ## Examples
 
 A simple example is included in the [README](../blob/master/README.md) file.
@@ -134,9 +136,10 @@ Use [JSONLint](https://jsonlint.com/) to check that the modified `config.json` f
 ## Home Connect Programs
 
 Descriptions of the available programs and their options can be found in the [Home Connect API documentation](https://developer.home-connect.com/docs):
-* [CleaningRobot](https://developer.home-connect.com/docs/cleaningrobot/supported_programs_and_options)
-* [CoffeeMaker](https://developer.home-connect.com/docs/coffee-maker/supported_programs_and_options)
-* [Dishwasher](https://developer.home-connect.com/docs/dishwasher/supported_programs_options)
-* [Dryer](https://developer.home-connect.com/docs/dryer/supported_programs_and_options)
-* [Oven](https://developer.home-connect.com/docs/oven/supported_programs_and_options)
-* [Washer](https://developer.home-connect.com/docs/washing-machine/supported_programs_and_options)
+* [CleaningRobot](https://api-docs.home-connect.com/programs-and-options?#cleaning-robot)
+* [CoffeeMaker](https://api-docs.home-connect.com/programs-and-options?#coffee-machine)
+* [Dishwasher](https://api-docs.home-connect.com/programs-and-options?#dishwasher)
+* [Dryer](https://api-docs.home-connect.com/programs-and-options?#dryer)
+* [Oven](https://api-docs.home-connect.com/programs-and-options?#oven)
+* [WarmingDrawer](https://api-docs.home-connect.com/programs-and-options?#warming-drawer)
+* [Washer](https://api-docs.home-connect.com/programs-and-options?#washer)
