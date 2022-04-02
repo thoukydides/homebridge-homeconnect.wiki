@@ -53,7 +53,7 @@ This member should be omitted (or have its value set to `false`) when connecting
 
 Each `appliance-member` customises the behaviour of a single appliance. A separate instance is required for each appliance to be customised. There can be zero or more instances, each with a unique *haid-string* key.
 
-The *haid-string* is the `haId` used to uniquely identify the appliance for the Home Connect API. It is comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `SIEMENS-HB678GBS6B-0123456789AB`). This can be found within HomeKit apps as the appliance's *Serial Number*. It is also written to the Homebridge log file after using the HomeKit `Identify` method on the accessory (and as part of the Home Connect request URLs when debug is enabled by starting Homebridge with the `-D` option).
+The *haid-string* is the `haId` used to uniquely identify the appliance for the Home Connect API. It is usually comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `SIEMENS-HB678GBS6B-0123456789AB`). However, some appliances use an eighteen-digit decimal number instead. This can be found within HomeKit apps as the appliance's *Serial Number*. It is also written to the Homebridge log file after using the HomeKit `Identify` method on the accessory (and as part of the Home Connect request URLs when debug is enabled by starting Homebridge with the `-D` option).
 
 ### *language-api-member*
 
