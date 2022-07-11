@@ -11,8 +11,6 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Accessory Information`         | `Model`                     | Appliance model number (E-Nr)                   |
 | `Accessory Information`         | `Serial Number`             | Appliance `haID` (Home Appliance ID)            |
 | `Switch` *(power)*              | `On`                        | Power on/off                                    |
-| `Switch` *(power)*              | `Current Door State`        | Door open/closed                                |
-| `Switch` *(power)*              | `Lock Current State`        | Door locked/unlocked                            |
 | `Switch` *(power)*              | `Lock Physical Controls`    | Child lock                                      |
 | `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status    |
 | `Switch` *(power)*              | `Set Duration`              | Alarm clock                                     |
@@ -22,6 +20,10 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Switch` *(active program)*     | `Remaining Duration`        | Program progress                                |
 | `Switch` *(specific program)*   | `On`                        | Program select/start/stop (or monitor)          |
 | `Switch` *(mode)*               | `On`                        | Modes                                           |
+| `Door`                          | `Current Position`          | Door open/closed                                |
+| `Door`                          | `Target Position`           | Open or partly open door                        |
+| `Door`                          | `Position State`            | Door being opened/stopped                       |
+| `Door`                          | `Lock Current State`        | Door locked/unlocked                            |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
 | `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                         |
 | `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                      |
@@ -51,10 +53,6 @@ For other appliances the `Switch` allows the appliance to be switched on or off.
 ### Extra Power `Switch` Characteristics
 
 This plugin creates additional characteristics on the main power `Switch` service to indicate the current status of the appliance.
-
-For appliances that have a door, the `Current Door State` characteristic is set to the last state (open or closed) reported by the appliance. FridgeFreezer appliances have multiple doors, but the Home Connect API does not distinguish between them and just reports whether the action was to open or close a door. However, for those appliances the door alarm events can be used to trigger automations.
-
-For appliances that can lock their door during operation, the `Lock Current State` characteristic indicates when the door is locked.
 
 For appliances that have a child lock, the `Lock Physical Controls` characteristic allows the child lock to be enabled or disabled.
 
@@ -110,6 +108,17 @@ Turning a switch off stops the active program.
 ## `Switch` Services for Modes
 
 Some appliances support special modes, such as cooling modes on refrigeration appliances or sabbath mode. A `Switch` service is created for each supported mode allowing it to be switched on or off, and the current status viewed.
+
+## `Door` Service for Appliance Doors
+
+This plugin creates a `Door` for each appliance's door. The `Current Position` characteristic is set to the last state reported by the appliance. 
+ FridgeFreezer appliances have multiple doors, but the Home Connect API does not distinguish between them and just reports whether the action was to open or close a door. However, for those appliances the separate door alarm events can be used to trigger automations.
+
+### Extra `Door` Characteristics
+
+For appliances that can lock their door during operation, the `Lock Current State` characteristic indicates when the door is locked.
+
+For appliances that support opening their door remotely, the `Target Position` characteristic can be set to 100% to fully open the door, or (if supported) 50% to partly open the door.
 
 ## `Stateless Programmable Switch` Services for Events
 
