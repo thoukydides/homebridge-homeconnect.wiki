@@ -35,17 +35,18 @@ Some additional functionality is supported for cleaning appliances:
 
 Some additional functionality is supported for cooking appliances:
 
-|                                | CoffeeMaker | CookProcessor | Hob        | Hood       | Oven       | WarmingDrawer |
-| ------------------------------ | :---------: | :-----------: | :--------: | :--------: | :--------: | :-----------: |
-| **Fan speed/auto control**     | -           | -             | -          | Read/Write | -          | -             |
-| **Functional light control**   | -           | -             | -          | Read/Write | -          | -             |
-| **Cup warmer on/off**          | Read/Write  | -             | -          | -          | -          | -             |
-| **Alarm clock time remaining** | -           | -             | Read/Write | -          | Read/Write | -             |
-| **Alarm clock finished event** | -           | -             | Notify     | -          | Notify     | -             |
-| **Preheat finished event**     | -           | -             | Notify     | -          | Notify     | -             |
-| **Bean container empty event** | Notify      | -             | -          | -          | -          | -             |
-| **Water tank empty event**     | Notify      | -             | -          | -          | -          | -             |
-| **Drip tray full event**       | Notify      | -             | -          | -          | -          | -             |
+|                                    | CoffeeMaker | CookProcessor | Hob        | Hood       | Oven       | WarmingDrawer |
+| ---------------------------------- | :---------: | :-----------: | :--------: | :--------: | :--------: | :-----------: |
+| **Fan speed/auto control**         | -           | -             | -          | Read/Write | -          | -             |
+| **Functional light control**       | -           | -             | -          | Read/Write | -          | -             |
+| **Cup warmer on/off**              | Read/Write  | -             | -          | -          | -          | -             |
+| **Alarm clock time remaining**     | -           | -             | Read/Write | -          | Read/Write | -             |
+| **Alarm clock finished event**     | -           | -             | Notify     | -          | Notify     | -             |
+| **Fast preheat finished event**    | -           | -             | Notify     | -          | Notify     | -             |
+| **Regular preheat finished event** | -           | -             | -          | -          | Notify     | -             |
+| **Bean container empty event**     | Notify      | -             | -          | -          | -          | -             |
+| **Water tank empty event**         | Notify      | -             | -          | -          | -          | -             |
+| **Drip tray full event**           | Notify      | -             | -          | -          | -          | -             |
 
 ## Cooling Appliances
 
