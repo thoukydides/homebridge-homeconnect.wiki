@@ -32,6 +32,7 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Fan` *(v2)*                    | `Remaining Duration`        | Program progress                                |
 | `Lightbulb`                     | `On`                        | Light *(ambient or functional)* on/off          |
 | `Lightbulb`                     | `Brightness`                | Light *(ambient or functional)* brightness      |
+| `Lightbulb`                     | `Color Temperature`         | Light *(functional)* colour temperature         |
 | `Lightbulb`                     | `Hue`                       | Light *(ambient)* colour                        |
 | `Lightbulb`                     | `Saturation`                | Light *(ambient)* colour                        |
 | `Battery Service`               | `Battery Level`             | CleaningRobot battery charge level              |
@@ -140,7 +141,7 @@ This characteristic is not part of the standard `Fan` service as defined by Appl
 
 ## `Lightbulb` Service for Functional and Ambient Lights
 
-If a Hood appliance incorporates a *functional light* then a `Lightbulb` service allows it to be switched on and off, and its brightness adjusted.
+If a Hood appliance incorporates a *functional light* then a `Lightbulb` service allows it to be switched on and off, its brightness adjusted, and its colour temperature selected.
 
 If a Dishwasher or Hood incorporates an *ambient light* then a `Lightbulb` service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
 
