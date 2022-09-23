@@ -30,23 +30,27 @@ Some additional functionality is supported for cleaning appliances:
 | **Dust box full event**               | Notify        | -          | -     | -      | -           |
 | **Robot stuck event**                 | Notify        | -          | -     | -      | -           |
 | **Robot lost event**                  | Notify        | -          | -     | -      | -           |
+| **i-Dos 1 fill level poor event**     | -             | -          | -     | Notify | Notify      |
+| **i-Dos 2 fill level poor event**     | -             | -          | -     | Notify | Notify      |
 
 ## Cooking Appliances
 
 Some additional functionality is supported for cooking appliances:
 
-|                                    | CoffeeMaker | CookProcessor | Hob        | Hood       | Oven       | WarmingDrawer |
-| ---------------------------------- | :---------: | :-----------: | :--------: | :--------: | :--------: | :-----------: |
-| **Fan speed/auto control**         | -           | -             | -          | Read/Write | -          | -             |
-| **Functional light control**       | -           | -             | -          | Read/Write | -          | -             |
-| **Cup warmer on/off**              | Read/Write  | -             | -          | -          | -          | -             |
-| **Alarm clock time remaining**     | -           | -             | Read/Write | -          | Read/Write | -             |
-| **Alarm clock finished event**     | -           | -             | Notify     | -          | Notify     | -             |
-| **Fast preheat finished event**    | -           | -             | Notify     | -          | Notify     | -             |
-| **Regular preheat finished event** | -           | -             | -          | -          | Notify     | -             |
-| **Bean container empty event**     | Notify      | -             | -          | -          | -          | -             |
-| **Water tank empty event**         | Notify      | -             | -          | -          | -          | -             |
-| **Drip tray full event**           | Notify      | -             | -          | -          | -          | -             |
+|                                                       | CoffeeMaker | CookProcessor | Hob        | Hood       | Oven       | WarmingDrawer |
+| ----------------------------------------------------- | :---------: | :-----------: | :--------: | :--------: | :--------: | :-----------: |
+| **Fan speed/auto control**                            | -           | -             | -          | Read/Write | -          | -             |
+| **Functional light control**                          | -           | -             | -          | Read/Write | -          | -             |
+| **Cup warmer on/off**                                 | Read/Write  | -             | -          | -          | -          | -             |
+| **Alarm clock time remaining**                        | -           | -             | Read/Write | -          | Read/Write | -             |
+| **Alarm clock finished event**                        | -           | -             | Notify     | -          | Notify     | -             |
+| **Fast preheat finished event**                       | -           | -             | Notify     | -          | Notify     | -             |
+| **Regular preheat finished event**                    | -           | -             | -          | -          | Notify     | -             |
+| **Bean container empty event**                        | Notify      | -             | -          | -          | -          | -             |
+| **Water tank empty event**                            | Notify      | -             | -          | -          | -          | -             |
+| **Drip tray full event**                              | Notify      | -             | -          | -          | -          | -             |
+| **Grease filter max saturation nearly reached event** | -           | -             | -          | Notify     | -          | -             |
+| **Grease filter max saturation reached event**        | -           | -             | -          | Notify     | -          | -             |
 
 ## Cooling Appliances
 
