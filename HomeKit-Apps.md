@@ -8,5 +8,5 @@ Apple's Home app (as of iOS 13) does not support the full functionality of this 
 ## Recommended HomeKit Apps
 
 The following third-party HomeKit apps are recommended for use with this plugin:
-* Matthias Hochgatterer's [Home+](http://hochgatterer.me/home/) *(recommended)*
+* Matthias Hochgatterer's [Home+](https://hochgatterer.me/home+/) *(recommended)*
 * Elgato's [Eve](https://www.evehome.com/en/eve-app) *(free)*
