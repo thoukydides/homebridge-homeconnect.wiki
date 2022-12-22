@@ -10,26 +10,32 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Accessory Information`         | `Manufacturer`              | Appliance manufacturer                          |
 | `Accessory Information`         | `Model`                     | Appliance model number (E-Nr)                   |
 | `Accessory Information`         | `Serial Number`             | Appliance `haID` (Home Appliance ID)            |
+| `Switch` *(power)*              | `Configured Name`           | Switch name (`Power`)                           |
 | `Switch` *(power)*              | `On`                        | Power on/off                                    |
 | `Switch` *(power)*              | `Lock Physical Controls`    | Child lock                                      |
 | `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status    |
 | `Switch` *(power)*              | `Set Duration`              | Alarm clock                                     |
+| `Switch` *(active program)*     | `Configured Name`           | Switch name (`Active Program`)                  |
 | `Switch` *(active program)*     | `On`                        | Operation state program running                 |
 | `Switch` *(active program)*     | `Status Active`             | Operation state normal operation                |
 | `Switch` *(active program)*     | `Status Fault`              | Operation state error                           |
 | `Switch` *(active program)*     | `Remaining Duration`        | Program progress                                |
+| `Switch` *(specific program)*   | `Configured Name`           | Switch name (program to select/start/stop)      |
 | `Switch` *(specific program)*   | `On`                        | Program select/start/stop (or monitor)          |
+| `Switch` *(mode)*               | `Configured Name`           | Switch name (mode)                              |
 | `Switch` *(mode)*               | `On`                        | Modes                                           |
 | `Door`                          | `Current Position`          | Door open/closed                                |
 | `Door`                          | `Target Position`           | Open or partly open door                        |
 | `Door`                          | `Position State`            | Door being opened/stopped                       |
 | `Door`                          | `Lock Current State`        | Door locked/unlocked                            |
+| `Stateless Programmable Switch` | `Configured Name`           | Switch name (event)                             |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
 | `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                         |
 | `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                      |
 | `Fan` *(v2)*                    | `Target Fan State`          | Hood fan manual/automatic                       |
 | `Fan` *(v2)*                    | `Rotation Speed`            | Hood fan speed                                  |
 | `Fan` *(v2)*                    | `Remaining Duration`        | Program progress                                |
+| `Lightbulb`                     | `Configured Name`           | Light (`Ambient Light` or `Functional Light`)   |
 | `Lightbulb`                     | `On`                        | Light *(ambient or functional)* on/off          |
 | `Lightbulb`                     | `Brightness`                | Light *(ambient or functional)* brightness      |
 | `Lightbulb`                     | `Color Temperature`         | Light *(functional)* colour temperature         |
