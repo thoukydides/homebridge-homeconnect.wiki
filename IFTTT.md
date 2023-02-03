@@ -208,8 +208,8 @@ IFTTT does not support any actions for WarmingDrawer appliances.
 | Cycle is complete      | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
 | Door opened            | :heavy_check_mark: `Current Door State`                                                           |
 | Door closed            | :heavy_check_mark: `Current Door State`                                                           |
-| i-Dos content 1 is low | :heavy_multiplication_x: Not supported (no API event)                                             |
-| i-Dos content 2 is low | :heavy_multiplication_x: Not supported (no API event)                                             |
+| i-Dos content 1 is low | :heavy_check_mark: `Stateless Programmable Switch`                                                |
+| i-Dos content 2 is low | :heavy_check_mark: `Stateless Programmable Switch`                                                |
 
 ### Actions
 
