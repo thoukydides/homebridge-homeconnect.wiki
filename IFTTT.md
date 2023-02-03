@@ -60,8 +60,8 @@ IFTTT does not support any actions for Hob appliances.
 | Cycle is complete            | :heavy_check_mark: Program `Switch` (configurable), `Active`, and `Stateless Programmable Switch` |
 | Door opened                  | :heavy_check_mark: `Current Door State`                                                           |
 | Door closed                  | :heavy_check_mark: `Current Door State`                                                           |
-| Salt supply running low      | :heavy_multiplication_x: Not supported (no API event)                                             |
-| Rinse aid supply running low | :heavy_multiplication_x: Not supported (no API event)                                             |
+| Salt supply running low      | :heavy_check_mark: `Stateless Programmable Switch`                                                |
+| Rinse aid supply running low | :heavy_check_mark: `Stateless Programmable Switch`                                                |
 
 ### Actions
 
