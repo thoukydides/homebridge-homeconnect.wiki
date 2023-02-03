@@ -30,6 +30,8 @@ Some additional functionality is supported for cleaning appliances:
 | **Dust box full event**               | Notify        | -          | -     | -      | -           |
 | **Robot stuck event**                 | Notify        | -          | -     | -      | -           |
 | **Robot lost event**                  | Notify        | -          | -     | -      | -           |
+| **Salt supply low event**             | -             | Notify     | -     | -      | -           |
+| **Rinse aid supply low event**        | -             | Notify     | -     | -      | -           |
 | **i-Dos 1 fill level poor event**     | -             | -          | -     | Notify | Notify      |
 | **i-Dos 2 fill level poor event**     | -             | -          | -     | Notify | Notify      |
 
