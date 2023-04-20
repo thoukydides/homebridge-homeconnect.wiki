@@ -64,6 +64,7 @@ Some additional functionality is supported for cooling appliances:
 | **Refrigerator door alarm event**   | -          | Notify        | Notify       | -          |
 | **Freezer temperature alarm event** | Notify     | Notify        | -            | -          |
 | **Freezer super mode**              | Read/Write | Read/Write    | -            | -          |
+| **Ice dispenser**                   | Read/Write | Read/Write    | -            | -          |
 | **Refrigerator super mode**         | -          | Read/Write    | Read/Write   | -          |
 | **Eco mode**                        | Read/Write | Read/Write    | Read/Write   | -          |
 | **Vacation mode**                   | -          | Read/Write    | Read/Write   | -          |
