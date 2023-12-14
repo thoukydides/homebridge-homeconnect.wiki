@@ -23,7 +23,9 @@ The supported programs and their options are read from the appliances when the p
 | *language-api-member*         | = | `"api"` `:` *language-api-string* |
 | *debug-member*                | = | `"debug"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *debug-literal* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *debug-literal* ) * ] <br> `]` |
 | *debug-literal*               | = | `“Log API Headers”` \| `“Log API Bodies”` \| `”Log Debug as Info”` |
-| *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *addprograms-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
+| *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *addprograms-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
+| *features-member*             | = | `"features"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-option-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *features-option-member* ) * ] <br> `}` |
+| *features-option-member*      | = | *feature-name* `:` `true` \| `false` |
 | *addprograms-member*          | = | `"addprograms"` `:` `"none"` \| `"auto"` \| `"custom"` |
 | *programs-list-member*        | = | `"programs"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *program-object* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *program-object* ) * ] <br> `]` |
 | *program-object*              | = | `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *program-name-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *program-key-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-selectonly-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *program-options-list-member* ] <br> `}` |
@@ -73,6 +75,42 @@ The supported debug features are:
 Each `appliance-member` customises the behaviour of a single appliance. A separate instance is required for each appliance to be customised. There can be zero or more instances, each with a unique *haid-string* key.
 
 The *haid-string* is the `haId` used to uniquely identify the appliance for the Home Connect API. It is usually comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `SIEMENS-HB678GBS6B-0123456789AB`). However, some appliances use an eighteen-digit decimal number instead. This can be found within HomeKit apps as the appliance's *Serial Number*. It is also written to the Homebridge log file after using the HomeKit `Identify` method on the accessory (and as part of the Home Connect request URLs when debug is enabled by starting Homebridge with the `-D` option).
+
+### *features-member*
+
+A single `features` key can be optionally included for each appliance to specify whether HomeKit services should be created for some optional features.
+
+### *features-option-member*
+
+Each `features-option-member` specifies whether a particular optional feature should be enabled. The *feature-name* key is the name of the feature to control, and the value is a boolean (`true` to create the HomeKit associated services, or `false` to remove them).
+
+The currently supported *feature-name* values are:
+* `Door`: HomeKit `Door` service used to indicate the state of the appliance door.
+* `Appliance Event Buttons`: HomeKit `Stateless Programmable Switch` services used to trigger HomeKit automations from Home Connect appliance events.
+* HomeKit `Switch` services used to control appliance mode settings:
+  * `Alarm Clock Finished`
+  * `Bean Container Empty`
+  * `Drip Tray Full`
+  * `Dust Box Full`
+  * `Fast Preheat Finished`
+  * `Filter Nearly Saturated`
+  * `Filter Saturated`
+  * `Freezer Door Alarm`
+  * `Freezer Temperature Alarm`
+  * `i-Dos 1 Low`
+  * `i-Dos 2 Low`
+  * `Lost`
+  * `Preheat Finished`
+  * `Program Aborted`
+  * `Program Finished`
+  * `Refrigerator Door Alarm`
+  * `Regular Preheat Finished`
+  * `Rinse Aid Low`
+  * `Salt Low`
+  * `Stuck`
+  * `Water Tank Empty`
+
+The features supported by each appliance are written to the Homebridge log file during plugin initialisation.
 
 ### *addprograms-member*
 
