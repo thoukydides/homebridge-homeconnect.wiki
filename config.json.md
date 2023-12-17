@@ -85,30 +85,19 @@ A single `features` key can be optionally included for each appliance to specify
 Each `features-option-member` specifies whether a particular optional feature should be enabled. The *feature-name* key is the name of the feature to control, and the value is a boolean (`true` to create the HomeKit associated services, or `false` to remove them).
 
 The currently supported *feature-name* values are:
-* `Door`: HomeKit `Door` service used to indicate the state of the appliance door.
+* `Ambient Light` and `Functional Light`: HomeKit `Lightbulb` services used to control appliance lighting.
 * `Appliance Event Buttons`: HomeKit `Stateless Programmable Switch` services used to trigger HomeKit automations from Home Connect appliance events.
+* `Door`: HomeKit `Door` service used to indicate the state of the appliance door.
 * HomeKit `Switch` services used to control appliance mode settings:
-  * `Alarm Clock Finished`
-  * `Bean Container Empty`
-  * `Drip Tray Full`
-  * `Dust Box Full`
-  * `Fast Preheat Finished`
-  * `Filter Nearly Saturated`
-  * `Filter Saturated`
-  * `Freezer Door Alarm`
-  * `Freezer Temperature Alarm`
-  * `i-Dos 1 Low`
-  * `i-Dos 2 Low`
-  * `Lost`
-  * `Preheat Finished`
-  * `Program Aborted`
-  * `Program Finished`
-  * `Refrigerator Door Alarm`
-  * `Regular Preheat Finished`
-  * `Rinse Aid Low`
-  * `Salt Low`
-  * `Stuck`
-  * `Water Tank Empty`
+  * `Cup Warmer`
+  * `Sabbath Mode`
+  * `Freezer Super Mode`
+  * `Ice Dispenser`
+  * `Refrigerator Super Mode`
+  * `Vacation Mode`
+  * `Fresh Mode`
+  * `Eco Mode`
+  * `Sabbath Mode`
 
 The features supported by each appliance are written to the Homebridge log file during plugin initialisation.
 
