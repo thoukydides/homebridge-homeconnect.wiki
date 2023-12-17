@@ -51,6 +51,23 @@ Some additional functionality is supported for cooking appliances:
 | **Bean container empty event**                        | Notify      | -             | -          | -          | -          | -             |
 | **Water tank empty event**                            | Notify      | -             | -          | -          | -          | -             |
 | **Drip tray full event**                              | Notify      | -             | -          | -          | -          | -             |
+| **Descaling In 15 Cups**                              | Notify      | -             | -          | -          | -          | -             |
+| **Descaling In 20 Cups**                              | Notify      | -             | -          | -          | -          | -             |
+| **Descaling In 10 Cups**                              | Notify      | -             | -          | -          | -          | -             |
+| **Descaling In 5 Cups**                               | Notify      | -             | -          | -          | -          | -             |
+| **Device Should Be Descaled**                         | Notify      | -             | -          | -          | -          | -             |
+| **Device Descaling Overdue**                          | Notify      | -             | -          | -          | -          | -             |
+| **Device Descaling Blockage**                         | Notify      | -             | -          | -          | -          | -             |
+| **Device Should Be Cleaned**                          | Notify      | -             | -          | -          | -          | -             |
+| **Device Cleaning Overdue**                           | Notify      | -             | -          | -          | -          | -             |
+| **Calc'nClean In 20 Cups**                            | Notify      | -             | -          | -          | -          | -             |
+| **Calc'NClean In 15 Cups**                            | Notify      | -             | -          | -          | -          | -             |
+| **Calc'NClean In 10 Cups**                            | Notify      | -             | -          | -          | -          | -             |
+| **Calc'NClean In 5 Cups**                             | Notify      | -             | -          | -          | -          | -             |
+| **Device Should Be Calc'NCleaned**                    | Notify      | -             | -          | -          | -          | -             |
+| **Device Calc'NClean Overdue**                        | Notify      | -             | -          | -          | -          | -             |
+| **Device Calc'NClean Blockage**                       | Notify      | -             | -          | -          | -          | -             |
+| **Keep Milk Tank Cool**                               | Notify      | -             | -          | -          | -          | -             |
 | **Grease filter max saturation nearly reached event** | -           | -             | -          | Notify     | -          | -             |
 | **Grease filter max saturation reached event**        | -           | -             | -          | Notify     | -          | -             |
 
