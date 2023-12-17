@@ -85,9 +85,13 @@ A single `features` key can be optionally included for each appliance to specify
 Each `features-option-member` specifies whether a particular optional feature should be enabled. The *feature-name* key is the name of the feature to control, and the value is a boolean (`true` to create the HomeKit associated services, or `false` to remove them).
 
 The currently supported *feature-name* values are:
-* `Ambient Light` and `Functional Light`: HomeKit `Lightbulb` services used to control appliance lighting.
-* `Appliance Event Buttons`: HomeKit `Stateless Programmable Switch` services used to trigger HomeKit automations from Home Connect appliance events.
-* `Door`: HomeKit `Door` service used to indicate the state of the appliance door.
+* HomeKit `Lightbulb` services used to control appliance lighting:
+  * `Ambient Light`
+  * `Functional Light`
+* HomeKit `Stateless Programmable Switch` services used to trigger HomeKit automations from Home Connect appliance events:
+  * `Event Buttons`
+* HomeKit `Door` service used to indicate the state of the appliance door:
+  * `Door`
 * HomeKit `Switch` services used to control appliance mode settings:
   * `Cup Warmer`
   * `Sabbath Mode`
