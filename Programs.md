@@ -8,7 +8,7 @@ By default this plugin creates a `Switch` for each program that the appliance su
 
 The easiest way to configure this plugin is via the [homebridge-config-ui-x](https://github.com/oznu/homebridge-config-ui-x) (version 4.8.1 or later) graphical settings editor. This plugin dynamically updates its configuration schema with details of the programs and options supported by each connected appliance.
 
-Otherwise, use HomeKit's `Identify` mechanism to trigger this plugin to write a template configuration to the Homebridge log file. Unfortunately, Apple's Home app in iOS 13 does not appear to provide a way to trigger the `Identify` routine, so use one of the recommended third-party [[HomeKit Apps]] instead.
+Otherwise, use HomeKit's `Identify` mechanism to trigger this plugin to write a template configuration to the Homebridge log file. Unfortunately, Apple's Home app in iOS/iPadOS 17 does not appear to provide a way to trigger the `Identify` routine, so use one of the recommended third-party [[HomeKit Apps]] instead.
 
 Also invoke the `Identify` routine if programs or their options appear to be missing. This should be done when the appliance does not have an active program, and with remote control enabled on the appliance. The plugin will then switch the appliance on (if necessary), select each program in turn to read their options, and then restore the previously selected program and power state.
 
