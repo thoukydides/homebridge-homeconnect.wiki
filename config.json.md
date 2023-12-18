@@ -87,7 +87,9 @@ Each `features-option-member` specifies whether a particular optional feature sh
 The currently supported *feature-name* values are:
 * HomeKit `Lightbulb` services used to control appliance lighting:
   * `Ambient Light`
+  * `External Light`
   * `Functional Light`
+  * `Internal Light`
 * HomeKit `Stateless Programmable Switch` services used to trigger HomeKit automations from Home Connect appliance events:
   * `Event Buttons`
 * HomeKit `Door` service used to indicate the state of the appliance door:
