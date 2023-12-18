@@ -4,46 +4,46 @@ HomeKit does not define services and characteristics that are appropriate for mo
 
 The following HomeKit services and characteristic are used by this plugin.
 
-| Service                         | Characteristic              | Used for                                        |
-| ------------------------------- | --------------------------- | ----------------------------------------------- |
-| `Accessory Information`         | `Identify`                  | Log information about the appliance             |
-| `Accessory Information`         | `Manufacturer`              | Appliance manufacturer                          |
-| `Accessory Information`         | `Model`                     | Appliance model number (E-Nr)                   |
-| `Accessory Information`         | `Serial Number`             | Appliance `haID` (Home Appliance ID)            |
-| `Switch` *(power)*              | `Configured Name`           | Switch name (`Power`)                           |
-| `Switch` *(power)*              | `On`                        | Power on/off                                    |
-| `Switch` *(power)*              | `Lock Physical Controls`    | Child lock                                      |
-| `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status    |
-| `Switch` *(power)*              | `Set Duration`              | Alarm clock                                     |
-| `Switch` *(active program)*     | `Configured Name`           | Switch name (`Active Program`)                  |
-| `Switch` *(active program)*     | `On`                        | Operation state program running                 |
-| `Switch` *(active program)*     | `Status Active`             | Operation state normal operation                |
-| `Switch` *(active program)*     | `Status Fault`              | Operation state error                           |
-| `Switch` *(active program)*     | `Remaining Duration`        | Program progress                                |
-| `Switch` *(specific program)*   | `Configured Name`           | Switch name (program to select/start/stop)      |
-| `Switch` *(specific program)*   | `On`                        | Program select/start/stop (or monitor)          |
-| `Switch` *(mode)*               | `Configured Name`           | Switch name (mode)                              |
-| `Switch` *(mode)*               | `On`                        | Modes                                           |
-| `Door`                          | `Current Position`          | Door open/closed                                |
-| `Door`                          | `Target Position`           | Open or partly open door                        |
-| `Door`                          | `Position State`            | Door being opened/stopped                       |
-| `Door`                          | `Lock Current State`        | Door locked/unlocked                            |
-| `Stateless Programmable Switch` | `Configured Name`           | Switch name (event)                             |
-| `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                          |
-| `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                         |
-| `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                      |
-| `Fan` *(v2)*                    | `Target Fan State`          | Hood fan manual/automatic                       |
-| `Fan` *(v2)*                    | `Rotation Speed`            | Hood fan speed                                  |
-| `Fan` *(v2)*                    | `Remaining Duration`        | Program progress                                |
-| `Lightbulb`                     | `Configured Name`           | Light (`Ambient Light` or `Functional Light`)   |
-| `Lightbulb`                     | `On`                        | Light *(ambient or functional)* on/off          |
-| `Lightbulb`                     | `Brightness`                | Light *(ambient or functional)* brightness      |
-| `Lightbulb`                     | `Color Temperature`         | Light *(functional)* colour temperature         |
-| `Lightbulb`                     | `Hue`                       | Light *(ambient)* colour                        |
-| `Lightbulb`                     | `Saturation`                | Light *(ambient)* colour                        |
-| `Battery Service`               | `Battery Level`             | CleaningRobot battery charge level              |
-| `Battery Service`               | `Status Low Battery`        | CleaningRobot battery charge level              |
-| `Battery Service`               | `Charging State`            | CleaningRobot docked and charging status        |
+| Service                         | Characteristic              | Used for                                                                          |
+| ------------------------------- | --------------------------- | --------------------------------------------------------------------------------- |
+| `Accessory Information`         | `Identify`                  | Log information about the appliance                                               |
+| `Accessory Information`         | `Manufacturer`              | Appliance manufacturer                                                            |
+| `Accessory Information`         | `Model`                     | Appliance model number (E-Nr)                                                     |
+| `Accessory Information`         | `Serial Number`             | Appliance `haID` (Home Appliance ID)                                              |
+| `Switch` *(power)*              | `Configured Name`           | Switch name (`Power`)                                                             |
+| `Switch` *(power)*              | `On`                        | Power on/off                                                                      |
+| `Switch` *(power)*              | `Lock Physical Controls`    | Child lock                                                                        |
+| `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status                                      |
+| `Switch` *(power)*              | `Set Duration`              | Alarm clock                                                                       |
+| `Switch` *(active program)*     | `Configured Name`           | Switch name (`Active Program`)                                                    |
+| `Switch` *(active program)*     | `On`                        | Operation state program running                                                   |
+| `Switch` *(active program)*     | `Status Active`             | Operation state normal operation                                                  |
+| `Switch` *(active program)*     | `Status Fault`              | Operation state error                                                             |
+| `Switch` *(active program)*     | `Remaining Duration`        | Program progress                                                                  |
+| `Switch` *(specific program)*   | `Configured Name`           | Switch name (program to select/start/stop)                                        |
+| `Switch` *(specific program)*   | `On`                        | Program select/start/stop (or monitor)                                            |
+| `Switch` *(mode)*               | `Configured Name`           | Switch name (mode)                                                                |
+| `Switch` *(mode)*               | `On`                        | Modes                                                                             |
+| `Door`                          | `Current Position`          | Door open/closed                                                                  |
+| `Door`                          | `Target Position`           | Open or partly open door                                                          |
+| `Door`                          | `Position State`            | Door being opened/stopped                                                         |
+| `Door`                          | `Lock Current State`        | Door locked/unlocked                                                              |
+| `Stateless Programmable Switch` | `Configured Name`           | Switch name (event)                                                               |
+| `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                                                            |
+| `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                                                           |
+| `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                                                        |
+| `Fan` *(v2)*                    | `Target Fan State`          | Hood fan manual/automatic                                                         |
+| `Fan` *(v2)*                    | `Rotation Speed`            | Hood fan speed                                                                    |
+| `Fan` *(v2)*                    | `Remaining Duration`        | Program progress                                                                  |
+| `Lightbulb`                     | `Configured Name`           | Light (`Ambient Light`, `External Light`, `Functional Light` or `Internal Light`) |
+| `Lightbulb`                     | `On`                        | Light *(ambient, external, functional, or internal)* on/off                       |
+| `Lightbulb`                     | `Brightness`                | Light *(ambient, external, functional, or internal)* brightness                   |
+| `Lightbulb`                     | `Color Temperature`         | Light *(functional)* colour temperature                                           |
+| `Lightbulb`                     | `Hue`                       | Light *(ambient)* colour                                                          |
+| `Lightbulb`                     | `Saturation`                | Light *(ambient)* colour                                                          |
+| `Battery Service`               | `Battery Level`             | CleaningRobot battery charge level                                                |
+| `Battery Service`               | `Status Low Battery`        | CleaningRobot battery charge level                                                |
+| `Battery Service`               | `Charging State`            | CleaningRobot docked and charging status                                          |
 
 ## `Accessory Information` Service
 
@@ -145,11 +145,13 @@ The remaining program time (for fan run-on) is reported in the `Remaining Durati
 
 This characteristic is not part of the standard `Fan` service as defined by Apple, and is not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
 
-## `Lightbulb` Service for Functional and Ambient Lights
+## `Lightbulb` Service for Ambient, External, Functional, and Internal Lights
 
 If a Hood appliance incorporates a *functional light* then a `Lightbulb` service allows it to be switched on and off, its brightness adjusted, and its colour temperature selected.
 
 If a Dishwasher or Hood incorporates an *ambient light* then a `Lightbulb` service allows it to be switched on and off, its brightness adjusted, and a custom colour selected. (Non-custom colours cannot be mapped to HomeKit characteristics.)
+
+If a Freezer, Fridge, or FridgeFreezer, appliance incorporates an *external light* and/or *internal light* then a `Lightbulb` service allows it to be switched on and off, and its brightness adjusted.
 
 ## `Battery Service` Service for CleaningRobot Appliances
 
