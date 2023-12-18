@@ -22,7 +22,14 @@ The format of the `config.json` file is:
         "language": {
             "api":      "en-GB",
         },
+        "debug":        []
         <haid-string #1>: {
+            "features": {
+                <feature-name-string #1-1>: true|false,
+                <feature-name-string #1-2>: true|false,
+                ...
+                <feature-name-string #1-n>: true|false
+            },
             "programs": [{
                 "name":        <program-name-string #1>,
                 "key":         <program-key-string #1>,
@@ -52,12 +59,18 @@ The format of the `config.json` file is:
             }]
         },
         <haid-string #2>: {
+            "features": {
+                ...
+            },
             "programs": [
                 ....
             ]
         },
         ....
         <haid-string #n>: {
+            "features": {
+                ...
+            },
             "programs": [
                 ....
             ]
