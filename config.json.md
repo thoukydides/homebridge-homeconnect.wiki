@@ -22,7 +22,7 @@ The supported programs and their options are read from the appliances when the p
 | *language-member*             | = | `"language"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *language-api-member* <br> `}`
 | *language-api-member*         | = | `"api"` `:` *language-api-string* |
 | *debug-member*                | = | `"debug"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *debug-literal* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *debug-literal* ) * ] <br> `]` |
-| *debug-literal*               | = | `“Log API Headers”` \| `“Log API Bodies”` \| `”Log Debug as Info”` |
+| *debug-literal*               | = | `“Log API Headers”` \| `“Log API Bodies”` \| `”Log Debug as Info”` \| `"Mock Appliances"` |
 | *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *addprograms-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
 | *features-member*             | = | `"features"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-option-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *features-option-member* ) * ] <br> `}` |
 | *features-option-member*      | = | *feature-name* `:` `true` \| `false` |
@@ -69,6 +69,7 @@ The supported debug features are:
 * `Log API Headers`: Log the HTTP headers of all Home Connect API requests and responses.
 * `Log API Bodies`: Log the body of all Home Connect API requests and responses.
 * `Log Debug as Info`: Redirect all logging that would normally be performed at *debug* level to *info* level. This allows debug logging to be captured without needing to launch `homebridge` with its `-D` command line option.
+* `Mock Appliances`: Operate with local mock appliances instead of the Home Connect API.
 
 ### *appliance-member*
 
