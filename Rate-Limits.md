@@ -13,6 +13,7 @@ Some particularly strict limits are:
 > * 5 program starts per client and Home Connect user account per minute
 > * 5 program stops per client and Home Connect user account per minute
 > * 10 successive requests per client and Home Connect user account per 10 minutes which result in an error
+> * 1000 requests per client and Home Connect user account per day
 
 These limits are especially easy to exceed by repeatedly clicking on a program's `Switch` when something is preventing remote control. Triggering programs via HomeKit automation could also result in excessive requests. This plugin attempts to trap the main scenarios where a start/stop would fail due to the appliance not being in a suitable state, but there may be some that it misses.
 
