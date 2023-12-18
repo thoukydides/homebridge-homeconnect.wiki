@@ -7,4 +7,14 @@ This plugin was developed and tested with:
 
 ## Simulators
 
-Some additional testing was performed using the [Home Connect appliance simulators](https://developer.home-connect.com/simulator).
+Some additional testing was performed using the [Home Connect appliance simulators](https://developer.home-connect.com/simulator). These support very basic (and not especially accurate) versions of the following appliance types:
+* `CoffeeMaker`
+* `Dishwasher`
+* `Dryer`
+* `FridgeFreezer`
+* `Oven`
+* `Washer`
+
+## Mock Appliances
+
+The plugin also implements some simple mock appliances that are used to test other appliance types, or features that are not supported by the physical or simulated appliances listed above. These are enabled by setting the `Mock Appliances` debug option in the [`config.json`](config.json) file.
