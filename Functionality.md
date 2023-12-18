@@ -80,6 +80,8 @@ Some additional functionality is supported for cooling appliances:
 | **Freezer door alarm event**        | Notify     | Notify        | -            | -          |
 | **Refrigerator door alarm event**   | -          | Notify        | Notify       | -          |
 | **Freezer temperature alarm event** | Notify     | Notify        | -            | -          |
+| **External light control**          | Read/Write | Read/Write    | Read/Write   | -          |
+| **Internal light control**          | Read/Write | Read/Write    | Read/Write   | -          |
 | **Freezer super mode**              | Read/Write | Read/Write    | -            | -          |
 | **Ice dispenser**                   | Read/Write | Read/Write    | -            | -          |
 | **Refrigerator super mode**         | -          | Read/Write    | Read/Write   | -          |
