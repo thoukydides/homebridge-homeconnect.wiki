@@ -17,6 +17,7 @@ The format of the `config.json` file is:
     "platforms":
     [{
         "platform":     "HomeConnect",
+        "name":         "HomeConnect",
         "clientid":     <clientid-string>,
         "simulator":    false,
         "language": {
@@ -24,12 +25,8 @@ The format of the `config.json` file is:
         },
         "debug":        []
         <haid-string #1>: {
-            "features": {
-                <feature-name-string #1-1>: true|false,
-                <feature-name-string #1-2>: true|false,
-                ...
-                <feature-name-string #1-n>: true|false
-            },
+            "enabled":  true,
+            "features": {},
             "programs": [{
                 "name":        <program-name-string #1>,
                 "key":         <program-key-string #1>,
@@ -59,18 +56,16 @@ The format of the `config.json` file is:
             }]
         },
         <haid-string #2>: {
-            "features": {
-                ...
-            },
+            "enabled":  true,
+            "features": {},
             "programs": [
                 ....
             ]
         },
         ....
         <haid-string #n>: {
-            "features": {
-                ...
-            },
+            "enabled":  true,
+            "features": {},
             "programs": [
                 ....
             ]
