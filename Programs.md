@@ -26,6 +26,9 @@ The format of the `config.json` file is:
         "debug":        []
         <haid-string #1>: {
             "enabled":  true,
+            "names": {
+                prefix: { programs: false, other: true }
+            },
             "features": {},
             "programs": [{
                 "name":        <program-name-string #1>,
@@ -57,6 +60,7 @@ The format of the `config.json` file is:
         },
         <haid-string #2>: {
             "enabled":  true,
+            "names":    {},
             "features": {},
             "programs": [
                 ....
@@ -65,6 +69,7 @@ The format of the `config.json` file is:
         ....
         <haid-string #n>: {
             "enabled":  true,
+            "names":    {},
             "features": {},
             "programs": [
                 ....
