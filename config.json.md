@@ -24,8 +24,11 @@ The supported programs and their options are read from the appliances when the p
 | *language-api-member*         | = | `"api"` `:` *language-api-string* |
 | *debug-member*                | = | `"debug"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *debug-literal* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *debug-literal* ) * ] <br> `]` |
 | *debug-literal*               | = | `“Log API Headers”` \| `“Log API Bodies”` \| `”Log Debug as Info”` \| `"Mock Appliances"` |
-| *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *enabled-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *addprograms-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
+| *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *enabled-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *names-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *addprograms-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
 | *enabled-member*              | = | `"enabled"` `:` `true` \| `false` |
+| *names-member*                | = | `"names"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `"prefix"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *prefix-programs-member* `,` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *prefix-other-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `}` <br> `}`
+| *prefix-programs-member*      | = | `"programs"` `:` `true` \| `false` |
+| *prefix-other-member*         | = | `"programs"` `:` `true` \| `false` |
 | *features-member*             | = | `"features"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-option-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *features-option-member* ) * ] <br> `}` |
 | *features-option-member*      | = | *feature-name* `:` `true` \| `false` |
 | *addprograms-member*          | = | `"addprograms"` `:` `"none"` \| `"auto"` \| `"custom"` |
@@ -82,6 +85,18 @@ The supported debug features are:
 Each `appliance-member` customises the behaviour of a single appliance. A separate instance is required for each appliance to be customised. There can be zero or more instances, each with a unique *haid-string* key.
 
 The *haid-string* is the `haId` used to uniquely identify the appliance for the Home Connect API. It is usually comprised of the manufacturer's name, the appliance model number (E-Nr), and a twelve-digit hexadecimal number, each separated by hyphens (e.g. `SIEMENS-HB678GBS6B-0123456789AB`). However, some appliances use an eighteen-digit decimal number instead. This can be found within HomeKit apps as the appliance's *Serial Number*. It is also written to the Homebridge log file after using the HomeKit `Identify` method on the accessory (and as part of the Home Connect request URLs when debug is enabled by starting Homebridge with the `-D` option).
+
+### *names-member*
+
+The `names-member` controls the names used for the HomeKit services created for the appliance. This currently affects whether the appliance name is used as a prefix for the other service name, which helps to disambiguate the controls for different appliances when using the "Show as Separate Tiles" option in the Apple Home app.
+
+### *prefix-programs-member*
+
+The `prefix-programs-member` controls whether the appliance name is used as a prefix for the `Switch` services that control individual appliance programs.
+
+### *prefix-other-member*
+
+The `prefix-other-member` controls whether the appliance name is used as a prefix for all services, excludning those for individual appliance programs.
 
 ### *enabled-member*
 
