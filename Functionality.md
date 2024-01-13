@@ -24,16 +24,17 @@ This plugin supports the following general functionality for different appliance
 
 Some additional functionality is supported for cleaning appliances:
 
-|                                       | CleaningRobot | Dishwasher | Dryer | Washer | WasherDryer |
-| ------------------------------------- | :-----------: | :--------: | :---: | :----: | :---------: |
-| **Battery level and charging status** | Read          | -          | -     | -      | -           |
-| **Dust box full event**               | Notify        | -          | -     | -      | -           |
-| **Robot stuck event**                 | Notify        | -          | -     | -      | -           |
-| **Robot lost event**                  | Notify        | -          | -     | -      | -           |
-| **Salt supply low event**             | -             | Notify     | -     | -      | -           |
-| **Rinse aid supply low event**        | -             | Notify     | -     | -      | -           |
-| **i-Dos 1 fill level poor event**     | -             | -          | -     | Notify | Notify      |
-| **i-Dos 2 fill level poor event**     | -             | -          | -     | Notify | Notify      |
+|                                       | CleaningRobot | Dishwasher | Dryer  | Washer | WasherDryer |
+| ------------------------------------- | :-----------: | :--------: | :----: | :----: | :---------: |
+| **Battery level and charging status** | Read          | -          | -      | -      | -           |
+| **Dust box full event**               | Notify        | -          | -      | -      | -           |
+| **Robot stuck event**                 | Notify        | -          | -      | -      | -           |
+| **Robot lost event**                  | Notify        | -          | -      | -      | -           |
+| **Salt supply low event**             | -             | Notify     | -      | -      | -           |
+| **Rinse aid supply low event**        | -             | Notify     | -      | -      | -           |
+| **i-Dos 1 fill level poor event**     | -             | -          | -      | Notify | Notify      |
+| **i-Dos 2 fill level poor event**     | -             | -          | -      | Notify | Notify      |
+| **Drying process finished event**     | -             | -          | Notify | -      | Notify      |
 
 ## Cooking Appliances
 
