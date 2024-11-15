@@ -20,6 +20,7 @@ The supported programs and their options are read from the appliances when the p
 | *name-member*                 | = | `"name"` `:` *name-string* |
 | *clientid-member*             | = | `"clientid"` `:` *clientid-string* |
 | *simulator-member*            | = | `"simulator"` `:` `true` |
+| *china-member*                | = | `"china"` `:` `true` |
 | *language-member*             | = | `"language"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *language-api-member* <br> `}`
 | *language-api-member*         | = | `"api"` `:` *language-api-string* |
 | *debug-member*                | = | `"debug"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *debug-literal* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *debug-literal* ) * ] <br> `]` |
@@ -61,6 +62,12 @@ Alternatively, test with the [Home Connect simulated appliances](https://develop
 Set the value for the `simulator` key to `true` when using the [Home Connect simulated appliances](https://developer.home-connect.com/simulator/) (i.e. when the *clientid-member* is set to the Client ID of the *API Web Client*). This changes the URL used to connect to the Home Connect API endpoint and the authorisation mechanism. When this is done authorisation is completely automatic; it is not necessary to copy an authorisation URL into a web browser.
 
 This member should be omitted (or have its value set to `false`) when connecting to physical appliances.
+
+### *china-member*
+
+Set the value for the `china` key to `true` when using appliances located in China. This changes the URL used to connect to the Home Connect API endpoint to servers located within China.
+
+This member should be omitted (or have its value set to `false`) for all locations outside of China.
 
 ### *language-api-member*
 
