@@ -89,8 +89,8 @@ Finally, some errors are expected during correct operation. These include:
 
 ## Home Connect Server Status
 
-Check the status of the Home Connect servers using:
-* The official [Home Connect System Status](https://www.home-connect.com/global/help-support/system-status) page.
-* The unofficial [Home Connect Server Status](https://www.thouky.co.uk/homeconnect.html) page.
-
 Within the Home Connect app check the connection status of an appliance by opening its Settings, and scrolling to the Network section. All three lines (for the links between the appliance, cloud, and phone) should be green.
+
+There is no official Home Connect server status, but you can check the [unofficial status](https://www.thouky.co.uk/homeconnect.html) page.
+
+[![Home Connect Server Status](https://homeconnect.thouky.co.uk/api/images/readme-status.svg)](https://homeconnect.thouky.co.uk)
