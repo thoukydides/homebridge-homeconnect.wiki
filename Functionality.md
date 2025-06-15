@@ -2,21 +2,21 @@
 
 This plugin supports the following general functionality for different appliance types:
 
-|                                 | CleaningRobot | CoffeeMaker | CookProcessor | Dishwasher | Dryer/ Washer/ WasherDryer | FridgeFreezer / Freezer / Refrigerator / WineCooler | Hob        | Hood                 | Oven            | WarmingDrawer |
-| ------------------------------- | :-----------: | :---------: | :-----------: | :--------: | :------------------------: | :-------------------------------------------------: | :--------: | :------------------: | :-------------: | :-----------: |
-| **Power on/off**                | Read/Write    | Read/Write  | Read/Write    | Read/Write | Read                       | Read                                                | Read       | Read/Write           | Read/Write      | Read/Write    |
-| **Door open/closed**            | -             | Read        | -             | Read       | Read                       | Read                                                | -          | -                    | Read            | -             |
-| **Door lock**                   | -             | -           | -             | -          | Read                       | -                                                   | -          | -                    | Read            | -             |
-| **Child lock**                  | -             | Read/Write  | -             | Read/Write | Read/Write                 | Read/Write                                          | Read/Write | -                    | Read/Write      | Read/Write    |
-| **Sabbath mode**                | -             | -           | -             | -          | -                          | Read/Write                                          | -          | -                    | Read/Write      | -             |
-| **Ambient light control**       | -             | -           |               | Read/Write | -                          | -                                                   | -          | Read/Write           | -               | -             |
-| **Program select/start/stop**   | Read/Write    | Read/Write  | -             | Read/Write | Read/Write                 | -                                                   | -          | Read/Write :tornado: | Read/Write      | Read/Write    |
-| **Program finished event**      | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | Notify     | Notify               | Notify          | -             |
-| **Program aborted event**       | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | -          |                      | Notify          | -             |
-| **Program time remaining**      | -             | Read        | Read          | Read       | Read                       | -                                                   | -          | Read                 | Read            | -             |
-| **Operation state active**      | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read       | Read                 | Read            | Read          |
-| **Operation state status**      | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read       | -                    | Read            | Read          |
-| **Remote/local control status** | -             | Read        | -             | Read       | Read                       | -                                                   | Read       | Read                 | Read            | Read          |
+|                                 | AirConditioner | CleaningRobot | CoffeeMaker | CookProcessor | Dishwasher | Dryer/ Washer/ WasherDryer | FridgeFreezer / Freezer / Refrigerator / WineCooler | Hob        | Hood                 | Oven            | WarmingDrawer |
+| ------------------------------- | :------------: | :-----------: | :---------: | :-----------: | :--------: | :------------------------: | :-------------------------------------------------: | :--------: | :------------------: | :-------------: | :-----------: |
+| **Power on/off**                | Read           | Read/Write    | Read/Write  | Read/Write    | Read/Write | Read                       | Read                                                | Read       | Read/Write           | Read/Write      | Read/Write    |
+| **Door open/closed**            | -              | -             | Read        | -             | Read       | Read                       | Read                                                | -          | -                    | Read            | -             |
+| **Door lock**                   | -              | -             | -           | -             | -          | Read                       | -                                                   | -          | -                    | Read            | -             |
+| **Child lock**                  | -              | -             | Read/Write  | -             | Read/Write | Read/Write                 | Read/Write                                          | Read/Write | -                    | Read/Write      | Read/Write    |
+| **Sabbath mode**                | -              | -             | -           | -             | -          | -                          | Read/Write                                          | -          | -                    | Read/Write      | -             |
+| **Ambient light control**       | -              | -             | -           |               | Read/Write | -                          | -                                                   | -          | Read/Write           | -               | -             |
+| **Program select/start/stop**   | -              | Read/Write    | Read/Write  | -             | Read/Write | Read/Write                 | -                                                   | -          | Read/Write :tornado: | Read/Write      | Read/Write    |
+| **Program finished event**      | -              | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | Notify     | Notify               | Notify          | -             |
+| **Program aborted event**       | -              | Notify        | -           | Notify        | Notify     | Notify                     | -                                                   | -          |                      | Notify          | -             |
+| **Program time remaining**      | -              | -             | Read        | Read          | Read       | Read                       | -                                                   | -          | Read                 | Read            | -             |
+| **Operation state active**      | -              | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read       | Read                 | Read            | Read          |
+| **Operation state status**      | -              | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read       | -                    | Read            | Read          |
+| **Remote/local control status** | -              | -             | Read        | -             | Read       | Read                       | -                                                   | Read       | Read                 | Read            | Read          |
 
 * :tornado: For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for Hood appliances a more appropriate `Fan` service types is used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.
 
@@ -89,3 +89,7 @@ Some additional functionality is supported for cooling appliances:
 | **Eco mode**                        | Read/Write | Read/Write    | Read/Write   | -          |
 | **Vacation mode**                   | -          | Read/Write    | Read/Write   | -          |
 | **Fresh mode**                      | -          | Read/Write    | Read/Write   | -          |
+
+### Heating and Ventilation Appliances
+
+No additional functionality is supported currently for heating and ventilation appliances.
