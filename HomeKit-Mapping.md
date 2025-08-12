@@ -1,6 +1,6 @@
 # HomeKit Services and Characteristics
 
-HomeKit does not define services and characteristics that are appropriate for most home appliances, other than for switching their power on/off. Only Hood appliances can be properly supported by HomeKit currently. Hence, this plugin adds extra characteristics to the main power `Switch service.
+HomeKit Accessory Protocol (HAP) does not define services and characteristics that are appropriate for most home appliances, other than for switching their power on/off. Only AirConditioner and Hood appliances can be properly supported by HomeKit currently. Hence, this plugin implements most functionality via `Switch` services with extra characteristics added where appropriate.
 
 The following HomeKit services and characteristic are used by this plugin.
 
@@ -30,10 +30,10 @@ The following HomeKit services and characteristic are used by this plugin.
 | `Door`                          | `Lock Current State`        | Door locked/unlocked                                                              |
 | `Stateless Programmable Switch` | `Configured Name`           | Switch name (event)                                                               |
 | `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                                                            |
-| `Fan` *(v2)*                    | `Active`                    | Hood fan on/off control                                                           |
-| `Fan` *(v2)*                    | `Current Fan State`         | Hood fan on/off indication                                                        |
-| `Fan` *(v2)*                    | `Target Fan State`          | Hood fan manual/automatic                                                         |
-| `Fan` *(v2)*                    | `Rotation Speed`            | Hood fan speed                                                                    |
+| `Fan` *(v2)*                    | `Active`                    | AirConditioner/Hood fan on/off control                                            |
+| `Fan` *(v2)*                    | `Current Fan State`         | AirConditioner/Hood fan on/off indication                                         |
+| `Fan` *(v2)*                    | `Target Fan State`          | AirConditioner/Hood fan manual/automatic                                          |
+| `Fan` *(v2)*                    | `Rotation Speed`            | AirConditioner/Hood fan speed                                                     |
 | `Fan` *(v2)*                    | `Remaining Duration`        | Program progress                                                                  |
 | `Lightbulb`                     | `Configured Name`           | Light (`Ambient Light`, `External Light`, `Functional Light` or `Internal Light`) |
 | `Lightbulb`                     | `On`                        | Light *(ambient, external, functional, or internal)* on/off                       |
@@ -133,15 +133,15 @@ Most appliance types can generate events, e.g. indicating when a program has fin
 
 Apple's Home app only shows numeric labels for these services instead of their names. This makes it difficult to construct HomeKit automations from these triggers. See the recommended [[HomeKit Apps]] that should be used instead.
 
-## `Fan` Service for Hood Appliances
+## `Fan` Service for AirConditioner and Hood Appliances
 
-This plugin treats Hood appliances specially because HomeKit does support appropriate services and characteristics natively.
+This plugin treats AirConditioner and Hood appliances specially because HomeKit does support appropriate services and characteristics natively.
 
-A `Fan` *(v2)* service provides control over the Hood's fan programs (instead of using `Switch` services). This allows the fan to be switched on or off, selection of manual or automatic mode, and (in manual mode) selection of the fan speed. If the fan supports intensive modes then these are treated as the highest fan speeds. (No control is provided over fan run-on.)
+A `Fan` *(v2)* service provides control over the AirConditioner or Hood's fan programs (instead of using `Switch` services). This allows the fan to be switched on or off, selection of manual or automatic mode, and (in manual mode) selection of the fan speed. If the fan supports intensive modes (Hood appliances only) then these are treated as the highest fan speeds. (No control is provided over fan run-on.)
 
 ### Extra `Fan` Characteristic
 
-The remaining program time (for fan run-on) is reported in the `Remaining Duration` characteristic.
+The remaining program time (for Hood fan run-on) is reported in the `Remaining Duration` characteristic.
 
 This characteristic is not part of the standard `Fan` service as defined by Apple, and is not supported by Apple's Home app. See the recommended [[HomeKit Apps]] that should be used instead.
 
