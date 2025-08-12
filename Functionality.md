@@ -18,7 +18,7 @@ This plugin supports the following general functionality for different appliance
 | **Operation state status**      | -                    | Read          | Read        | Read          | Read       | Read                       | -                                                   | Read       | -                    | Read            | Read          |
 | **Remote/local control status** | -                    | -             | Read        | -             | Read       | Read                       | -                                                   | Read       | Read                 | Read            | Read          |
 
-* :tornado: For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for AirConditioner and Hood appliances a more appropriate `Fan` service types is used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-and-lightbulb-services-for-hood-appliances) for more details.
+* :tornado: For most appliance types a HomeKit `Switch` is created for each program that the appliance supports. However, for AirConditioner and Hood appliances a more appropriate `Fan` service types is used. See [HomeKit Services and Characteristics](https://github.com/thoukydides/homebridge-homeconnect/wiki/HomeKit-Mapping#fan-service-for-airconditioner-and-hood-appliances) for more details.
 
 ## Cleaning Appliances
 
