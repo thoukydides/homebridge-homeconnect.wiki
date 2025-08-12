@@ -55,7 +55,7 @@ This plugin creates a `Switch` for each appliance's power state.
 
 For appliances that do not support being switched off via the Home Connect API (which surprisingly includes Dryer, Washer, and WasherDryer appliances) this `Switch` is read-only, i.e. it just indicates the state of the appliance.
 
-For other appliances the `Switch` allows the appliance to be switched on or off. (CleaningRobot, CoffeeMaker, CookProcessor, Oven, and WarmingDrawer appliances actually switch to standby rather than off.)
+For other appliances the `Switch` allows the appliance to be switched on or off. (AirConditioner, CleaningRobot, CoffeeMaker, CookProcessor, Microwave, Oven, and WarmingDrawer appliances actually switch to standby rather than off.)
 
 ### Extra Power `Switch` Characteristics
 
