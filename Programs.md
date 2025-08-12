@@ -1,6 +1,6 @@
 # Controlling Programs
 
-This plugin can select, start, and stop programs on CleaningRobot, CoffeeMaker, Dishwasher, Dryer, Oven, Washer, and WasherDryer appliances.
+This plugin can select, start, and stop programs on CleaningRobot, CoffeeMaker, Dishwasher, Dryer, Microwave, Oven, Washer, and WasherDryer appliances.
 
 By default this plugin creates a `Switch` for each program that the appliance supports, as described under [[HomeKit Mapping|HomeKit-Mapping#switch-services-for-programs]]. However, it is possible to use the [`config.json`](config.json) file to select which programs should be presented (including none), and to provide options (e.g. setting the temperature, strength, and amount of water for a CoffeeMaker).
 
