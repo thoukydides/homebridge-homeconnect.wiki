@@ -220,6 +220,7 @@ Descriptions of the available programs and their options can be found in the [Ho
 * [CoffeeMaker](https://api-docs.home-connect.com/programs-and-options?#coffee-machine)
 * [Dishwasher](https://api-docs.home-connect.com/programs-and-options?#dishwasher)
 * [Dryer](https://api-docs.home-connect.com/programs-and-options?#dryer)
+* [Microwave](https://api-docs.home-connect.com/programs-and-options/?#microwave)
 * [Oven](https://api-docs.home-connect.com/programs-and-options?#oven)
 * [WarmingDrawer](https://api-docs.home-connect.com/programs-and-options?#warming-drawer)
 * [Washer](https://api-docs.home-connect.com/programs-and-options?#washer)
