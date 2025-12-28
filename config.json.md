@@ -29,7 +29,7 @@ The supported programs and their options are read from the appliances when the p
 | *enabled-member*              | = | `"enabled"` `:` `true` \| `false` |
 | *names-member*                | = | `"names"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `"prefix"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *prefix-programs-member* `,` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *prefix-other-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `}` <br> `}`
 | *prefix-programs-member*      | = | `"programs"` `:` `true` \| `false` |
-| *prefix-other-member*         | = | `"programs"` `:` `true` \| `false` |
+| *prefix-other-member*         | = | `"other"` `:` `true` \| `false` |
 | *features-member*             | = | `"features"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-option-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *features-option-member* ) * ] <br> `}` |
 | *features-option-member*      | = | *feature-name* `:` `true` \| `false` |
 | *addprograms-member*          | = | `"addprograms"` `:` `"none"` \| `"auto"` \| `"custom"` |
