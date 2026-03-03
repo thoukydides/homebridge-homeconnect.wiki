@@ -7,6 +7,7 @@
 * [[Programs]]
 * [[HomeKit Apps]]
 ---
+* [[FAQ]]
 * [[Functionality]]
 * [[HomeKit Mapping]]
 * [[Scopes]]
