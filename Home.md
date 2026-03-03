@@ -1,13 +1,13 @@
 <p align="center">
   <a href="https://github.com/homebridge/homebridge/wiki/Verified-Plugins"><img src="https://raw.githubusercontent.com/wiki/thoukydides/homebridge-homeconnect/homebridge-homeconnect.png" height="200"></a>
 </p>
-<span align=center>
+<div align=center>
 
 # homebridge-homeconnect
 
-</span>
+A [Homebridge](https://github.com/homebridge/homebridge) plugin that connects [Home Connect](https://www.home-connect.com) appliances to [Apple HomeKit](https://www.apple.com/home-app/).
 
-Home Connect home appliances plugin for [Homebridge](https://github.com/nfarina/homebridge).
+</div>
 
 ## Plugin Installation
 
@@ -18,6 +18,7 @@ Home Connect home appliances plugin for [Homebridge](https://github.com/nfarina/
 
 ## Additional Information
 
+* [[Frequently Asked Questions (FAQ)|FAQ]]
 * [[Supported Home Connect Functionality|Functionality]]
 * [[HomeKit Services and Characteristics|HomeKit Mapping]]
 * [[Home Connect Authorisation Scopes|Scopes]]
