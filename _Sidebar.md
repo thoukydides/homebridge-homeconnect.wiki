@@ -5,6 +5,7 @@
 * [Wiki Contents](.)
 * [[config.json]]
 * [[Programs]]
+* [[Experimental Features]]
 * [[HomeKit Apps]]
 ---
 * [[FAQ]]
