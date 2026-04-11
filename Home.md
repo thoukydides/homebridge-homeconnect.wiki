@@ -14,6 +14,7 @@ A [Homebridge](https://github.com/homebridge/homebridge) plugin that connects [H
 * [README](../blob/master/README.md)
 * [Homebridge `config.json`](config.json)
 * [[Customising Appliance Programs|Programs]]
+* [[Experimental Feature Flags|Experimental Features]]
 * [[HomeKit Apps]] *or* why the Apple Home app should not be used
 
 ## Additional Information
