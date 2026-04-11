@@ -15,7 +15,7 @@ The supported programs and their options are read from the appliances when the p
 
 | Component                     |   | Definition |
 | ------------------------- |:-:| ---------- |
-|                               |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *name-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *simulator-member* ] <br>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *language-member* ] <br>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *debug-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member* ) * <br> `}` `]` |
+|                               |   | `"platforms"` `:` `[` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *platform-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *name-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `,` *clientid-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *simulator-member* ] <br>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *language-member* ] <br>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *experimental-member* ] <br>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ `,` *debug-member* ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *appliance-member* ) * <br> `}` `]` |
 | *platform-member*             | = | `"platform"` `:` `"HomeConnect"` |
 | *name-member*                 | = | `"name"` `:` *name-string* |
 | *clientid-member*             | = | `"clientid"` `:` *clientid-string* |
@@ -23,6 +23,8 @@ The supported programs and their options are read from the appliances when the p
 | *china-member*                | = | `"china"` `:` `true` |
 | *language-member*             | = | `"language"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *language-api-member* <br> `}`
 | *language-api-member*         | = | `"api"` `:` *language-api-string* |
+| *experimental-member*         | = | `"experimental"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *experimental-literal* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *experimental-literal* ) * ] <br> `]` |
+| *experimental-literal*        | = | `"Disconnected as Off"` |
 | *debug-member*                | = | `"debug"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *debug-literal* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *debug-literal* ) * ] <br> `]` |
 | *debug-literal*               | = | `"Log API Headers"` \| `"Log API Bodies"` \| `"Log Appliance IDs"` \| `"Log Debug as Info"` \| `"Mock Appliances"` |
 | *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *enabled-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *names-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *addprograms-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
@@ -74,6 +76,14 @@ This member should be omitted (or have its value set to `false`) for all locatio
 The value for the `api` key (within the `language` object) can be used to specify the language that is used for the Home Connect API. Use one of the [Supported Language Tags](https://developer.home-connect.com/docs/general/languages) listed in the Home Connect documentation. If this option is not specified then the default is `en-GB` for British English.
 
 This setting currently only affects the names of the `Switch` services used to start programs.
+
+### *experimental-member*
+
+Enable experimental plugin features by setting the value for the `experimental` key to an array of string literals identifying the required features.
+
+### *experimental-literal*
+
+[[Experimental Feature Flags|Experimental Features]] describes the supported experimental features.
 
 ### *debug-member*
 
