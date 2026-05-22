@@ -51,7 +51,7 @@ Some additional functionality is supported for cooking appliances:
 
 |                                                       | CoffeeMaker | CookProcessor | Hob        | Hood       | Microwave  | Oven       | WarmingDrawer |
 | ----------------------------------------------------- | :---------: | :-----------: | :--------: | :--------: | :--------: | :--------: | :-----------: |
-| **Fan speed/auto control**                            | -           | -             | -          | Read/Write | -          | -          | -             |
+| **Fan speed/auto control**                            | -           | -             | Read/Write | Read/Write | -          | -          | -             |
 | **Functional light control**                          | -           | -             | -          | Read/Write | -          | -          | -             |
 | **Cup warmer on/off**                                 | Read/Write  | -             | -          | -          | -          | -          | -             |
 | **Alarm clock time remaining**                        | -           | -             | Read/Write | -          | -          | Read/Write | -             |
