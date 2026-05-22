@@ -24,17 +24,26 @@ This plugin supports the following general functionality for different appliance
 
 Some additional functionality is supported for cleaning appliances:
 
-|                                       | CleaningRobot | Dishwasher | Dryer  | Washer | WasherDryer |
-| ------------------------------------- | :-----------: | :--------: | :----: | :----: | :---------: |
-| **Battery level and charging status** | Read          | -          | -      | -      | -           |
-| **Dust box full event**               | Notify        | -          | -      | -      | -           |
-| **Robot stuck event**                 | Notify        | -          | -      | -      | -           |
-| **Robot lost event**                  | Notify        | -          | -      | -      | -           |
-| **Salt supply low event**             | -             | Notify     | -      | -      | -           |
-| **Rinse aid supply low event**        | -             | Notify     | -      | -      | -           |
-| **i-Dos 1 fill level poor event**     | -             | -          | -      | Notify | Notify      |
-| **i-Dos 2 fill level poor event**     | -             | -          | -      | Notify | Notify      |
-| **Drying process finished event**     | -             | -          | Notify | -      | Notify      |
+|                                                                 | CleaningRobot | Dishwasher | Dryer  | Washer | WasherDryer |
+| --------------------------------------------------------------- | :-----------: | :--------: | :----: | :----: | :---------: |
+| **Battery level and charging status**                           | Read          | -          | -      | -      | -           |
+| **Dust box full event**                                         | Notify        | -          | -      | -      | -           |
+| **Robot stuck event**                                           | Notify        | -          | -      | -      | -           |
+| **Robot lost event**                                            | Notify        | -          | -      | -      | -           |
+| **Dust box not installed event**                                | Notify        | -          | -      | -      | -           |
+| **Robot lifted event**                                          | Notify        | -          | -      | -      | -           |
+| **Salt supply low event**                                       | -             | Notify     | -      | -      | -           |
+| **Rinse aid supply low event**                                  | -             | Notify     | -      | -      | -           |
+| **Salt Empty**                                                  | -             | Notify     | -      | -      | -           |
+| **Program blocked by salt empty event**                         | -             | Notify     | -      | -      | -           |
+| **Rinse aid supply empty event**                                | -             | Notify     | -      | -      | -           |
+| **Machine care recommended event**                              | -             | Notify     | -      | -      | -           |
+| **Machine care and filter cleaning recommended event**          | -             | Notify     | -      | -      | -           |
+| **Machine care recommended and optional filter cleaning event** | -             | Notify     | -      | -      | -           |
+| **Filter cleaning recommended event**                           | -             | Notify     | -      | -      | -           |
+| **i-Dos 1 fill level poor event**                               | -             | -          | -      | Notify | Notify      |
+| **i-Dos 2 fill level poor event**                               | -             | -          | -      | Notify | Notify      |
+| **Drying process finished event**                               | -             | -          | Notify | -      | Notify      |
 
 ## Cooking Appliances
 
@@ -52,25 +61,27 @@ Some additional functionality is supported for cooking appliances:
 | **Bean container empty event**                        | Notify      | -             | -          | -          | -          | -          | -             |
 | **Water tank empty event**                            | Notify      | -             | -          | -          | -          | -          | -             |
 | **Drip tray full event**                              | Notify      | -             | -          | -          | -          | -          | -             |
-| **Descaling In 15 Cups**                              | Notify      | -             | -          | -          | -          | -          | -             |
-| **Descaling In 20 Cups**                              | Notify      | -             | -          | -          | -          | -          | -             |
-| **Descaling In 10 Cups**                              | Notify      | -             | -          | -          | -          | -          | -             |
-| **Descaling In 5 Cups**                               | Notify      | -             | -          | -          | -          | -          | -             |
-| **Device Should Be Descaled**                         | Notify      | -             | -          | -          | -          | -          | -             |
-| **Device Descaling Overdue**                          | Notify      | -             | -          | -          | -          | -          | -             |
-| **Device Descaling Blockage**                         | Notify      | -             | -          | -          | -          | -          | -             |
-| **Device Should Be Cleaned**                          | Notify      | -             | -          | -          | -          | -          | -             |
-| **Device Cleaning Overdue**                           | Notify      | -             | -          | -          | -          | -          | -             |
-| **Calc'nClean In 20 Cups**                            | Notify      | -             | -          | -          | -          | -          | -             |
-| **Calc'NClean In 15 Cups**                            | Notify      | -             | -          | -          | -          | -          | -             |
-| **Calc'NClean In 10 Cups**                            | Notify      | -             | -          | -          | -          | -          | -             |
-| **Calc'NClean In 5 Cups**                             | Notify      | -             | -          | -          | -          | -          | -             |
-| **Device Should Be Calc'NCleaned**                    | Notify      | -             | -          | -          | -          | -          | -             |
-| **Device Calc'NClean Overdue**                        | Notify      | -             | -          | -          | -          | -          | -             |
-| **Device Calc'NClean Blockage**                       | Notify      | -             | -          | -          | -          | -          | -             |
-| **Keep Milk Tank Cool**                               | Notify      | -             | -          | -          | -          | -          | -             |
+| **Descaling in 15 cups event**                        | Notify      | -             | -          | -          | -          | -          | -             |
+| **Descaling in 20 cups event**                        | Notify      | -             | -          | -          | -          | -          | -             |
+| **Descaling in 10 cups event**                        | Notify      | -             | -          | -          | -          | -          | -             |
+| **Descaling in 5 cups event**                         | Notify      | -             | -          | -          | -          | -          | -             |
+| **Device should be descaled event**                   | Notify      | -             | -          | -          | -          | -          | -             |
+| **Device descaling overdue event**                    | Notify      | -             | -          | -          | -          | -          | -             |
+| **Device descaling blockage event**                   | Notify      | -             | -          | -          | -          | -          | -             |
+| **Device should be cleaned event**                    | Notify      | -             | -          | -          | -          | -          | -             |
+| **Device cleaning overdue event**                     | Notify      | -             | -          | -          | -          | -          | -             |
+| **Calc'nClean in 20 cups event**                      | Notify      | -             | -          | -          | -          | -          | -             |
+| **Calc'NClean in 15 cups event**                      | Notify      | -             | -          | -          | -          | -          | -             |
+| **Calc'NClean in 10 cups event**                      | Notify      | -             | -          | -          | -          | -          | -             |
+| **Calc'NClean in 5 cups event**                       | Notify      | -             | -          | -          | -          | -          | -             |
+| **Device should be Calc'NCleaned event**              | Notify      | -             | -          | -          | -          | -          | -             |
+| **Device Calc'NClean overdue event**                  | Notify      | -             | -          | -          | -          | -          | -             |
+| **Device Calc'NClean blockage event**                 | Notify      | -             | -          | -          | -          | -          | -             |
+| **Keep milk tank cool event**                         | Notify      | -             | -          | -          | -          | -          | -             |
 | **Grease filter max saturation nearly reached event** | -           | -             | -          | Notify     | -          | -          | -             |
 | **Grease filter max saturation reached event**        | -           | -             | -          | Notify     | -          | -          | -             |
+| **Short press favourite action event**                | -           | -             | Notify     | Notify     | -          | -          | -             |
+| **Long press favourite action event**                 | -           | -             | Notify     | Notify     | -          | -          | -             |
 
 ## Cooling Appliances
 
