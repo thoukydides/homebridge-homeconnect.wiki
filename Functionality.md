@@ -90,6 +90,7 @@ Some additional functionality is supported for cooling appliances:
 |                                     | AirConditioner | Freezer    | FridgeFreezer | Refrigerator | WineCooler |
 | ----------------------------------- | :------------: | :--------: | :-----------: | :----------: | :--------: |
 | **Fan speed/auto control**          | Read/Write     | -          | -             | -            | -          |
+| **Setpoint temperature**            | Read/Write     | -          | -             | -            | -          |
 | **Freezer door alarm event**        | -              | Notify     | Notify        | -            | -          |
 | **Refrigerator door alarm event**   | -              | -          | Notify        | Notify       | -          |
 | **Freezer temperature alarm event** | -              | Notify     | Notify        | -            | -          |
