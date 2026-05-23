@@ -4,46 +4,51 @@ HomeKit Accessory Protocol (HAP) does not define services and characteristics th
 
 The following HomeKit services and characteristic are used by this plugin.
 
-| Service                         | Characteristic              | Used for                                                                          |
-| ------------------------------- | --------------------------- | --------------------------------------------------------------------------------- |
-| `Accessory Information`         | `Identify`                  | Log information about the appliance                                               |
-| `Accessory Information`         | `Manufacturer`              | Appliance manufacturer                                                            |
-| `Accessory Information`         | `Model`                     | Appliance model number (E-Nr)                                                     |
-| `Accessory Information`         | `Serial Number`             | Appliance `haID` (Home Appliance ID)                                              |
-| `Switch` *(power)*              | `Configured Name`           | Switch name (`Power`)                                                             |
-| `Switch` *(power)*              | `On`                        | Power on/off                                                                      |
-| `Switch` *(power)*              | `Lock Physical Controls`    | Child lock                                                                        |
-| `Switch` *(power)*              | `Program Mode`              | Remote control enable / local control status                                      |
-| `Switch` *(power)*              | `Set Duration`              | Alarm clock                                                                       |
-| `Switch` *(active program)*     | `Configured Name`           | Switch name (`Active Program`)                                                    |
-| `Switch` *(active program)*     | `On`                        | Operation state program running                                                   |
-| `Switch` *(active program)*     | `Status Active`             | Operation state normal operation                                                  |
-| `Switch` *(active program)*     | `Status Fault`              | Operation state error                                                             |
-| `Switch` *(active program)*     | `Remaining Duration`        | Program progress                                                                  |
-| `Switch` *(specific program)*   | `Configured Name`           | Switch name (program to select/start/stop)                                        |
-| `Switch` *(specific program)*   | `On`                        | Program select/start/stop (or monitor)                                            |
-| `Switch` *(mode)*               | `Configured Name`           | Switch name (mode)                                                                |
-| `Switch` *(mode)*               | `On`                        | Modes                                                                             |
-| `Door`                          | `Current Position`          | Door open/closed                                                                  |
-| `Door`                          | `Target Position`           | Open or partly open door                                                          |
-| `Door`                          | `Position State`            | Door being opened/stopped                                                         |
-| `Door`                          | `Lock Current State`        | Door locked/unlocked                                                              |
-| `Stateless Programmable Switch` | `Configured Name`           | Switch name (event)                                                               |
-| `Stateless Programmable Switch` | `Programmable Switch Event` | Events                                                                            |
-| `Fan` *(v2)*                    | `Active`                    | AirConditioner/Hob/Hood fan on/off control                                        |
-| `Fan` *(v2)*                    | `Current Fan State`         | AirConditioner/Hob/Hood fan on/off indication                                     |
-| `Fan` *(v2)*                    | `Target Fan State`          | AirConditioner/Hob/Hood fan manual/automatic                                      |
-| `Fan` *(v2)*                    | `Rotation Speed`            | AirConditioner/Hob/Hood fan speed                                                 |
-| `Fan` *(v2)*                    | `Remaining Duration`        | Program progress                                                                  |
-| `Lightbulb`                     | `Configured Name`           | Light (`Ambient Light`, `External Light`, `Functional Light` or `Internal Light`) |
-| `Lightbulb`                     | `On`                        | Light *(ambient, external, functional, or internal)* on/off                       |
-| `Lightbulb`                     | `Brightness`                | Light *(ambient, external, functional, or internal)* brightness                   |
-| `Lightbulb`                     | `Color Temperature`         | Light *(functional)* colour temperature                                           |
-| `Lightbulb`                     | `Hue`                       | Light *(ambient)* colour                                                          |
-| `Lightbulb`                     | `Saturation`                | Light *(ambient)* colour                                                          |
-| `Battery Service`               | `Battery Level`             | CleaningRobot battery charge level                                                |
-| `Battery Service`               | `Status Low Battery`        | CleaningRobot battery charge level                                                |
-| `Battery Service`               | `Charging State`            | CleaningRobot docked and charging status                                          |
+| Service                         | Characteristic                  | Used for                                                                          |
+| ------------------------------- | ------------------------------- | --------------------------------------------------------------------------------- |
+| `Accessory Information`         | `Identify`                      | Log information about the appliance                                               |
+| `Accessory Information`         | `Manufacturer`                  | Appliance manufacturer                                                            |
+| `Accessory Information`         | `Model`                         | Appliance model number (E-Nr)                                                     |
+| `Accessory Information`         | `Serial Number`                 | Appliance `haID` (Home Appliance ID)                                              |
+| `Battery Service`               | `Battery Level`                 | CleaningRobot battery charge level                                                |
+| `Battery Service`               | `Charging State`                | CleaningRobot docked and charging status                                          |
+| `Battery Service`               | `Status Low Battery`            | CleaningRobot battery charge level                                                |
+| `Door`                          | `Current Position`              | Door open/closed                                                                  |
+| `Door`                          | `Lock Current State`            | Door locked/unlocked                                                              |
+| `Door`                          | `Position State`                | Door being opened/stopped                                                         |
+| `Door`                          | `Target Position`               | Open or partly open door                                                          |
+| `Fan` *(v2)*                    | `Active`                        | AirConditioner/Hob/Hood fan on/off control                                        |
+| `Fan` *(v2)*                    | `Current Fan State`             | AirConditioner/Hob/Hood fan on/off indication                                     |
+| `Fan` *(v2)*                    | `Remaining Duration`            | Program progress                                                                  |
+| `Fan` *(v2)*                    | `Rotation Speed`                | AirConditioner/Hob/Hood fan speed                                                 |
+| `Fan` *(v2)*                    | `Target Fan State`              | AirConditioner/Hob/Hood fan manual/automatic                                      |
+| `Lightbulb`                     | `Brightness`                    | Light *(ambient, external, functional, or internal)* brightness                   |
+| `Lightbulb`                     | `Color Temperature`             | Light *(functional)* colour temperature                                           |
+| `Lightbulb`                     | `Configured Name`               | Light (`Ambient Light`, `External Light`, `Functional Light` or `Internal Light`) |
+| `Lightbulb`                     | `Hue`                           | Light *(ambient)* colour                                                          |
+| `Lightbulb`                     | `On`                            | Light *(ambient, external, functional, or internal)* on/off                       |
+| `Lightbulb`                     | `Saturation`                    | Light *(ambient)* colour                                                          |
+| `Stateless Programmable Switch` | `Configured Name`               | Switch name (event)                                                               |
+| `Stateless Programmable Switch` | `Programmable Switch Event`     | Events                                                                            |
+| `Switch` *(active program)*     | `Configured Name`               | Switch name (`Active Program`)                                                    |
+| `Switch` *(active program)*     | `On`                            | Operation state program running                                                   |
+| `Switch` *(active program)*     | `Remaining Duration`            | Program progress                                                                  |
+| `Switch` *(active program)*     | `Status Active`                 | Operation state normal operation                                                  |
+| `Switch` *(active program)*     | `Status Fault`                  | Operation state error                                                             |
+| `Switch` *(mode)*               | `Configured Name`               | Switch name (mode)                                                                |
+| `Switch` *(mode)*               | `On`                            | Modes                                                                             |
+| `Switch` *(power)*              | `Configured Name`               | Switch name (`Power`)                                                             |
+| `Switch` *(power)*              | `Lock Physical Controls`        | Child lock                                                                        |
+| `Switch` *(power)*              | `On`                            | Power on/off                                                                      |
+| `Switch` *(power)*              | `Program Mode`                  | Remote control enable / local control status                                      |
+| `Switch` *(power)*              | `Set Duration`                  | Alarm clock                                                                       |
+| `Switch` *(specific program)*   | `Configured Name`               | Switch name (program to select/start/stop)                                        |
+| `Switch` *(specific program)*   | `On`                            | Program select/start/stop (or monitor)                                            |
+| `Thermostat`                    | `Current Heating Cooling State` | AirConditioner program (fan-only/heat/cool)                                       |
+| `Thermostat`                    | `Current Temperature`           | AirConditioner setpoint temperature                                               |
+| `Thermostat`                    | `Target Heating Cooling State`  | AirConditioner program (fan-only/heat/cool/auto)                                  |
+| `Thermostat`                    | `Target Temperature`            | AirConditioner setpoint temperature                                               |
+| `Thermostat`                    | `Temperature Display Units`     | °C or °F                                                                          |
 
 ## `Accessory Information` Service
 
@@ -161,3 +166,9 @@ The `Charging State` characteristic is used to indicate both whether the applian
 * `Not Charging` is reported if the battery is currently charging.
 * `Charging` is reported if the appliance is connected to the docking station, but is not currently charging.
 * `Not Chargeable` is reported if the appliance is not connected to the docking station.
+
+## `Thermostat`Service for AirConditioner Appliances
+
+This plugin treats AirConditioner appliances specially because HomeKit does support appropriate services and characteristics natively.
+
+A `Thermostat` service provides control over the AirConditioner's program (instead of using `Switch` services). This allows the program to be switched between fan-only, heat, cool, and auto modes (where supported), and the setpoint temperature to be adjusted.
