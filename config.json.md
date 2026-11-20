@@ -24,7 +24,7 @@ The supported programs and their options are read from the appliances when the p
 | *language-member*             | = | `"language"` `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *language-api-member* <br> `}`
 | *language-api-member*         | = | `"api"` `:` *language-api-string* |
 | *experimental-member*         | = | `"experimental"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *experimental-literal* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *experimental-literal* ) * ] <br> `]` |
-| *experimental-literal*        | = | `"Disconnected as Off"` |
+| *experimental-literal*        | = | `"Disconnected as Off"` \| `"Quieter Delayed Initialisation"` |
 | *debug-member*                | = | `"debug"` `:` `[` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *debug-literal* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( `,` *debug-literal* ) * ] <br> `]` |
 | *debug-literal*               | = | `"Log API Headers"` \| `"Log API Bodies"` \| `"Log Appliance IDs"` \| `"Log Debug as Info"` \| `"Mock Appliances"` |
 | *appliance-member*            | = | *haid-string* `:` `{` <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *enabled-member* <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *names-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *features-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *addprograms-member* `,` ] <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ *programs-list-member* ] <br> `}` |
